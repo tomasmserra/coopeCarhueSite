@@ -1,0 +1,352 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/public/Hero.astro';
+import PizarraTicker from '@/components/public/PizarraTicker.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getCerealesData, getRematesData, getNoticiasData, getBahiaPublicada } from '@/lib/data';
+
+// Server-side data fetching (Zero-JS compilation on client)
+const cereales = await getCerealesData();
+const bahia = await getBahiaPublicada();
+const remates = await getRematesData();
+const noticias = await getNoticiasData(3);
+
+const proximoRemate = remates.find((r) => r.status === 'proximo') || remates[0];
+
+interface SectionItem {
+  title: string;
+  desc: string;
+  iconName:
+    | 'building'
+    | 'wheat'
+    | 'cattle'
+    | 'sprout'
+    | 'shield'
+    | 'fuel'
+    | 'hammer'
+    | 'cog'
+    | 'cart'
+    | 'silo'
+    | 'veterinary'
+    | 'heart';
+  href: string;
+}
+
+const sections: SectionItem[] = [
+  { title: 'Administración Central', desc: 'Atención personalizada, cuentas corrientes y resumen digital.', iconName: 'building', href: '/administracion' },
+  { title: 'Cereales & Acopio', desc: 'Pizarra en tiempo real, logística portuaria y camiones propios.', iconName: 'wheat', href: '/cereales' },
+  { title: 'Planta de Silos (70.000 Tn)', desc: '4 centros de acopio en Carhué, Arroyo Venado, Erize y Tres Lagunas.', iconName: 'silo', href: '/planta-silos' },
+  { title: 'Hacienda & Remates', desc: 'Remates feria mensuales, Ganadera Salliqueló, Liniers y MEGANAR.', iconName: 'cattle', href: '/hacienda' },
+  { title: 'Insumos Agropecuarios', desc: 'Semillas fiscalizadas, fertilizantes y reparto en lote con autodescargable.', iconName: 'sprout', href: '/insumos' },
+  { title: 'Combustibles PUMA Energy', desc: 'Distribución oficial PUMA, lubricantes y entrega bonificada a campo.', iconName: 'fuel', href: '/combustibles' },
+  { title: 'Veterinaria & Sanidad', desc: 'Asesoramiento por Médico Veterinario, fármacos y pequeños animales.', iconName: 'veterinary', href: '/veterinaria' },
+  { title: 'Autoservicio & Panadería', desc: 'Supermercado, panadería propia, Cuota Simple y 10% OFF con AL2.', iconName: 'cart', href: '/autoservicio' },
+  { title: 'Ferretería Industrial', desc: 'Herramientas eléctricas, electricidad, seguridad y conexiones.', iconName: 'hammer', href: '/ferreteria' },
+  { title: 'Corralón & Alambrados', desc: 'Postes de quebracho, caldén, varillas, alambres, molinos y tanques.', iconName: 'hammer', href: '/corralon' },
+  { title: 'Repuestos Agrícolas', desc: '50 años de servicio en filtros Deutz, John Deere, Perkins y baterías.', iconName: 'cog', href: '/repuestos' },
+  { title: 'Seguros La Segunda', desc: 'Coberturas de granizo, multirriesgo, vehículos y personas.', iconName: 'shield', href: '/seguros' },
+  { title: 'Avalian Medicina Prepaga', desc: 'Planes de salud con cobertura médica nacional junto a A.C.A.', iconName: 'heart', href: '/avalian' },
+];
+
+// Technical SEO & GEO: Schema.org WebSite JSON-LD
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.cooperativacarhue.com.ar';
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${siteUrl}/#website`,
+  url: siteUrl,
+  name: 'Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina · Carhué',
+  description: 'Portal oficial de la Cooperativa Agrícola Ganadera de Carhué. Pizarra diaria de cereales, remates feria de hacienda, insumos y seguros La Segunda en Adolfo Alsina.',
+  inLanguage: 'es-AR',
+  publisher: {
+    '@id': `${siteUrl}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title="Cooperativa Agrícola Ganadera de Carhué · Pizarra, Hacienda y Servicios Agropecuarios"
+  description="Portal oficial de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué. Pizarra de cereales, remates feria ganaderos, insumos agrícolas y seguros La Segunda."
+  structuredData={websiteSchema}
+>
+  <!-- Hero Institucional (Optimizado para LCP) -->
+  <Hero />
+
+  <!-- Ticker de Cotizaciones de Cereales (Sin CLS) -->
+  <PizarraTicker items={cereales} />
+  {bahia && <section class="bg-brand-white dark:bg-brand-dark-canvas border-b border-brand-border py-6 px-4 sm:px-8" aria-label="Detalle de pizarra Bahía Blanca">
+    <div class="max-w-7xl mx-auto"><p class="text-sm text-brand-ink dark:text-brand-dark-text mb-4"><strong>Bahía Blanca · Precio de Cámara</strong> — fecha {bahia.source_date.split('-').reverse().join('/')} · <a class="underline" href="https://www.bcp.org.ar/" target="_blank" rel="noopener noreferrer">Fuente: Bolsa de Bahía Blanca</a>{Date.now() - new Date(`${bahia.source_date}T12:00:00-03:00`).getTime() > 3 * 86400000 ? ' · Dato anterior: verificá la fecha antes de operar' : ''}</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">{['Trigo Pan','Cebada','Maíz','Girasol','Soja','Sorgo'].map(crop => <div class="border border-brand-border rounded p-3"><strong class="text-brand-deep dark:text-brand-dark-text">{crop}</strong>{(['ARS','USD'] as const).map(currency => { const price = bahia.prices.find(p => p.crop === crop && p.currency === currency); return <p class="text-xs text-brand-ink dark:text-brand-dark-text mt-1">{currency}: {price?.price == null ? 'Sin cotización' : `${price.price.toLocaleString('es-AR')} / tn`}</p>; })}</div>)}</div></div>
+  </section>}
+
+  <!-- Noticias & Comunicados Institucionales (Ubicadas inmediatamente debajo del Hero) -->
+  <section class="bg-brand-wash/60 dark:bg-brand-dark-canvas/50 border-b border-brand-border dark:border-brand-dark-border py-12 sm:py-16 transition-colors" aria-labelledby="noticias-heading">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            ACTUALIDAD & COMUNICADOS
+          </span>
+          <h2 id="noticias-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+            Novedades de la Cooperativa
+          </h2>
+        </div>
+        <a
+          href="/noticias"
+          class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded"
+        >
+          <span>Ir a todas las noticias</span>
+          <Icon name="arrow-right" class="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {noticias.map((item) => (
+          <article class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs overflow-hidden flex flex-col justify-between hover:border-brand-sky dark:hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+            <div>
+              {item.coverImageUrl && (
+                <img
+                  src={item.coverImageUrl}
+                  alt={item.title}
+                  class="w-full h-44 object-cover border-b border-brand-border dark:border-brand-dark-border"
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="176"
+                />
+              )}
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated px-2.5 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">
+                    {item.category}
+                  </span>
+                  <time class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">
+                    {new Date(item.publishedAt).toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })}
+                  </time>
+                </div>
+                <h3 class="font-bold text-lg text-brand-deep dark:text-brand-dark-text mb-2.5 leading-snug hover:text-brand-primary dark:hover:text-brand-sky transition-colors">
+                  <a href={`/noticias/${item.slug}`} class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded">
+                    {item.title}
+                  </a>
+                </h3>
+                <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed line-clamp-3">
+                  {item.excerpt}
+                </p>
+              </div>
+            </div>
+            <div class="px-6 pb-5 pt-0">
+              <a
+                href={`/noticias/${item.slug}`}
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded"
+              >
+                <span>Leer artículo completo</span>
+                <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sección Próximo Remate Feria Destacado -->
+  {proximoRemate && (
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="remate-heading">
+      <div class="bg-gradient-to-r from-brand-deep via-brand-deep to-brand-primary text-brand-white rounded-xl p-6 sm:p-10 shadow-lg relative overflow-hidden border border-brand-primary dark:border-brand-dark-border">
+        
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 rounded-full bg-brand-sky/15 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-8">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+              <span>Hacienda · Próximo Remate Feria</span>
+            </div>
+
+            <h2 id="remate-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-white mb-3 tracking-tight">
+              {proximoRemate.title}
+            </h2>
+
+            <p class="text-brand-pale/90 text-sm sm:text-base mb-6 leading-relaxed max-w-2xl">
+              {proximoRemate.observations || 'Remate presencial y televisado con hacienda de primera calidad, plazos especiales de pago para socios y flete bonificado.'}
+            </p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+              <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-lg border border-brand-white/15">
+                <div class="flex items-center gap-1.5 text-brand-pale mb-1">
+                  <Icon name="calendar" class="w-3.5 h-3.5 text-brand-sky" />
+                  <span class="font-semibold">Fecha & Hora</span>
+                </div>
+                <strong class="text-sm font-bold block text-brand-white">
+                  {new Date(proximoRemate.date).toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' })}
+                </strong>
+                <span class="text-[11px] text-brand-pale/80">{proximoRemate.time || '14:30 hs'}</span>
+              </div>
+
+              <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-lg border border-brand-white/15">
+                <div class="flex items-center gap-1.5 text-brand-pale mb-1">
+                  <Icon name="pin" class="w-3.5 h-3.5 text-brand-sky" />
+                  <span class="font-semibold">Lugar</span>
+                </div>
+                <strong class="text-sm font-bold block text-brand-white">{proximoRemate.location || 'Predio Ferial Carhué'}</strong>
+                <span class="text-[11px] text-brand-pale/80">Carhué, Bs. As.</span>
+              </div>
+
+              <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-lg border border-brand-white/15">
+                <div class="flex items-center gap-1.5 text-brand-pale mb-1">
+                  <Icon name="cattle" class="w-3.5 h-3.5 text-brand-sky" />
+                  <span class="font-semibold">Categoría</span>
+                </div>
+                <strong class="text-sm font-bold block text-brand-white">{proximoRemate.category || 'Invernada y Cría'}</strong>
+                <span class="text-[11px] text-brand-pale/80">Consignación abierta</span>
+              </div>
+
+              <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-lg border border-brand-white/15">
+                <div class="flex items-center gap-1.5 text-brand-pale mb-1">
+                  <Icon name="info" class="w-3.5 h-3.5 text-brand-sky" />
+                  <span class="font-semibold">Cabezas</span>
+                </div>
+                <strong class="text-base font-extrabold text-brand-sky block">
+                  {proximoRemate.headsEstimated ? `${proximoRemate.headsEstimated} vacunos` : 'A confirmar'}
+                </strong>
+                <span class="text-[11px] text-brand-pale/80">Inscriptas a la fecha</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3 justify-center items-stretch lg:items-end">
+            <a
+              href="/hacienda"
+              class="btn-press w-full sm:w-auto text-center bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all duration-150 shadow-md hover:shadow-lg hover:-translate-y-0.5 inline-flex items-center justify-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
+            >
+              <span>Ver Ficha & Orden de Venta</span>
+              <Icon name="arrow-right" class="w-4 h-4 text-brand-deep group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="/contacto"
+              class="btn-press w-full sm:w-auto text-center border border-brand-pale/60 hover:bg-brand-white/10 text-brand-white font-semibold text-xs px-5 py-2.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
+            >
+              Consignar Hacienda con el Equipo
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  )}
+
+  <!-- Grilla de Secciones Operativas (Bento Grid Style) con Soporte Dark Mode -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16" aria-labelledby="secciones-heading">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-brand-border dark:border-brand-dark-border">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          COBERTURA INTEGRAL
+        </span>
+        <h2 id="secciones-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Una cooperativa, todas las soluciones.
+        </h2>
+      </div>
+      <p class="text-sm text-brand-slate dark:text-brand-dark-muted max-w-md">
+        Encontrá cada área de la cooperativa, sus servicios especializados y el contacto directo con nuestros responsables.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {sections.map((sec) => (
+        <a
+          href={sec.href}
+          class="interactive-card group p-5 bg-brand-white dark:bg-brand-dark-surface hover:bg-brand-wash dark:hover:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky dark:hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+        >
+          <div>
+            <div class="w-11 h-11 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated group-hover:bg-brand-primary dark:group-hover:bg-brand-sky text-brand-primary dark:text-brand-sky group-hover:text-brand-white dark:group-hover:text-brand-deep flex items-center justify-center transition-colors mb-3.5 border border-brand-border dark:border-brand-dark-border">
+              <Icon name={sec.iconName} class="w-5 h-5" />
+            </div>
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text group-hover:text-brand-primary dark:group-hover:text-brand-sky transition-colors mb-1.5 flex items-center justify-between">
+              <span>{sec.title}</span>
+              <Icon name="arrow-right" class="w-4 h-4 text-brand-sky group-hover:translate-x-1 transition-transform" />
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {sec.desc}
+            </p>
+          </div>
+          <span class="mt-4 text-[11px] font-bold text-brand-primary dark:text-brand-sky uppercase tracking-wider block">
+            Ver detalles
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Compromiso Social y Comunidad (Damas y Juventud) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="comunidad-heading">
+    <div class="bg-brand-primary dark:bg-brand-dark-surface text-brand-white rounded-xl p-8 sm:p-12 relative overflow-hidden shadow-lg border border-brand-primary dark:border-brand-dark-border">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="text-brand-pale dark:text-brand-sky text-xs font-bold uppercase tracking-widest block mb-2">
+            PARTICIPACIÓN Y COMUNIDAD
+          </span>
+          <h2 id="comunidad-heading" class="text-3xl sm:text-4xl font-extrabold leading-tight mb-4 tracking-tight">
+            Una historia que seguimos construyendo juntos.
+          </h2>
+          <p class="text-brand-pale/90 dark:text-brand-dark-muted text-sm sm:text-base leading-relaxed mb-6">
+            La Cooperativa es también encuentro cívico, desarrollo humano, capacitación para las nuevas generaciones y compromiso con Carhué. Conocé la labor de nuestros grupos activos.
+          </p>
+          <div class="flex flex-wrap gap-4 text-xs font-bold">
+            <a
+              href="/institucional#damas"
+              class="btn-press inline-flex items-center gap-1.5 bg-brand-white text-brand-primary hover:bg-brand-pale px-4 py-2.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white shadow-xs group"
+            >
+              <span>Grupo de Damas</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="/institucional#juventud"
+              class="btn-press inline-flex items-center gap-1.5 bg-brand-white/10 hover:bg-brand-white/20 text-brand-white border border-brand-white/20 px-4 py-2.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white group"
+            >
+              <span>Juventud Agraria</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href="/institucional#historia"
+              class="text-brand-pale dark:text-brand-sky hover:text-brand-white py-2.5 transition-colors underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white rounded"
+            >
+              Libro 40º Aniversario
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-brand-deep/60 dark:bg-brand-dark-elevated backdrop-blur-xs p-6 rounded-xl border border-brand-white/15 dark:border-brand-dark-border text-xs space-y-3.5">
+          <h3 class="font-extrabold text-sm text-brand-sky uppercase tracking-wider flex items-center gap-2">
+            <Icon name="building" class="w-4 h-4 text-brand-sky" />
+            <span>Información de Contacto Rápido</span>
+          </h3>
+          <p class="text-brand-pale/90 dark:text-brand-dark-muted leading-relaxed">
+            Nuestras oficinas centrales se encuentran en <strong>San Martín 1000, Carhué</strong>. Atendemos de lunes a viernes en horario comercial continuo.
+          </p>
+          <div class="pt-2 border-t border-brand-white/15 dark:border-brand-dark-border grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-brand-pale dark:text-brand-dark-text">
+            <div class="flex items-center gap-2">
+              <Icon name="wheat" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span><strong>Mesa de Granos:</strong> (02936) 430481</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="cattle" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span><strong>Hacienda:</strong> (02936) 430482</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="sprout" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span><strong>Insumos:</strong> (02936) 430483</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="shield" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span><strong>Seguros:</strong> (02936) 430484</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

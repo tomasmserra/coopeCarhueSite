@@ -1,0 +1,16 @@
+---
+import { verifyAuth, isAdminOrSuperAdmin } from '@/lib/auth';
+import { query } from '@/lib/db';
+const user = await verifyAuth(Astro.request);
+if (!user) return Astro.redirect('/admin/login');
+if (!isAdminOrSuperAdmin(user)) return new Response('Acceso denegado', { status: 403 });
+Astro.response.headers.set('Cache-Control', 'no-store');
+let consultas: { id: string; tipo: string; datos: Record<string, string>; created_at: Date }[] = [];
+let error = false;
+try {
+  consultas = (await query('SELECT id, tipo, datos, created_at FROM consultas ORDER BY created_at DESC LIMIT 200')).rows as typeof consultas;
+} catch { error = true; }
+const labels: Record<string, string> = { nombre: 'Nombre', productor: 'Productor', telefono: 'Teléfono', email: 'Correo', area: 'Área', mensaje: 'Mensaje', insumo_interes: 'Insumo', hectareas: 'Hectáreas', categoria: 'Categoría', cabezas: 'Cabezas', ramo: 'Tipo de seguro', detalle: 'Detalle' };
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Consultas recibidas · Cooperativa</title></head>
+<body style="margin:0;font-family:system-ui,sans-serif;color:#102D50;background:#EFF8FC"><header style="background:#0A2E67;color:white;padding:1.2rem 5%"><a href="/admin" style="color:white">← Volver al panel</a></header><main style="max-width:1100px;margin:auto;padding:2rem 5%"><h1>Consultas recibidas</h1><p>Últimas 200 consultas, ordenadas de la más reciente a la más antigua.</p>{error ? <p role="alert">No se pudieron cargar las consultas. Intentá nuevamente.</p> : consultas.length === 0 ? <p>Aún no hay consultas recibidas.</p> : <div style="display:grid;gap:1rem">{consultas.map(c => <article style="background:white;border:1px solid #CFE2ED;padding:1.25rem;border-radius:.5rem"><h2 style="margin:0;text-transform:capitalize">{c.tipo}</h2><p><time datetime={new Date(c.created_at).toISOString()}>{new Date(c.created_at).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}</time> · Ref. {c.id}</p><dl>{Object.entries(c.datos).filter(([,v]) => v).map(([k,v]) => <div style="margin:.5rem 0"><dt style="font-weight:bold">{labels[k] || k}</dt><dd style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">{v}</dd></div>)}</dl></article>)}</div>}</main></body></html>

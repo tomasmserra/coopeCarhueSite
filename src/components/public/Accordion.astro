@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  open?: boolean;
+  className?: string;
+}
+
+const { title, open = false, className = '' } = Astro.props;
+---
+
+<details
+  class={`group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border overflow-hidden shadow-2xs transition-colors ${className}`}
+  open={open}
+>
+  <summary class="list-none flex items-center justify-between p-5 cursor-pointer font-bold text-sm sm:text-base text-brand-deep dark:text-brand-white hover:text-brand-primary dark:hover:text-brand-sky select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky">
+    <span class="flex items-center gap-3">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-sky shrink-0" aria-hidden="true"></span>
+      <span>{title}</span>
+    </span>
+    <span class="text-brand-slate dark:text-brand-dark-muted group-open:text-brand-primary dark:group-open:text-brand-sky transition-transform duration-200 group-open:rotate-180 shrink-0 ml-2">
+      <Icon name="chevron-down" class="w-4 h-4" />
+    </span>
+  </summary>
+
+  <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed border-t border-brand-border/40 dark:border-brand-dark-border/40 animate-accordion-down">
+    <slot />
+  </div>
+</details>

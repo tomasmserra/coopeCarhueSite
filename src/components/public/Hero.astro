@@ -1,0 +1,117 @@
+---
+import BrandWave from './BrandWave.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="relative bg-brand-deep text-brand-white overflow-hidden" aria-label="Presentación institucional">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[500px]">
+    
+    <!-- Columna Izquierda: Mensaje Central -->
+    <div class="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 py-16 lg:py-20 z-10">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-brand-white mb-6">
+        <span class="block text-brand-pale text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
+          Cooperativa Agrícola Ganadera de Carhué · Desde 1948
+        </span>
+        El campo nos une.<br />
+        <span class="text-brand-sky">La cooperación</span> nos mueve.
+      </h1>
+      <p class="text-base sm:text-lg text-brand-pale/95 max-w-xl leading-relaxed mb-8">
+        Estamos cerca de quienes producen, trabajan y hacen crecer nuestra comunidad. Servicios integrales en cereales, hacienda, insumos y seguros en Adolfo Alsina.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="/cereales"
+          class="btn-press inline-flex items-center gap-2 bg-brand-white text-brand-primary hover:bg-brand-pale font-bold text-sm px-6 py-3.5 rounded transition-all duration-150 shadow-md hover:shadow-lg hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+        >
+          <span>Pizarra de Granos</span>
+          <Icon name="arrow-right" class="w-4 h-4 text-brand-primary group-hover:translate-x-1 transition-transform" />
+        </a>
+        <a
+          href="/hacienda"
+          class="btn-press inline-flex items-center gap-2 border border-brand-sky text-brand-white hover:bg-brand-sky/20 font-bold text-sm px-6 py-3.5 rounded transition-all duration-150 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+        >
+          <span>Próximos Remates</span>
+          <Icon name="arrow-right" class="w-4 h-4 text-brand-sky group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Tarjeta Institucional de Identidad -->
+    <div class="lg:col-span-5 bg-gradient-to-br from-brand-wash to-brand-pale/60 dark:from-brand-dark-surface dark:to-brand-dark-elevated text-brand-deep dark:text-brand-dark-text relative flex flex-col justify-center p-8 sm:p-12 overflow-hidden border-t lg:border-t-0 lg:border-l border-brand-sky/30 dark:border-brand-dark-border">
+      
+      <!-- Fondo decorativo con ondas -->
+      <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-brand-sky/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-sm mx-auto lg:mx-0">
+        <div class="flex items-center gap-3 mb-6">
+          <img
+            src="/assets/brand/logo-coop-color.png"
+            alt="Emblema Cooperativa Carhué"
+            class="h-16 w-auto object-contain drop-shadow"
+            width="64"
+            height="64"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block">
+              ADOLFO ALSINA · BS. AS.
+            </span>
+            <span class="text-xs text-brand-slate dark:text-brand-dark-muted font-semibold">
+              Asociada a A.C.A. · 1948
+            </span>
+          </div>
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text leading-tight mb-3">
+          Juntos,<br />más cerca.
+        </h2>
+        <div class="w-16 h-1.5 bg-brand-sky rounded-full mb-4" aria-hidden="true"></div>
+
+        <p class="text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6">
+          Asesoramiento agronómico, acopio y comercialización con solidez financiera, transparencia y atención personalizada.
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 text-xs font-bold text-brand-deep">
+          <a
+            href="/insumos"
+            class="group flex items-center justify-between p-3 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Insumos</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform" />
+          </a>
+          <a
+            href="/seguros"
+            class="group flex items-center justify-between p-3 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Seguros</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform" />
+          </a>
+          <a
+            href="/contacto"
+            class="group flex items-center justify-between p-3 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Sucursales</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform" />
+          </a>
+          <a
+            href="http://131.196.1.30/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between p-3 bg-brand-primary text-brand-white rounded hover:bg-brand-deep dark:bg-brand-sky dark:text-brand-deep dark:hover:bg-brand-white hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Portal Socios</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Onda divisoria inferior -->
+  <BrandWave variant="bottom" className="text-brand-wash dark:text-brand-dark-canvas" />
+</section>

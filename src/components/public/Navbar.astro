@@ -1,0 +1,440 @@
+---
+import Icon from './Icon.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  currentPath?: string;
+  isDark?: boolean;
+}
+
+const { currentPath = '/', isDark = false } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/cereales', label: 'Cereales' },
+  { href: '/hacienda', label: 'Hacienda' },
+  { href: '/noticias', label: 'Noticias' },
+  { href: '/institucional', label: 'Institucional' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const agroSections = [
+  { href: '/cereales', label: 'Pizarra y Cereales', icon: 'wheat', desc: 'Precios locales, puertos y acopio' },
+  { href: '/hacienda', label: 'Hacienda & Remates', icon: 'cattle', desc: 'Feria en Carhué y mercado directo' },
+  { href: '/insumos', label: 'Insumos Agrícolas', icon: 'sprout', desc: 'Semillas, fitosanitarios y fertilizantes' },
+  { href: '/combustibles', label: 'Combustibles PUMA', icon: 'fuel', desc: 'Distribución en campo y lubricantes' },
+  { href: '/planta-silos', label: 'Planta de Silos', icon: 'silo', desc: '70.000 Tn de capacidad en 4 plantas' },
+  { href: '/veterinaria', label: 'Veterinaria & Nutrición', icon: 'veterinary', desc: 'Asesoramiento y productos biológicos' },
+];
+
+const commercialSections = [
+  { href: '/autoservicio', label: 'Autoservicio & Panadería', icon: 'cart', desc: 'Panadería propia y Cuota Simple' },
+  { href: '/ferreteria', label: 'Ferretería Industrial', icon: 'hammer', desc: 'Herramientas, obra y electricidad' },
+  { href: '/corralon', label: 'Corralón de Materiales', icon: 'building', desc: 'Postes, alambres, molinos y tanques' },
+  { href: '/repuestos', label: 'Repuestos Agrícolas', icon: 'cog', desc: 'Filtros, correas y rodamientos' },
+  { href: '/seguros', label: 'Seguros La Segunda', icon: 'shield', desc: 'Agrícola, automotor y personas' },
+  { href: '/avalian', label: 'Avalian Cobertura Médica', icon: 'heart', desc: 'Medicina prepaga nacional' },
+  { href: '/administracion', label: 'Administración & Cuentas', icon: 'calculator', desc: 'Estado de cuenta, CLERYSA y pagos' },
+];
+
+const allSections = [...agroSections, ...commercialSections];
+const isSectionActive = allSections.some(s => currentPath === s.href || (s.href !== '/' && currentPath.startsWith(s.href)));
+---
+
+<!-- Barra Superior Informativa -->
+<div class="bg-brand-wash dark:bg-brand-dark-surface border-b border-brand-border dark:border-brand-dark-border text-xs text-brand-deep dark:text-brand-dark-text py-2 px-4 sm:px-8 transition-colors">
+  <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 font-bold tracking-wider uppercase text-brand-primary dark:text-brand-sky">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        Cooperativa de Carhué
+      </span>
+      <span class="hidden md:inline text-brand-slate dark:text-brand-dark-muted" aria-hidden="true">·</span>
+      <span class="hidden md:inline text-brand-slate dark:text-brand-dark-muted">Adolfo Alsina, Buenos Aires</span>
+      <span class="hidden lg:inline text-brand-slate dark:text-brand-dark-muted" aria-hidden="true">·</span>
+      <a href="tel:02936430480" class="hidden lg:inline text-brand-slate dark:text-brand-dark-muted hover:text-brand-primary dark:hover:text-brand-sky transition-colors">
+        Tel: (02936) 430480
+      </a>
+    </div>
+    <div class="flex items-center gap-3 sm:gap-4 text-xs font-semibold">
+      <a
+        href="https://www.agrocanje.com.ar/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-brand-sky transition-colors inline-flex items-center gap-1 text-brand-deep dark:text-brand-dark-text"
+      >
+        <span>Agrocanje</span>
+        <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-brand-sky" />
+      </a>
+      <a
+        href="http://131.196.1.30/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-brand-sky transition-colors inline-flex items-center gap-1 text-brand-deep dark:text-brand-dark-text"
+      >
+        <span>Portal Socios</span>
+        <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-brand-sky" />
+      </a>
+      
+      <!-- Conmutador de Modo Oscuro 100% Zero-JS -->
+      <ThemeToggle isDark={isDark} />
+    </div>
+  </div>
+</div>
+
+<!-- Encabezado Principal y Navegación (Zero-JS) -->
+<header class="bg-brand-white dark:bg-brand-dark-canvas border-b border-brand-border dark:border-brand-dark-border sticky top-0 z-40 shadow-xs transition-colors" role="banner">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      
+      <!-- Logo Oficial e Identidad -->
+      <a
+        href="/"
+        class="flex items-center gap-3.5 group py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded"
+        aria-label="Ir a la página de inicio de la Cooperativa"
+      >
+        <img
+          src="/assets/brand/logo-coop-color.png"
+          alt="Escudo Oficial Cooperativa Agrícola Ganadera de Carhué"
+          class="h-14 w-auto object-contain transition-transform group-hover:scale-105"
+          width="56"
+          height="56"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="flex flex-col">
+          <span class="font-extrabold text-base sm:text-lg leading-tight text-brand-deep dark:text-brand-white tracking-tight group-hover:text-brand-primary dark:group-hover:text-brand-sky transition-colors">
+            Cooperativa Agrícola Ganadera
+          </span>
+          <span class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted font-medium">
+            Ltda. de Adolfo Alsina · Carhué
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación de Escritorio -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Navegación principal">
+        <a
+          href="/"
+          aria-current={currentPath === '/' ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath === '/'
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Inicio
+        </a>
+
+        <a
+          href="/cereales"
+          aria-current={currentPath.startsWith('/cereales') ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath.startsWith('/cereales')
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Cereales
+        </a>
+
+        <a
+          href="/hacienda"
+          aria-current={currentPath.startsWith('/hacienda') ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath.startsWith('/hacienda')
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Hacienda
+        </a>
+
+        <!-- Menú Desplegable de Secciones (Zero-JS mediante hover/focus-within) -->
+        <div class="relative group">
+          <button
+            type="button"
+            class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky inline-flex items-center gap-1 ${
+              isSectionActive && !['/', '/cereales', '/hacienda', '/noticias', '/institucional', '/contacto'].includes(currentPath)
+                ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+                : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+            }`}
+            aria-haspopup="true"
+          >
+            <span>Secciones</span>
+            <Icon name="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+          </button>
+          
+          <div class="hidden group-hover:block group-focus-within:block absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[620px] z-50">
+            <div class="bg-brand-white dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border rounded-xl shadow-2xl p-5 grid grid-cols-2 gap-4">
+              <!-- Columna Agro -->
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60 mb-2 flex items-center gap-1.5">
+                  <Icon name="wheat" class="w-3.5 h-3.5" />
+                  <span>Producción Agropecuaria</span>
+                </p>
+                <div class="flex flex-col gap-1">
+                  {agroSections.map(sec => (
+                    <a
+                      href={sec.href}
+                      class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-brand-wash dark:hover:bg-brand-dark-elevated transition-colors group/item"
+                    >
+                      <div class="p-1.5 rounded bg-brand-wash dark:bg-brand-primary/20 text-brand-primary dark:text-brand-sky shrink-0 group-hover/item:bg-brand-sky group-hover/item:text-brand-white transition-colors">
+                        <Icon name={sec.icon as any} class="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div class="text-xs font-bold text-brand-deep dark:text-brand-white group-hover/item:text-brand-primary dark:group-hover/item:text-brand-sky">
+                          {sec.label}
+                        </div>
+                        <div class="text-[11px] text-brand-slate dark:text-brand-dark-muted leading-tight">
+                          {sec.desc}
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Columna Comercial & Servicios -->
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60 mb-2 flex items-center gap-1.5">
+                  <Icon name="building" class="w-3.5 h-3.5" />
+                  <span>Comercio & Servicios</span>
+                </p>
+                <div class="flex flex-col gap-1">
+                  {commercialSections.map(sec => (
+                    <a
+                      href={sec.href}
+                      class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-brand-wash dark:hover:bg-brand-dark-elevated transition-colors group/item"
+                    >
+                      <div class="p-1.5 rounded bg-brand-wash dark:bg-brand-primary/20 text-brand-primary dark:text-brand-sky shrink-0 group-hover/item:bg-brand-sky group-hover/item:text-brand-white transition-colors">
+                        <Icon name={sec.icon as any} class="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div class="text-xs font-bold text-brand-deep dark:text-brand-white group-hover/item:text-brand-primary dark:group-hover/item:text-brand-sky">
+                          {sec.label}
+                        </div>
+                        <div class="text-[11px] text-brand-slate dark:text-brand-dark-muted leading-tight">
+                          {sec.desc}
+                        </div>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="/noticias"
+          aria-current={currentPath.startsWith('/noticias') ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath.startsWith('/noticias')
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Noticias
+        </a>
+
+        <a
+          href="/institucional"
+          aria-current={currentPath.startsWith('/institucional') ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath.startsWith('/institucional')
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Institucional
+        </a>
+
+        <a
+          href="/contacto"
+          aria-current={currentPath.startsWith('/contacto') ? 'page' : undefined}
+          class={`px-3 py-2 text-sm font-bold transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+            currentPath.startsWith('/contacto')
+              ? 'text-brand-primary dark:text-brand-sky border-b-2 border-brand-sky bg-brand-wash dark:bg-brand-dark-surface shadow-xs'
+              : 'text-brand-ink dark:text-brand-dark-text hover:text-brand-primary dark:hover:text-brand-sky hover:bg-brand-wash/70 dark:hover:bg-brand-dark-surface'
+          }`}
+        >
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Botón de Acción Rápida -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a
+          href="/cereales"
+          class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+        >
+          <span>Pizarra Hoy</span>
+          <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-pale" />
+        </a>
+      </div>
+
+      <!-- Control Menú Hamburguesa Móvil (Zero-JS mediante checkbox CSS accesible) -->
+      <div class="flex items-center lg:hidden relative">
+        <input
+          type="checkbox"
+          id="mobile-nav-toggle"
+          class="peer sr-only"
+          aria-label="Abrir o cerrar menú de navegación"
+        />
+        <label
+          for="mobile-nav-toggle"
+          class="p-2 rounded text-brand-deep dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated cursor-pointer border border-brand-border dark:border-brand-dark-border flex items-center justify-center select-none focus-within:ring-2 focus-within:ring-brand-sky"
+          title="Menú de opciones"
+        >
+          <span class="sr-only">Menú</span>
+          <span class="peer-checked:hidden block">
+            <Icon name="menu" class="w-6 h-6" />
+          </span>
+          <span class="hidden peer-checked:block">
+            <Icon name="close" class="w-6 h-6" />
+          </span>
+        </label>
+
+        <!-- Dropdown Móvil Puro HTML/CSS sin JS -->
+        <div class="hidden peer-checked:block fixed inset-x-0 top-20 max-h-[calc(100vh-5rem)] overflow-y-auto bg-brand-white dark:bg-brand-dark-surface border-b border-brand-border dark:border-brand-dark-border shadow-2xl p-6 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+          <nav class="flex flex-col gap-2 pb-6" aria-label="Navegación móvil">
+            <a
+              href="/"
+              aria-current={currentPath === '/' ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath === '/'
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Inicio
+            </a>
+
+            <a
+              href="/cereales"
+              aria-current={currentPath.startsWith('/cereales') ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath.startsWith('/cereales')
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Cereales & Pizarra
+            </a>
+
+            <a
+              href="/hacienda"
+              aria-current={currentPath.startsWith('/hacienda') ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath.startsWith('/hacienda')
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Hacienda & Remates
+            </a>
+
+            <!-- Acordeón Secciones Móvil (Zero-JS) -->
+            <details class="group/msec rounded-lg border border-brand-border/60 dark:border-brand-dark-border/60 p-2 my-1" open={isSectionActive && !['/', '/cereales', '/hacienda', '/noticias', '/institucional', '/contacto'].includes(currentPath)}>
+              <summary class="list-none cursor-pointer px-3 py-2 text-base font-bold text-brand-deep dark:text-brand-white flex items-center justify-between select-none">
+                <span>Todas las Secciones & Servicios</span>
+                <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/msec:rotate-180 text-brand-sky" />
+              </summary>
+              <div class="pt-2 pl-2 flex flex-col gap-1 border-t border-brand-border/40 dark:border-brand-dark-border/40 mt-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mt-1 mb-0.5">Producción Agropecuaria</p>
+                {agroSections.map(sec => (
+                  <a
+                    href={sec.href}
+                    class={`flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded ${
+                      currentPath === sec.href
+                        ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated font-bold'
+                        : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+                    }`}
+                  >
+                    <Icon name={sec.icon as any} class="w-4 h-4 text-brand-sky" />
+                    <span>{sec.label}</span>
+                  </a>
+                ))}
+                
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mt-3 mb-0.5">Comercio & Servicios</p>
+                {commercialSections.map(sec => (
+                  <a
+                    href={sec.href}
+                    class={`flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded ${
+                      currentPath === sec.href
+                        ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated font-bold'
+                        : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+                    }`}
+                  >
+                    <Icon name={sec.icon as any} class="w-4 h-4 text-brand-sky" />
+                    <span>{sec.label}</span>
+                  </a>
+                ))}
+              </div>
+            </details>
+
+            <a
+              href="/noticias"
+              aria-current={currentPath.startsWith('/noticias') ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath.startsWith('/noticias')
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Noticias
+            </a>
+
+            <a
+              href="/institucional"
+              aria-current={currentPath.startsWith('/institucional') ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath.startsWith('/institucional')
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Institucional
+            </a>
+
+            <a
+              href="/contacto"
+              aria-current={currentPath.startsWith('/contacto') ? 'page' : undefined}
+              class={`px-4 py-3 text-base font-bold rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky ${
+                currentPath.startsWith('/contacto')
+                  ? 'text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated border-l-4 border-brand-sky'
+                  : 'text-brand-ink dark:text-brand-dark-text hover:bg-brand-wash dark:hover:bg-brand-dark-elevated'
+              }`}
+            >
+              Contacto
+            </a>
+
+            <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex flex-col gap-3">
+              <a
+                href="/cereales"
+                class="inline-flex items-center justify-center gap-2 w-full text-center bg-brand-primary text-brand-white py-3 rounded-lg font-bold uppercase text-sm tracking-wider hover:bg-brand-deep transition-colors"
+              >
+                <span>Consultar Pizarra de Cereales</span>
+                <Icon name="arrow-right" class="w-4 h-4 text-brand-pale" />
+              </a>
+              <div class="flex items-center justify-between pt-2 text-xs font-bold text-brand-slate dark:text-brand-dark-muted">
+                <a href="https://www.agrocanje.com.ar/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-sky inline-flex items-center gap-1">
+                  <span>Agrocanje</span>
+                  <Icon name="arrow-up-right" class="w-3 h-3 text-brand-sky" />
+                </a>
+                <a href="http://131.196.1.30/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-sky inline-flex items-center gap-1">
+                  <span>Portal Socios</span>
+                  <Icon name="arrow-up-right" class="w-3 h-3 text-brand-sky" />
+                </a>
+                <ThemeToggle isDark={isDark} />
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>

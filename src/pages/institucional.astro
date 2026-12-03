@@ -1,0 +1,559 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import Accordion from '@/components/public/Accordion.astro';
+import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
+
+const consejo = [
+  { cargo: 'Presidente', nombre: 'César Roberto Rolandi' },
+  { cargo: 'Vicepresidente', nombre: 'Eduardo José Roth' },
+  { cargo: 'Secretaria', nombre: 'María Carolina Hiriart' },
+  { cargo: 'Prosecretario', nombre: 'Mario Rafael Reguera' },
+  { cargo: 'Tesorero', nombre: 'Alfredo Jacquemard' },
+  { cargo: 'Protesorero', nombre: 'Javier Alejandro Bauser' },
+  { cargo: 'Vocal Titular 1°', nombre: 'Sergio Hernán Neubauer' },
+  { cargo: 'Vocal Titular 2°', nombre: 'Gustavo Raúl Penna' },
+  { cargo: 'Vocal Titular 3°', nombre: 'Diego Oscar Rodriguez' },
+  { cargo: 'Síndica Titular', nombre: 'Rosana Inés Peñalba' },
+  { cargo: 'Síndico Suplente', nombre: 'Gustavo Alfredo Gonzalez' },
+];
+
+const consejerosSuplentes = [
+  { cargo: 'Consejero Suplente 1°', nombre: 'Guillermo Omar Hiriart' },
+  { cargo: 'Consejero Suplente 2°', nombre: 'Fabio Gustavo Menvielle' },
+  { cargo: 'Consejero Suplente 3°', nombre: 'Gabriel Uribe Echevarria' },
+  { cargo: 'Consejero Suplente 4°', nombre: 'Oscar José Rodriguez' },
+];
+
+const consejosHistoricos = [
+  {
+    periodo: 'Período 2020 / 2021',
+    presidencia: 'Oscar José Rodriguez',
+    detalle: 'Vice: Sergio Hernán Neubauer · Secr: Marcelo Ariel Ebertz · Prosecr: Gustavo Alfredo González · Tes: Ruben Roberto Dardano · Protes: Eduardo José Roth · Vocales: Omar Schmidt, Gustavo José Gartner, Guillermo Miguel Kriger · Síndico: Sergio Baratcabal',
+  },
+  {
+    periodo: 'Período 2017 / 2018',
+    presidencia: 'Sergio Baratcabal',
+    detalle: 'Vice: José Fernando Moscardi · Secr: Ariel Marcelo Ebertz · Prosecr: Antonio Lucas Reguera · Tes: César Roberto Rolandi · Protes: Javier Alejandro Bauser · Vocales: Rubén Roberto Dárdano, Gustavo José Gartner, Miguel Guillermo Kriger · Síndico: Daniel Defendente Vercellino',
+  },
+  {
+    periodo: 'Período 1986 (Reactivación Juventud y Expansión)',
+    presidencia: 'Oscar Rodríguez / Comisiones Históricas',
+    detalle: 'Impulso al cooperativismo de base, consolidación de la planta de silos, ampliación de servicios de acopio y reactivación formal del núcleo juvenil.',
+  },
+  {
+    periodo: 'Primer Consejo Fundacional (30 de Octubre de 1946)',
+    presidencia: 'Pedro F. Fernández',
+    detalle: 'Electo por la Asamblea de Productores en la Sociedad Italiana. Miembros fundadores: Sabino Rodriguez, Luis R. Baston, Augusto A. Barré, Luis Corradini, Serafín Fontana, Modesto Moro. Redacción original de estatutos aprobados el 14/11/1946.',
+  },
+];
+
+const principios = [
+  { num: '1', title: 'Adhesión Voluntaria y Abierta', desc: 'Sin discriminación de género, raza o creencia para todos los productores.' },
+  { num: '2', title: 'Gestión Democrática', desc: 'Un asociado, un voto. Gobierno participativo mediante asambleas anuales.' },
+  { num: '3', title: 'Participación Económica', desc: 'Retorno equitativo de excedentes en proporción a las operaciones realizadas.' },
+  { num: '4', title: 'Autonomía e Independencia', desc: 'Entidad de autogestión controlada soberanamente por sus socios.' },
+  { num: '5', title: 'Educación y Capacitación', desc: 'Formación permanente para asociados, jóvenes, dirigentes y empleados.' },
+  { num: '6', title: 'Cooperación entre Cooperativas', desc: 'Integración activa a través de la Asociación de Cooperativas Argentinas (A.C.A.).' },
+  { num: '7', title: 'Compromiso con la Comunidad', desc: 'Desarrollo sustentable de Carhué y los distritos de Adolfo Alsina.' },
+];
+
+const faqInstitucional = [
+  {
+    title: '¿Quiénes pueden asociarse a la cooperativa y cuáles son los requisitos?',
+    content: 'Puede ser asociado todo productor agropecuario persona física o jurídica que desarrolle su actividad productiva en el partido de Adolfo Alsina o zonas de influencia, suscriba e integre las cuotas de capital social establecidas por el Estatuto y cuente con la aprobación del Consejo de Administración.',
+  },
+  {
+    title: '¿Cuándo y cómo se celebran las Asambleas Generales Ordinarias?',
+    content: 'La Asamblea General Ordinaria se convoca anualmente dentro de los cuatro meses posteriores al cierre de cada ejercicio económico (cierre el 31 de octubre). En ella, los asociados ejercen su derecho democrático de "un socio, un voto" para aprobar la Memoria y Balance General y renovar parcialmente los miembros del Consejo de Administración y la Sindicatura.',
+  },
+  {
+    title: '¿Cómo se distribuyen los excedentes y el retorno cooperativo?',
+    content: 'De acuerdo con la Ley 20.337 y el estatuto social, los excedentes repartibles que arroja el ejercicio no constituyen ganancias comerciales sino economías logradas por la gestión colectiva. Se destinan a fondos legales de reserva y educación cooperativa, y el remanente se distribuye equitativamente entre los socios en proporción estricta al volumen de operaciones comerciales realizadas.',
+  },
+  {
+    title: '¿Qué vínculo institucional mantiene la Cooperativa con A.C.A. y La Segunda?',
+    content: 'Nuestra cooperativa es socia fundadora y miembro pleno de la Asociación de Cooperativas Argentinas (A.C.A. C.L.), lo que brinda a nuestros asociados respaldo exportador, acceso a insumos de máxima pureza y presencia en terminales portuarias. Asimismo, actuamos como agencia oficial del Grupo Asegurador La Segunda y avalamos la cobertura de salud de Avalian.',
+  },
+];
+---
+
+<BaseLayout
+  title="Institucional · Cooperativa Agrícola Ganadera de Carhué"
+  description="Historia, Consejo de Administración, Juventud Agraria, Grupo de Damas y valores del cooperativismo agropecuario en Carhué."
+  breadcrumbs={[{ name: 'Institucional', href: '/institucional' }]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Institucional</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Nuestra Identidad</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Nuestra Identidad Institucional
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Más de 75 años de trayectoria uniendo el esfuerzo de los productores de Adolfo Alsina y la región en pos del desarrollo agropecuario y solidario.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+    
+    <!-- Reseña Histórica con soporte Dark Mode -->
+    <section id="historia" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" aria-labelledby="historia-heading">
+      <div class="lg:col-span-7 space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+          TRAYECTORIA Y RAÍCES
+        </span>
+        <h2 id="historia-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Nuestra Historia: El sueño de los pioneros
+        </h2>
+        <p>
+          Corre el año 1946 cuando numerosos hijos de aquellos colonos que labraron las tierras de Carhué sienten la urgente necesidad de aunar esfuerzos para defender el fruto de su producción. Movidos por ese ideal solidario, los pioneros <strong class="text-brand-ink dark:text-brand-dark-text">Sabino Rodríguez, Luis R. Bastón, Augusto A. Barré, Luis Corradini, Serafín Fontana, Modesto Moro y Pedro F. Fernández</strong> convocan a una asamblea histórica en la Sociedad Italiana el 26 de octubre de 1946.
+        </p>
+        <p>
+          Tras intensos debates, el <strong class="text-brand-ink dark:text-brand-dark-text">14 de Noviembre de 1946</strong> la Asamblea General aprueba por unanimidad los estatutos sociales, consagrándose como la fecha fundacional canónica de la <strong class="text-brand-ink dark:text-brand-dark-text">Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina</strong>, formalizada mediante Personería Jurídica bajo el Decreto Provincial N° 36.624 del 16 de Agosto de 1947.
+        </p>
+        <p>
+          El 7 de abril de 1947 la entidad abre oficialmente sus puertas a la comunidad en "Casa Candina" (Yrigoyen y San Martín), incorporando como primer gerente al experimentado funcionario de la Cooperativa de Puán, Sr. Miguel Ignacio Juanena. Desde entonces, el crecimiento ha sido ininterrumpido: 70.000 toneladas de acopio, plantas de silos estratégicas, moderna red de distribución de combustibles PUMA, servicios agropecuarios integrales, ferretería, corralón y autoservicio comunitario.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-4">
+          <a
+            href="#requisitos-asociado"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
+          >
+            <Icon name="info" class="w-4 h-4" />
+            <span>Requisitos para Asociarse</span>
+          </a>
+          <a
+            href="#balances"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
+          >
+            <Icon name="document" class="w-4 h-4" />
+            <span>Memoria y Balance General</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/institucional/fundadores-sede-historica.png"
+              alt="Fotografía histórica de los fundadores y primera sede social de la Cooperativa en Casa Candina"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="600"
+              height="375"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5">Sede Fundacional & Pioneros (1947)</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Primer local social en Yrigoyen y San Martín ("Casa Candina"), punto de partida del cooperativismo en Adolfo Alsina.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/institucional/acta-convocatoria-1946.jpg"
+              alt="Facsímil del acta de convocatoria original a la asamblea del 26 de octubre de 1946 en la Sociedad Italiana"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="600"
+              height="375"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5">Acta de Convocatoria Original (1946)</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Documento canónico que dio origen a la asamblea constitutiva en la Sociedad Italiana de Carhué.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Consejo de Administración Período 2026 -->
+    <section id="consejo" aria-labelledby="consejo-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          GOBIERNO Y REPRESENTACIÓN
+        </span>
+        <h2 id="consejo-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Consejo de Administración · Período 2026
+        </h2>
+        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
+          Cuerpo directivo electo democráticamente por la Asamblea General Ordinaria de Asociados.
+        </p>
+      </div>
+
+      <!-- Fotografía Oficial del Consejo de Administración 2026 -->
+      <figure class="mb-8 overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+        <div class="overflow-hidden aspect-21/9 bg-brand-wash dark:bg-brand-dark-bg">
+          <img
+            src="/assets/institucional/consejo-administracion-2026.jpg"
+            alt="Fotografía oficial del Consejo de Administración de la Cooperativa de Carhué · Período 2026"
+            class="w-full h-full object-cover"
+            width="1200"
+            height="514"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-brand-border dark:border-brand-dark-border">
+          <span class="font-bold text-brand-deep dark:text-brand-white">
+            Cuerpo Directivo Oficial · Ejercicio 2026 en el Salón de Asambleas
+          </span>
+          <span class="text-brand-slate dark:text-brand-dark-muted text-[11px]">
+            Presidente: César Roberto Rolandi · Sede Central Carhué
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        {consejo.map((item) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs flex items-center justify-between hover:border-brand-sky transition-colors">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block">
+                {item.cargo}
+              </span>
+              <strong class="text-sm text-brand-deep dark:text-brand-dark-text font-bold">
+                {item.nombre}
+              </strong>
+            </div>
+            <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+          </div>
+        ))}
+      </div>
+
+      <div class="bg-brand-wash dark:bg-brand-dark-surface/50 p-6 rounded-xl border border-brand-border dark:border-brand-dark-border">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-3">
+          Consejeros Suplentes
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {consejerosSuplentes.map((item) => (
+            <div class="bg-brand-white dark:bg-brand-dark-surface p-3 rounded-lg border border-brand-border dark:border-brand-dark-border">
+              <span class="text-[10px] text-brand-slate dark:text-brand-dark-muted block uppercase font-medium">{item.cargo}</span>
+              <strong class="text-brand-deep dark:text-brand-dark-text font-bold">{item.nombre}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Acordeón de Consejos Históricos -->
+      <div class="mt-6">
+        <details class="group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-4 shadow-xs">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
+            <span>Ver Registro de Consejos de Administración Históricos (1946 - 2022)</span>
+            <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open:rotate-180 text-brand-primary dark:text-brand-sky" />
+          </summary>
+          <div class="mt-4 pt-4 border-t border-brand-border dark:border-brand-dark-border space-y-6 text-xs text-brand-slate dark:text-brand-dark-muted">
+            <!-- Galería de Consejos Anteriores -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+                <img
+                  src="/assets/institucional/consejo-administracion-2022.png"
+                  alt="Consejo de Administración Período 2022"
+                  class="w-full h-36 object-cover"
+                  width="400"
+                  height="150"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="p-2 text-[11px] font-bold text-center text-brand-deep dark:text-brand-white">
+                  Consejo de Administración 2022
+                </figcaption>
+              </figure>
+
+              <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+                <img
+                  src="/assets/institucional/consejo-administracion-2021.jpg"
+                  alt="Consejo de Administración Período 2021"
+                  class="w-full h-36 object-cover"
+                  width="400"
+                  height="150"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="p-2 text-[11px] font-bold text-center text-brand-deep dark:text-brand-white">
+                  Consejo de Administración 2021
+                </figcaption>
+              </figure>
+
+              <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+                <img
+                  src="/assets/institucional/consejo-administracion-2020.png"
+                  alt="Consejo de Administración Período 2020"
+                  class="w-full h-36 object-cover"
+                  width="400"
+                  height="150"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="p-2 text-[11px] font-bold text-center text-brand-deep dark:text-brand-white">
+                  Consejo de Administración 2020
+                </figcaption>
+              </figure>
+            </div>
+
+            {consejosHistoricos.map((ch) => (
+              <div class="p-3 bg-brand-wash dark:bg-brand-dark-bg/60 rounded-lg">
+                <span class="font-extrabold text-brand-primary dark:text-brand-sky block text-xs">{ch.periodo}</span>
+                <strong class="text-brand-deep dark:text-brand-dark-text block mb-1 font-bold">Presidencia: {ch.presidencia}</strong>
+                <p class="leading-relaxed">{ch.detalle}</p>
+              </div>
+            ))}
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Grupo de Damas y Juventud Agraria -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8" aria-label="Grupos sociales y formativos">
+      
+      <!-- Grupo de Damas -->
+      <div id="damas" class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            PARTICIPACIÓN SOCIAL · DESDE SEPTIEMBRE DE 1989
+          </span>
+          <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3 tracking-tight">
+            Grupo de Damas Cooperativistas
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
+            Iniciado en septiembre de 1989 por iniciativa de mujeres rurales vinculadas al quehacer agropecuario e invitadas por el Consejo de Administración. Tras intercambios con el grupo Hogar Rural de Puán, formalizó su primera comisión el 14 de diciembre de 1989 presidida por Lía S. de Baratcabal. Actualmente presidido por Hilda B. de Rodriguez, impulsa cursos de capacitación familiar, salud comunitaria y apoyo solidario permanente.
+          </p>
+          <ul class="space-y-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold mb-6">
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Acciones solidarias y colaboración en balances anuales</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Talleres de capacitación y prevención en salud</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Integración en redes de mujeres cooperativistas</span>
+            </li>
+          </ul>
+        </div>
+        <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border">
+          <a
+            href="/contacto"
+            class="text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"
+          >
+            <span>Sumarse al Grupo de Damas</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Juventud Agraria -->
+      <div id="juventud" class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            NUEVAS GENERACIONES · FUNDADA EL 7 DE ABRIL DE 1951
+          </span>
+          <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3 tracking-tight">
+            Juventud Agraria Cooperativista
+          </h3>
+
+          <!-- Foto destacada Juventud -->
+          <div class="mb-4 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg aspect-16/9">
+            <img
+              src="/assets/juventud/encuentro-nacional-juventudes.png"
+              alt="Encuentro Nacional de Juventudes de la Asociación de Cooperativas Argentinas"
+              class="w-full h-full object-cover"
+              width="600"
+              height="338"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
+            Fundada el 7 de abril de 1951 con la presencia del Consejo Central de Juventudes de A.C.A., eligiendo como primer presidente a Antonio Cricco. Tras décadas de labor cultural, bibliotecas rurales y cursos contables, se reactivó formalmente en 1986 por iniciativa de Oscar Rodríguez. Hoy es el semillero de formación dirigencial para los jóvenes del distrito.
+          </p>
+          <ul class="space-y-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold mb-6">
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Formación dirigencial junto a A.C.A. Jóvenes</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Campañas solidarias para el Hospital San Martín y Garrahan</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+              <span>Participación en Plenarios y Encuentros Nacionales</span>
+            </li>
+          </ul>
+
+          <!-- Mini Galería Reuniones de Juventud -->
+          <div class="grid grid-cols-3 gap-2 mb-6">
+            <img
+              src="/assets/juventud/juventud-reunion-01.jpg"
+              alt="Reunión de la Juventud Agraria en la sede cooperativa"
+              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              width="150"
+              height="80"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/assets/juventud/juventud-reunion-02.jpg"
+              alt="Taller de capacitación y debate de jóvenes cooperativistas"
+              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              width="150"
+              height="80"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src="/assets/juventud/juventud-reunion-03.jpg"
+              alt="Actividades comunitarias de la Juventud Agraria de Carhué"
+              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              width="150"
+              height="80"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+        <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border">
+          <a
+            href="/contacto"
+            class="text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"
+          >
+            <span>Participar en Juventud Agraria</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Sección de Balances y Memorias Institucionales -->
+    <section id="balances" aria-labelledby="balances-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 rounded-xl border border-brand-border dark:border-brand-dark-border">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          TRANSPARENCIA Y RENDICIÓN DE CUENTAS
+        </span>
+        <h2 id="balances-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-2">
+          Memoria y Balances Generales
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6">
+          Ponemos a disposición de nuestros asociados y de la comunidad los estados contables, cuadros de resultados e informes de auditoría aprobados en Asamblea General Ordinaria.
+        </p>
+
+        <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+              <Icon name="document" class="w-5 h-5" />
+            </div>
+            <div>
+              <strong class="text-sm text-brand-deep dark:text-brand-dark-text font-bold block">
+                Balance General N° 76 · Ejercicio Económico
+              </strong>
+              <span class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">
+                Documento contable oficial en formato PDF (2.07 MB)
+              </span>
+            </div>
+          </div>
+          <a
+            href="https://cooperativacarhue.com.ar/docs/BALANCE_76.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-press inline-flex items-center gap-2 bg-brand-primary text-brand-white hover:bg-brand-deep hover:-translate-y-0.5 px-4 py-2 rounded-lg text-xs font-bold transition-all duration-150 shadow-xs group"
+          >
+            <span>Descargar PDF</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Principios Cooperativos -->
+    <section aria-labelledby="principios-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          VALORES FUNDAMENTALES
+        </span>
+        <h2 id="principios-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Los 7 Principios Cooperativos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {principios.map((p) => (
+          <div class="interactive-card group bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+            <span class="text-2xl font-extrabold text-brand-sky block mb-2">{p.num}</span>
+            <h4 class="font-extrabold text-sm text-brand-deep dark:text-brand-dark-text mb-1">{p.title}</h4>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Acordeón de Gobernanza y Preguntas Institucionales -->
+    <section aria-labelledby="faq-inst-heading">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          ORGANIZACIÓN Y ESTATUTOS
+        </span>
+        <h2 id="faq-inst-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Gobernanza y Participación Societaria
+        </h2>
+      </div>
+
+      <Accordion items={faqInstitucional} />
+    </section>
+
+  </div>
+
+  <!-- Modal Zero-JS para Requisitos de Afiliación de Socios -->
+  <ModalZeroJS
+    id="requisitos-asociado"
+    title="Requisitos de Ingreso para Nuevos Asociados Productores"
+    maxWidth="max-w-2xl"
+  >
+    <div class="space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+      <p>
+        Para formar parte como socio activo de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina, el productor debe cumplimentar el siguiente legajo en nuestra sede de administración:
+      </p>
+
+      <ul class="list-disc pl-5 space-y-2 text-brand-deep dark:text-brand-dark-text font-medium">
+        <li>Presentación de solicitud formal de ingreso dirigida al Consejo de Administración.</li>
+        <li>Constancia de CUIT y acreditación de actividad agropecuaria en el partido o región (RENSPA ganadero o padrón agrícola).</li>
+        <li>Suscripción e integración de las cuotas sociales mínimas fijadas en el Estatuto Social.</li>
+        <li>Aceptación plena de los derechos y obligaciones estipuladas por la Ley de Cooperativas 20.337.</li>
+      </ul>
+
+      <p>
+        Una vez aprobada el alta por el Consejo de Administración, el productor accede de manera inmediata a la cuenta corriente cooperativa, tarifas preferenciales de acopio, condiciones de canje cereal y derecho a voz y voto en las Asambleas Generales.
+      </p>
+
+      <div class="pt-2 flex justify-end">
+        <a
+          href="/contacto"
+          class="bg-brand-primary text-brand-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-brand-deep transition-colors"
+        >
+          Contactar con Mesa Societaria
+        </a>
+      </div>
+    </div>
+  </ModalZeroJS>
+</BaseLayout>

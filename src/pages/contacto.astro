@@ -1,0 +1,484 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { guardarConsulta } from '@/lib/consultas';
+import Accordion from '@/components/public/Accordion.astro';
+
+const directory = [
+  { section: 'Conmutador Central / Mesa de Entradas', tel: '(02936) 430480', cel: '', email: 'contacto@cooperativacarhue.com.ar', address: 'San Martín 1000', contact: 'Mesa de Entradas' },
+  { section: 'Gerencia General & Subgerencia', tel: '(02936) 430480 Int. 106 / 105', cel: '02923-15645320 / 15423076', email: 'gerencia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Cra. Mariana Pronsati / Cr. Mauro Schmidt' },
+  { section: 'Finanzas & Tesorería', tel: '(02936) 430480 Int. 103', cel: '02923-15651605', email: 'finanzas.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Nestor Schiel' },
+  { section: 'Cuentas Corrientes & Contaduría', tel: '(02936) 430480 Int. 111', cel: '', email: 'cuentascorrientes.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Rosana Fino / Cr. Rudy Benjamin' },
+  { section: 'Caja & Proveedores', tel: '(02936) 430480 Int. 101', cel: '02923-15658665', email: 'proveedores.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Carlos Rodríguez / Carolina Prost' },
+  { section: 'Cereales, Fijaciones & Acopio', tel: '(02936) 430480 Int. 109', cel: '02923-568743 / 15560971', email: 'acopio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Pablo Detzel / Edgardo Losa / Daniel Gomez / Valeria Guillot' },
+  { section: 'Hacienda & Remates Feria', tel: '(02936) 430480', cel: '02923-15506230', email: 'hacienda@cooperativacarhue.com.ar', address: 'San Martín 1000', contact: 'Med. Vet. Fernando López' },
+  { section: 'Insumos Agropecuarios & Semillas', tel: '(02936) 430480', cel: '02923-15649019 / 461786 / 462385', email: 'agronomia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Ing. Lucas Martínez / Ing. Florencia López / Ing. Sebastián Rovein' },
+  { section: 'Combustibles & Lubricantes PUMA', tel: '(02936) 430480', cel: '02923-461786', email: 'combustibles@cooperativacarhue.com.ar', address: 'Acceso Av. Colón', contact: 'Servicio de Entrega a Campo' },
+  { section: 'Ferretería & Herramientas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Corralón, Alambrados & Molinería', tel: '(02936) 430480 Int. 114', cel: '02923-15420232', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Repuestos & Filtros Agrícolas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Autoservicio & Panadería Propia', tel: '(02936) 430480 Int. 116', cel: '02936-15418127', email: 'autoservicio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Valeria Ricolds' },
+  { section: 'Seguros La Segunda & El Progreso', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'cagla@lasegunda.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
+  { section: 'Avalian Medicina Prepaga', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'seguros-acasaludcoop@invertel.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
+  { section: 'Veterinaria & Sanidad Animal', tel: '(02936) 430480 Int. 133', cel: '02923-484248', email: 'braianvete@gmail.com', address: 'San Martín 1000', contact: 'Med. Vet. Braian Alcetegaray' },
+  { section: 'Planta Silos Carhué & Despacho Camiones', tel: '(02936) 432673', cel: '02923-15568743 / 15423080 / 15461787', email: 'camiones.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Pablo Detzel / Jorge Paladino / Guillermo Sequeira' },
+  { section: 'Recursos Humanos / Búsquedas Laborales', tel: '(02936) 430480', cel: '', email: 'busquedasrrhh.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Envío de CV y Postulaciones' },
+];
+
+const schedules = [
+  { area: 'Administración Central', days: 'Lunes a Viernes', hours: '08:00 a 17:00 hs (Horario corrido)', note: 'Sábados cerrado' },
+  { area: 'Autoservicio & Panadería', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 15:00 a 19:00 hs', note: 'Sábados de 08:00 a 12:30 hs' },
+  { area: 'Ferretería y Seguros', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 15:00 a 19:00 hs', note: 'Sábados de 08:00 a 12:00 hs' },
+  { area: 'Corralón y Planta de Silos', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 14:00 a 18:00 hs', note: 'Sábados de 08:00 a 12:00 hs' },
+];
+
+// Server-side action para Formulario de Contacto General Zero-JS
+let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const honeypot = data.get('empresa_verificacion');
+    if (honeypot) {
+      formFeedback = { type: 'success', text: 'Mensaje recibido correctamente.' };
+    } else {
+      const nombre = data.get('nombre')?.toString().trim();
+      const email = data.get('email')?.toString().trim();
+      const telefono = data.get('telefono')?.toString().trim();
+      const area = data.get('area')?.toString().trim() || 'Administración';
+      const mensaje = data.get('mensaje')?.toString().trim();
+
+      if (!nombre || !telefono || !mensaje) {
+        formFeedback = { type: 'error', text: 'Por favor complete su nombre, teléfono y mensaje.' };
+      } else {
+        await guardarConsulta('contacto', data);
+        formFeedback = {
+          type: 'success',
+          text: `¡Gracias ${nombre}! Su mensaje destinado a "${area}" ha sido registrado. Nos comunicaremos al ${telefono} ${email ? `o al correo ${email}` : ''} a la brevedad.`,
+        };
+      }
+    }
+  } catch {
+    formFeedback = { type: 'error', text: 'Ocurrió un error al enviar el mensaje. Por favor intente telefónicamente.' };
+  }
+}
+
+// Technical SEO & GEO: Schema.org FAQPage JSON-LD
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo solicitar la apertura o consulta de Cuenta Corriente societaria?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Los productores interesados pueden acercarse a la Mesa de Entradas en San Martín 1000 con CUIT y DNI, o consultar su estado contable a través del conmutador (02936) 430480. También se encuentra habilitado el Portal de Socios web para consulta remota las 24 hs.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Dónde se retiran las órdenes de compra para Ferretería, Corralón y Autoservicio?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Las compras se realizan de forma directa en cada una de las sucursales centrales de San Martín 1000 identificándose como asociado habilitado, imputándose en cuenta corriente o abonándose con descuentos especiales.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Contacto & Teléfonos de Guardia · Cooperativa de Carhué · Adolfo Alsina"
+  description="Teléfonos directos, direcciones de las 4 plantas de silos, WhatsApp de guardia y horarios de atención de la Cooperativa Agrícola Ganadera de Carhué."
+  breadcrumbs={[{ name: 'Contacto & Sedes', href: '/contacto' }]}
+  structuredData={faqSchema}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Contacto & Sedes</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Canales de Contacto & Directorio Telefónico
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Comunicate de forma directa con cada uno de los responsables de sección y plantas operativas de la Cooperativa.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Tarjeta Destacada WhatsApp GENO -->
+    <div class="bg-gradient-to-r from-emerald-800 to-brand-deep text-white p-6 sm:p-8 rounded-2xl shadow-md flex flex-col lg:flex-row items-center justify-between gap-6 border border-emerald-700/40">
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <img
+          src="/assets/secciones/administracion/geno-whatsapp-flyer.jpg"
+          alt="Bot GENO: Asistente virtual oficial por WhatsApp de la Cooperativa de Carhué"
+          class="w-full sm:w-40 h-40 object-cover rounded-xl border border-emerald-400/30 shadow-sm shrink-0"
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">
+            CANAL DE ATENCIÓN DIGITAL OFICIAL
+          </span>
+          <h2 class="text-2xl font-extrabold text-white">
+            Conocé a GENO: El Bot Oficial de la Cooperativa
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-100 max-w-xl mt-1 leading-relaxed">
+            Agendá el <strong>2923-560414</strong> para consultar saldos, facturación, cartas de porte y pizarras de cereales. Para habilitar tu cuenta corriente asociada, comunicate al soporte al <strong>2923-543807</strong>.
+          </p>
+        </div>
+      </div>
+      <a
+        href="https://wa.me/5492923560414?text=Hola%20GENO"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-press inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white group shrink-0"
+      >
+        <span>Escribir a GENO (2923-560414)</span>
+        <Icon name="arrow-up-right" class="w-4 h-4 text-brand-deep group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+      </a>
+    </div>
+
+    <!-- FORMULARIO DE MENSAJE DIRECTO (Server-Side Action Zero-JS) -->
+    <section id="mensaje-directo" aria-labelledby="form-contacto-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
+      <div class="max-w-3xl mx-auto space-y-6">
+        
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            MESA DE ENTRADAS DIGITAL
+          </span>
+          <h2 id="form-contacto-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Envianos tu Consulta o Mensaje
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
+            Dirigí tu mensaje a la administración, gerencia o área técnica. Tu consulta será respondida en horario comercial por el responsable correspondiente.
+          </p>
+        </div>
+
+        {formFeedback && (
+          <div
+            role="alert"
+            class={`p-4 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
+              formFeedback.type === 'success'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+            }`}
+          >
+            <Icon name={formFeedback.type === 'success' ? 'check' : 'info'} class="w-5 h-5 shrink-0 mt-0.5" />
+            <p>{formFeedback.text}</p>
+          </div>
+        )}
+
+        <form method="POST" action="#mensaje-directo" class="space-y-4">
+          <!-- Honeypot Anti-Spam Zero-JS -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="empresa_verificacion">No completar este campo:</label>
+            <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Nombre y Apellido *
+              </label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                placeholder="Ej: Marcelo Fernández"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+
+            <div>
+              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Teléfono de Contacto *
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                required
+                placeholder="Ej: 2936 430480"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Correo Electrónico (Opcional)
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Ej: productor@cooperativacarhue.com.ar"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+
+            <div>
+              <label for="area" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Área Destino del Mensaje
+              </label>
+              <select
+                id="area"
+                name="area"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              >
+                <option value="Administración & Cuentas Corrientes">Administración & Cuentas Corrientes</option>
+                <option value="Mesa de Granos & Cereales">Mesa de Granos & Cereales</option>
+                <option value="Sección Hacienda & Remates">Sección Hacienda & Remates</option>
+                <option value="Insumos Agropecuarios & Combustibles">Insumos Agropecuarios & Combustibles</option>
+                <option value="Seguros La Segunda">Seguros La Segunda</option>
+                <option value="Consejo de Administración / Presidencia">Consejo de Administración / Presidencia</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+              Mensaje o Consulta *
+            </label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              required
+              placeholder="Describa su consulta o solicitud..."
+              class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg p-3.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 text-right">
+            <button
+              type="submit"
+              class="btn-press w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2 group"
+            >
+              <span>Enviar Mensaje</span>
+              <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Horarios Oficiales de Atención (Aprobados a partir del 17 de Marzo de 2026) -->
+    <section aria-labelledby="horarios-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-4 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-white dark:bg-brand-dark-bg">
+          <img
+            src="/assets/institucional/horarios-oficiales-2026.jpg"
+            alt="Comunicado oficial de nuevos horarios de atención en la Cooperativa de Carhué"
+            class="w-full h-auto object-cover rounded-xl"
+            width="400"
+            height="500"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+              RÉGIMEN COMERCIAL VIGENTE
+            </span>
+            <h2 id="horarios-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+              Nuevos Horarios de Atención Oficiales
+            </h2>
+            <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
+              Disposición horaria diferenciada por unidad de negocio para una mejor atención al productor y vecino.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {schedules.map((s) => (
+              <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+                <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 pb-1 border-b border-brand-border dark:border-brand-dark-border">
+                  {s.area}
+                </h3>
+                <span class="text-xs text-brand-primary dark:text-brand-sky font-bold block mb-1">{s.days}</span>
+                <p class="text-xs text-brand-ink dark:text-brand-dark-text font-semibold mb-2">{s.hours}</p>
+                <span class="text-[11px] text-brand-slate dark:text-brand-dark-muted font-medium bg-brand-wash dark:bg-brand-dark-surface px-2 py-0.5 rounded border border-brand-border/60 dark:border-brand-dark-border/60">
+                  {s.note}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Directorio Completo -->
+    <section aria-labelledby="directorio-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          CENTRAL TELEFÓNICA (02936) 430480
+        </span>
+        <h2 id="directorio-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Directorio Completo de Secciones & Responsables
+        </h2>
+        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
+          Contactate de forma directa con cada departamento operativo mediante su número de interno o línea móvil corporativa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {directory.map((item) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky transition-colors">
+            <div>
+              <div class="mb-3.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+                <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
+                  {item.section}
+                </h3>
+                {item.contact && (
+                  <span class="text-[11px] text-brand-primary dark:text-brand-sky font-semibold block mt-0.5">
+                    Responsable: {item.contact}
+                  </span>
+                )}
+              </div>
+
+              <div class="space-y-2.5 text-xs text-brand-slate dark:text-brand-dark-muted">
+                <div class="flex items-center gap-2">
+                  <Icon name="phone" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+                  <span class="font-semibold text-brand-ink dark:text-brand-white">
+                    {item.tel}
+                  </span>
+                </div>
+
+                {item.cel && (
+                  <div class="flex items-center gap-2">
+                    <Icon name="chat" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span class="text-brand-ink dark:text-brand-white font-medium">
+                      Cel: {item.cel}
+                    </span>
+                  </div>
+                )}
+
+                {item.email && (
+                  <div class="flex items-center gap-2">
+                    <Icon name="mail" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+                    <a href={`mailto:${item.email}`} class="text-brand-ink dark:text-brand-white hover:text-brand-primary dark:hover:text-brand-sky focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded truncate">
+                      {item.email}
+                    </a>
+                  </div>
+                )}
+
+                <div class="flex items-center gap-2">
+                  <Icon name="pin" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+                  <span>{item.address} · Carhué</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-brand-border dark:border-brand-dark-border flex items-center justify-between text-xs">
+              <a
+                href={`tel:${item.tel.split('Int')[0].replace(/[^\d]/g, '')}`}
+                class="font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"
+              >
+                <span>Llamar Central</span>
+                <Icon name="phone" class="w-3.5 h-3.5" />
+              </a>
+              {item.email && (
+                <a
+                  href={`mailto:${item.email}`}
+                  class="font-bold text-brand-slate dark:text-brand-dark-muted hover:text-brand-primary dark:hover:text-brand-sky inline-flex items-center gap-1"
+                >
+                  <span>Enviar Correo</span>
+                  <Icon name="arrow-right" class="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Acordeones FAQ de Atención (Paso 6 Zero-JS) -->
+    <section aria-labelledby="faq-contacto">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          PREGUNTAS FRECUENTES
+        </span>
+        <h2 id="faq-contacto" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Información Útil para el Asociado
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <Accordion title="¿Cómo solicitar la apertura o consulta de Cuenta Corriente societaria?">
+          <p>
+            Los productores interesados pueden acercarse a la Mesa de Entradas en San Martín 1000 con CUIT y DNI, o consultar su estado contable a través del conmutador (02936) 430480. También se encuentra habilitado el Portal de Socios web para consulta remota las 24 hs.
+          </p>
+        </Accordion>
+
+        <Accordion title="¿Dónde se retiran las órdenes de compra para Ferretería, Corralón y Autoservicio?">
+          <p>
+            Las compras se realizan de forma directa en cada una de las sucursales centrales de San Martín 1000 identificándose como asociado habilitado, imputándose en cuenta corriente o abonándose con descuentos especiales.
+          </p>
+        </Accordion>
+      </div>
+    </section>
+
+    <!-- Mapa / Dirección Central -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 rounded-xl border border-brand-border dark:border-brand-dark-border" aria-labelledby="sede-heading">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            SEDE CENTRAL
+          </span>
+          <h3 id="sede-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white mb-3 tracking-tight">
+            Edificio Central y Casa Matriz
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
+            San Martín 1000 esquina 25 de Mayo, Carhué (CP 6430), Partido de Adolfo Alsina, Provincia de Buenos Aires, Argentina.
+          </p>
+          <div class="space-y-2 text-xs text-brand-deep dark:text-brand-white font-semibold">
+            <div class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+              <span>Mesa de Entradas & Cuentas Corrientes</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+              <span>Gerencia General & Presidencia</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+              <span>Sala de Reuniones del Consejo de Administración</span>
+            </div>
+          </div>
+        </div>
+        <div class="bg-brand-white dark:bg-brand-dark-canvas p-6 rounded-xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+          <img
+            src="/assets/brand/logo-coop-color.png"
+            alt="Cooperativa Carhué"
+            class="h-20 w-auto mx-auto mb-3 object-contain"
+            width="80"
+            height="80"
+            loading="lazy"
+            decoding="async"
+          />
+          <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">Cooperativa Agrícola Ganadera</h4>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">Ltda. de Adolfo Alsina · Carhué</p>
+          <span class="inline-block mt-3 text-[11px] font-bold text-brand-primary dark:text-brand-sky uppercase tracking-wider bg-brand-wash dark:bg-brand-dark-elevated px-3 py-1 rounded border border-brand-border dark:border-brand-dark-border">
+            Sólida, Cercana y Regional
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

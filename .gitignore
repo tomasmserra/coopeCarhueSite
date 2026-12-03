@@ -1,0 +1,56 @@
+# ==========================================
+# Archivos de Secretos y Credenciales (NUNCA SUBIR A GIT)
+# ==========================================
+.env
+.env*.local
+.env.production
+.env.staging
+.env.test
+LOCAL_SECRETS.md
+SECRETS.md
+*.secrets.md
+credenciales*.md
+*.pem
+*.key
+
+# ==========================================
+# Node.js & Compilación
+# ==========================================
+node_modules/
+dist/
+.astro/
+.cache/
+
+# ==========================================
+# Logs & Diagnósticos
+# ==========================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# ==========================================
+# Archivos del Sistema Operativo & IDEs
+# ==========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.antigravity/
+
+# ==========================================
+# Archivos Dinámicos / Subidas locales
+# (Preservar la carpeta con .gitkeep, ignorar el contenido generado)
+# ==========================================
+uploads/*
+!uploads/.gitkeep
+

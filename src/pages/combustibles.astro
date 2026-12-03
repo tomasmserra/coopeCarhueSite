@@ -1,0 +1,264 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('combustibles');
+
+const ventajas = [
+  {
+    title: 'Distribuidor Oficial PUMA Energy',
+    desc: 'Combustibles formulados bajo estrictos estándares internacionales de calidad, pureza y aditivación para motores de última generación.',
+    icon: 'fuel',
+  },
+  {
+    title: 'Entrega Bonificada en Chacra',
+    desc: 'Llevamos el gasoil directamente hasta el tanque de almacenamiento de tu establecimiento agropecuario sin recargo logístico.',
+    icon: 'check',
+  },
+  {
+    title: 'Medición Volumétrica Calibrada',
+    desc: 'Camiones cisterna equipados con caudalímetros de alta precisión que garantizan la exactitud milimétrica de cada litro despachado.',
+    icon: 'shield',
+  },
+  {
+    title: 'Lubricantes PUMA de Alta Gama',
+    desc: 'Línea completa para cárter, transmisiones hidráulicas, cajas de cambio, frenos húmedos y grasas para maquinaria agrícola.',
+    icon: 'cog',
+  },
+  {
+    title: 'Financiación con Plan Canje Cereal',
+    desc: 'Cargá combustible pagando con tus granos (trigo, maíz, soja, girasol), optimizando retenciones impositivas y comisiones bancarias.',
+    icon: 'wheat',
+  },
+  {
+    title: 'Tarjetas Agropecuarias Aceptadas',
+    desc: 'Operamos con convenios vigentes para tarjetas de crédito rurales: Procampo, Galicia Rural, Macro Agro, Santander y AgroNación.',
+    icon: 'credit-card',
+  },
+];
+---
+
+<BaseLayout
+  title="Combustibles PUMA Energy & Lubricantes · Cooperativa de Carhué"
+  description="Distribuidor Oficial PUMA Energy en Carhué. Gasoil grado 2 y 3 con entrega bonificada a campo, lubricantes agrícolas, plan canje cereal y tarjetas rurales."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Combustibles PUMA Energy', href: '/combustibles' },
+  ]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Combustibles PUMA</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Combustibles PUMA Energy & Lubricantes
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        La energía que impulsa el trabajo en el campo: provisión continua de gasoil de máxima pureza, lubricación avanzada y servicio de entrega directo en lote.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Tarjeta Principal de Servicio a Campo -->
+    <div class="bg-gradient-to-r from-brand-deep to-brand-primary text-white p-8 sm:p-10 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-pale block">
+          LOGÍSTICA AGROPECUARIA DIRECTA
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Gasoil en tu campo: Rápido, seguro y bonificado
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
+          Coordiná tu pedido de gasoil grado 2 o grado 3 para siembra, cosecha o labores diarias. Nuestra flota cisterna abastece tu cisterna con total puntualidad y trazabilidad.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <a
+          href="tel:2923461786"
+          class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors whitespace-nowrap shadow-md inline-flex items-center justify-center gap-2"
+        >
+          <Icon name="phone" class="w-4 h-4 text-brand-deep" />
+          <span>Llamar al Celular de Combustibles</span>
+        </a>
+        <a
+          href="https://wa.me/5492923461786?text=Hola,%20deseo%20solicitar%20un%20pedido%20de%20combustible"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-emerald-500 hover:bg-emerald-400 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors whitespace-nowrap shadow-md inline-flex items-center justify-center gap-2"
+        >
+          <Icon name="chat" class="w-4 h-4 text-brand-deep" />
+          <span>Pedir por WhatsApp (2923-461786)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Beneficios y Especificaciones Técnicas -->
+    <section aria-labelledby="ventajas-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          RESPALDO Y RENDIMIENTO
+        </span>
+        <h2 id="ventajas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Soluciones Energéticas para la Producción Rural
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {ventajas.map((v) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {v.title}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {v.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Galería de Flota Cisterna y Planta Distribuidora -->
+    <section aria-labelledby="planta-combustibles-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          INFRAESTRUCTURA Y LOGÍSTICA
+        </span>
+        <h2 id="planta-combustibles-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Nuestra Planta de Almacenamiento & Unidades de Reparto
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Instalaciones de almacenamiento de gran porte certificadas por la Secretaría de Energía y unidades móviles calibradas con caudalímetros electrónicos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/combustibles/combustibles-planta.jpg"
+              alt="Planta distribuidora y tanques de almacenamiento de gasoil PUMA Energy en Carhué"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="600"
+              height="375"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-5 text-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Planta de Despacho & Tanques PUMA</strong>
+              <span class="text-[10px] font-bold text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">Capacidad Estratégica</span>
+            </div>
+            <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Tanques aéreos y subterráneos con filtros coalescentes para preservar la pureza, ausencia de agua y óptimo rendimiento del combustible.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/combustibles/camion-reparto-campo.jpg"
+              alt="Camión cisterna de la Cooperativa realizando entrega bonificada de gasoil directamente en el tanque de un campo"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="600"
+              height="375"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-5 text-xs">
+            <div class="flex items-center justify-between mb-1.5">
+              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Entrega Directa en Lote & Chacra</strong>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">Flete Bonificado</span>
+            </div>
+            <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Camiones cisterna equipados con mangueras de gran alcance y contadores volumétricos que entregan el gasoil directamente en tu cisterna o maquinaria.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Información de Atención y Ubicación -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-comb-heading">
+      <div class="max-w-4xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            OFICINA DE DESPACHO & PEDIDOS
+          </span>
+          <h2 id="contacto-comb-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Canales de Atención de la Sección Combustibles
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
+            Consulte condiciones comerciales de fijación en cereal, cupos de tarjetas agropecuarias y programación de viajes semanales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfono Móvil de Guardia</strong>
+            <span class="text-brand-primary dark:text-brand-sky font-extrabold block text-sm">{seccion.whatsapp || '2923-461786'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-1">Recepción de pedidos a campo</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador Central</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.phone} Int. {seccion.internal || '114'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'Mesa de Entrada San Martín 1000'}</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios y Despacho</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

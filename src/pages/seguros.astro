@@ -1,0 +1,514 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { guardarConsulta } from '@/lib/consultas';
+import Accordion from '@/components/public/Accordion.astro';
+import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
+import { getSegurosData } from '@/lib/data';
+
+const seguros = await getSegurosData();
+
+// Server action para cotización de pólizas con honeypot anti-spam
+let cotizacionEnviada = false;
+let cotizacionReferencia = '';
+let cotizacionError = '';
+
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const honeypot = data.get('empresa_verificacion');
+    if (honeypot) {
+      // Bot atrapado por honeypot: responder como éxito sin procesar
+      cotizacionEnviada = true;
+      cotizacionReferencia = 'SOL-SEG-000000';
+    } else {
+      const nombre = data.get('nombre')?.toString().trim();
+      const telefono = data.get('telefono')?.toString().trim();
+      const ramo = data.get('ramo')?.toString().trim();
+      
+      if (!nombre || !telefono || !ramo) {
+        cotizacionError = 'Por favor complete su nombre, teléfono y el tipo de seguro requerido.';
+      } else {
+        cotizacionReferencia = await guardarConsulta('seguros', data);
+        cotizacionEnviada = true;
+      }
+    }
+  } catch (e) {
+    cotizacionError = 'No se pudo registrar la solicitud. Revisá los datos o comunicate al (02936) 430480.';
+  }
+}
+
+const faqSeguros = [
+  {
+    title: '¿Cómo y en qué plazo debo realizar la denuncia de un siniestro de granizo?',
+    content: 'La denuncia de siniestro de granizo debe realizarse ante nuestra agencia en un plazo máximo de 72 horas hábiles de ocurrido el evento meteorológico. El productor debe indicar geolocalización aproximada, lote catastral, superficie estimada afectada y estado fenológico del cultivo para que el equipo pericial de La Segunda programe la inspección a campo.',
+  },
+  {
+    title: '¿Cómo funciona la modalidad de pago a cosecha con canje cereal?',
+    content: 'Podés asegurar la totalidad de tus hectáreas de granos finos (trigo, cebada) o gruesos (soja, maíz, girasol) sin desembolsar dinero en efectivo al contratar. El costo de la prima se fija en quintales de cereal a entregar en nuestras plantas de silos al momento de la cosecha, disfrutando de bonificaciones arancelarias y sin retenciones bancarias.',
+  },
+  {
+    title: '¿Qué coberturas adicionales contempla el seguro de granizo tradicional?',
+    content: 'Las pólizas agrícolas de La Segunda permiten anexar sin costo o con tarifas diferenciales adicionales como: resiembra al 100% en etapas tempranas, incendio de rastrojo y cultivo en pie, heladas tempranas/tardías, planchado de suelo y daños por viento extremo.',
+  },
+  {
+    title: '¿Qué requisitos son necesarios para asegurar flotas de maquinaria o tractores?',
+    content: 'Para maquinarias agrícolas se requiere título de propiedad o factura de compra, número de chasis y motor, año de fabricación y valor venal estimado. Las pólizas contemplan responsabilidad civil obligatoria, incendio total y parcial, robo y cobertura de tránsito en rutas y caminos rurales.',
+  },
+  {
+    title: '¿Qué coberturas de personas y ART se gestionan para el personal rural?',
+    content: 'Gestionamos seguros de Accidentes Personales para tareas rurales específicas (zafra, cosecha, esquila, siembra) y cobertura de ART conforme a la Ley de Riesgos del Trabajo, con atención médica integral y centros de derivación rápida en Carhué y la región.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqSeguros.map((faq) => ({
+    '@type': 'Question',
+    name: faq.title,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.content,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Seguros Agrícolas La Segunda en Carhué · Granizo y Automotor · Cooperativa de Carhué"
+  description="Agencia oficial La Segunda Seguros en Carhué. Seguros de granizo, multirriesgo agrícola con pago a cosecha en canje cereal, automotores, ART y maquinarias."
+  breadcrumbs={[{ name: 'Seguros La Segunda', href: '/seguros' }]}
+  structuredData={faqSchema}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Seguros La Segunda</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Seguros & Protección Integral para el Campo
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Agencia oficial de La Segunda Seguros en Carhué. Atención personalizada, peritajes locales y opciones de pago a cosecha con canje cereal.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Beneficios clave con soporte Dark Mode -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="interactive-card bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+        <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
+          <Icon name="wheat" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
+        </div>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">Pago a Cosecha</h3>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          Asegurá tu inversión en granos finos y gruesos y pagá la prima directamente con el cereal cosechado a través de nuestra cooperativa.
+        </p>
+      </div>
+
+      <div class="interactive-card bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+        <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
+          <Icon name="pin" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
+        </div>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">Atención & Peritaje Local</h3>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          Ante cualquier eventualidad climática o siniestro, nuestros tasadores propios inspeccionan el lote con rapidez y criterio justo.
+        </p>
+      </div>
+
+      <div class="interactive-card bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+        <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
+          <Icon name="shield" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
+        </div>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">La Segunda & El Progreso</h3>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          Solvencia de La Segunda Seguros junto a la cobertura automotor de El Progreso Seguros S.A. (fundada en Pigüé en 1898).
+        </p>
+      </div>
+    </div>
+
+    <!-- Beneficio AL2 de La Segunda Seguros -->
+    <div class="bg-gradient-to-r from-brand-deep to-brand-primary text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-6">
+        <img
+          src="/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"
+          alt="Beneficio AL2 La Segunda Seguros con reintegros en el Autoservicio"
+          class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-sky/40 shadow-md shrink-0"
+          width="176"
+          height="192"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-sky flex items-center gap-1.5">
+            <Icon name="credit-card" class="w-4 h-4 text-brand-sky" />
+            <span>APP AL2 · BENEFICIO EXCLUSIVO ASEGURADOS</span>
+          </span>
+          <h2 class="text-2xl font-extrabold text-white tracking-tight">
+            Con AL2 disfrutá del 10% de reintegro en el Autoservicio
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
+            Todos los días en el Autoservicio de la Cooperativa de Carhué obtenés 10% OFF pagando con la tarjeta o QR de la app AL2 de La Segunda.
+          </p>
+          <span class="text-xs text-brand-sky block">
+            Asesores oficiales: Carlos Enrique Sagasti · Gisela Bagnasco (Int. 112 / Cel: 02923-15431031)
+          </span>
+        </div>
+      </div>
+      <a
+        href="tel:0292315431031"
+        class="btn-press bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shadow-xs inline-flex items-center gap-2 group shrink-0"
+      >
+        <span>Consultar en Agencia (Int. 112)</span>
+        <Icon name="phone" class="w-4 h-4 text-brand-deep group-hover:scale-105 transition-transform" />
+      </a>
+    </div>
+
+    <!-- Ramos y Pólizas Disponibles -->
+    <section aria-labelledby="coberturas-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            COBERTURAS DISPONIBLES
+          </span>
+          <h2 id="coberturas-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+            Líneas de Pólizas Especializadas
+          </h2>
+        </div>
+        <a
+          href="#protocolo-siniestro"
+          class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
+        >
+          <Icon name="info" class="w-4 h-4" />
+          <span>Ver Protocolo de Denuncia de Siniestros</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {seguros.map((item) => (
+          <div class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-brand-primary text-brand-white text-xs font-bold px-2.5 py-1 rounded">
+                  {item.branch}
+                </span>
+                <span class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">
+                  {item.provider || 'La Segunda'}
+                </span>
+              </div>
+
+              <h3 class="text-xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3">
+                {item.title}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6">
+                {item.description}
+              </p>
+
+              {item.benefits && item.benefits.length > 0 && (
+                <div class="mb-6 space-y-2">
+                  <span class="text-xs font-bold text-brand-deep dark:text-brand-dark-text uppercase tracking-wider block">
+                    Ventajas destacadas:
+                  </span>
+                  <ul class="space-y-1.5 text-xs text-brand-slate dark:text-brand-dark-muted">
+                    {item.benefits.map((b: string) => (
+                      <li class="flex items-start gap-2">
+                        <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex items-center justify-between text-xs">
+              <span class="text-brand-slate dark:text-brand-dark-muted font-medium">{item.contactAdvisor}</span>
+              <a
+                href="#formulario-cotizacion"
+                class="btn-press bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-pale/40 text-brand-deep dark:text-brand-dark-text font-bold px-4 py-2 rounded-lg transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-1 group/btn focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky"
+              >
+                <span>Solicitar Cotización</span>
+                <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Formulario Server-Action con Anti-Spam Honeypot -->
+    <section id="formulario-cotizacion" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="form-heading">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            COTIZADOR DIRECTO SIN JS
+          </span>
+          <h2 id="form-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+            Solicitud de Cotización de Póliza
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-2">
+            Completá tus datos y nuestro asesor en la agencia oficial de Carhué confeccionará la propuesta personalizada.
+          </p>
+        </div>
+
+        {cotizacionEnviada ? (
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 p-6 rounded-xl text-center space-y-3" role="status">
+            <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900 rounded-full flex items-center justify-center mx-auto text-emerald-700 dark:text-emerald-300">
+              <Icon name="check" class="w-6 h-6" />
+            </div>
+            <h3 class="text-lg font-bold text-emerald-900 dark:text-emerald-200">
+              ¡Solicitud recibida con éxito!
+            </h3>
+            <p class="text-xs sm:text-sm text-emerald-800 dark:text-emerald-300 max-w-lg mx-auto">
+              Tu número de gestión asignado es <strong>{cotizacionReferencia}</strong>. Nuestro equipo de la sección Seguros revisará las condiciones y te contactará a la brevedad.
+            </p>
+            <div class="pt-2">
+              <a
+                href="/seguros"
+                class="inline-block text-xs font-bold text-emerald-800 dark:text-emerald-200 underline hover:no-underline"
+              >
+                Enviar otra consulta
+              </a>
+            </div>
+          </div>
+        ) : (
+          <form method="POST" action="#formulario-cotizacion" class="space-y-4">
+            {cotizacionError && (
+              <div class="bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 p-3 rounded-lg text-rose-800 dark:text-rose-200 text-xs font-semibold" role="alert">
+                {cotizacionError}
+              </div>
+            )}
+
+            <!-- Honeypot oculto para atrapar bots sin perturbar usuarios -->
+            <input
+              type="text"
+              name="empresa_verificacion"
+              class="sr-only"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombre" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
+                  Nombre y Apellido / Razón Social *
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                  class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                  placeholder="Ej: Agropecuaria San José S.A."
+                />
+              </div>
+
+              <div>
+                <label for="telefono" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
+                  Teléfono / WhatsApp de Contacto *
+                </label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  required
+                  class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                  placeholder="Ej: 02936 15 400000"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
+                  Correo Electrónico (Opcional)
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                  placeholder="productor@correo.com"
+                />
+              </div>
+
+              <div>
+                <label for="ramo" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
+                  Ramo de Seguro *
+                </label>
+                <select
+                  id="ramo"
+                  name="ramo"
+                  required
+                  class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                >
+                  <option value="">Seleccione una cobertura...</option>
+                  <option value="Granizo & Cultivos (Fino/Grueso)">Granizo & Cultivos Agrícolas (Fino / Grueso)</option>
+                  <option value="Multirriesgo Agrícola">Multirriesgo Agrícola Integral</option>
+                  <option value="Maquinaria Agrícola & Cosechadoras">Maquinaria Agrícola, Tractores y Cosechadoras</option>
+                  <option value="Flota Automotor & Camiones">Flota Automotor y Camiones de Carga</option>
+                  <option value="ART & Accidentes Personales Rurales">ART & Accidentes Personales Rurales</option>
+                  <option value="Hogar, Silos & Instalaciones Rurales">Hogar, Silos e Instalaciones Rurales</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="detalle" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
+                Detalles del Requerimiento (Hectáreas, Ubicación de lotes, Modelos)
+              </label>
+              <textarea
+                id="detalle"
+                name="detalle"
+                rows="3"
+                class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                placeholder="Indique cantidad de hectáreas estimadas, cultivo a asegurar, paraje o datos de la maquinaria..."
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky shadow-xs cursor-pointer"
+              >
+                <span>Solicitar Asesoramiento</span>
+                <Icon name="arrow-right" class="w-4 h-4" />
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </section>
+
+    <!-- Nuestra Agencia en la Sede Central -->
+    <section aria-labelledby="agencia-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
+          <img
+            src="/assets/secciones/seguros/la-segunda-agencia.jpg"
+            alt="Oficina de atención y agencia oficial de La Segunda Seguros en Carhué"
+            class="w-full h-auto object-cover rounded-xl"
+            width="500"
+            height="375"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            RESPALDO Y ATENCIÓN PERSONALIZADA
+          </span>
+          <h2 id="agencia-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+            Agencia Exclusiva en San Martín 1000
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Nuestra oficina cuenta con personal capacitado para emisión inmediata de pólizas, asesoramiento en coberturas de granizo, seguro técnico para maquinarias de precisión y gestión integral de siniestros sin intermediarios ni demoras burocráticas.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Emisión y renovación automática de pólizas para asociados.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Modalidad de pago con canje cereal a cosecha de trigo o soja.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Tasación rápida a campo ante eventos de granizo o vendaval.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Atención telefónica directa en el interno 112 de la sede central.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acordeón de Preguntas Frecuentes y Procedimientos de Siniestro -->
+    <section aria-labelledby="faq-heading">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          RESPUESTAS Y PROTOCOLOS
+        </span>
+        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Preguntas Frecuentes de Seguros
+        </h2>
+      </div>
+
+      <Accordion items={faqSeguros} />
+    </section>
+
+    <!-- Asesoría Directa -->
+    <section class="bg-brand-deep text-brand-white p-8 rounded-xl shadow-lg border border-brand-primary" aria-labelledby="asesoria-heading">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <h3 id="asesoria-heading" class="text-2xl font-extrabold mb-2 tracking-tight">¿Querés cotizar tu póliza de granizo o flota?</h3>
+          <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
+            Comunicate directamente con la sección seguros en nuestra sede central San Martín 1000, Carhué, o llamá a la línea directa de atención.
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row gap-3">
+          <a
+            href="tel:02936430480"
+            class="bg-brand-sky text-brand-deep hover:bg-brand-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg transition-colors text-center inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar: (02936) 430480</span>
+          </a>
+          <a
+            href="/contacto"
+            class="border border-brand-white/40 hover:bg-brand-white/10 text-brand-white font-semibold text-xs px-5 py-3 rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
+          >
+            Ver Canales de Contacto
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal Zero-JS para Protocolo de Siniestro -->
+  <ModalZeroJS
+    id="protocolo-siniestro"
+    title="Guía Oficial para la Denuncia de Siniestro Agrícola"
+    maxWidth="max-w-2xl"
+  >
+    <div class="space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+      <p>
+        Ante la ocurrencia de granizo, helada o vendaval sobre su lote asegurado, siga los siguientes pasos operativos para garantizar una pronta y justa tasación:
+      </p>
+      
+      <ol class="list-decimal pl-5 space-y-2 font-medium text-brand-deep dark:text-brand-dark-text">
+        <li>
+          <strong>Notificación Temprana (Hasta 72 hs):</strong> Tome contacto telefónico al (02936) 430480 o concurra a nuestra sede San Martín 1000 con los datos de póliza.
+        </li>
+        <li>
+          <strong>Georreferenciación del Lote:</strong> Indique coordenadas GPS o identificación catastral del potrero afectado, variedad sembrada y fecha estimativa de siembra.
+        </li>
+        <li>
+          <strong>Inspección Pericial:</strong> Un tasador oficial de La Segunda coordinará con usted el ingreso al lote para realizar las muestras de conteo y evaluar el porcentaje de daño y capacidad de rebrote.
+        </li>
+        <li>
+          <strong>Acta de Conformidad:</strong> Se firma la liquidación técnica y se emite la orden de indemnización o acreditación correspondiente según la modalidad pactada.
+        </li>
+      </ol>
+
+      <div class="bg-brand-wash dark:bg-brand-dark-elevated p-3.5 rounded-lg border border-brand-border dark:border-brand-dark-border text-xs text-brand-deep dark:text-brand-dark-text font-bold">
+        Línea de Guardia para Emergencias Climáticas: (02936) 430480 · Int. 104
+      </div>
+    </div>
+  </ModalZeroJS>
+</BaseLayout>

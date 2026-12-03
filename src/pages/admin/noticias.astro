@@ -1,0 +1,26 @@
+---
+import { verifyAuth } from '@/lib/auth';
+import AdminLayout from '@/components/admin/AdminLayout';
+import NoticiasManager from '@/components/admin/NoticiasManager';
+
+const user = await verifyAuth(Astro.request);
+if (!user) {
+  return Astro.redirect('/admin/login');
+}
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Noticias & Pizarra · CMS Cooperativa de Carhué</title>
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  </head>
+  <body class="bg-brand-wash font-sans antialiased text-brand-ink">
+    <AdminLayout client:only="react" activeTab="noticias" userName={user.name} userRole={user.role}>
+      <NoticiasManager client:only="react" />
+    </AdminLayout>
+  </body>
+</html>

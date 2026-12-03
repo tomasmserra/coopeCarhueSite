@@ -1,0 +1,26 @@
+# Robots.txt - Cooperativa Agricola Ganadera Ltda. de Adolfo Alsina (Carhue)
+# Definicion de politicas de rastreo para motores de busqueda y modelos de IA
+
+# Motores de Inteligencia Artificial y Busqueda Generativa (GEO / AEO)
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Motores de Busqueda Tradicionales (Google, Bing, Yahoo, DuckDuckGo)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Slurp
+User-agent: DuckDuckBot
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Indice oficial de mapas de sitio XML
+Sitemap: https://www.cooperativacarhue.com.ar/sitemap-index.xml

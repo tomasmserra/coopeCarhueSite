@@ -1,0 +1,85 @@
+{
+  "name": "Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué",
+  "shortName": "Cooperativa de Carhué",
+  "foundedYear": 1948,
+  "location": {
+    "address": "San Martín 1000",
+    "city": "Carhué",
+    "province": "Buenos Aires",
+    "country": "Argentina",
+    "phone": "(02936) 430480"
+  },
+  "colors": {
+    "primary": "#083B80",
+    "deep": "#0A2E67",
+    "sky": "#29ABE2",
+    "pale": "#9ED8F5",
+    "white": "#FFFFFF",
+    "wash": "#EFF8FC",
+    "ink": "#102D50",
+    "slate": "#405F77",
+    "border": "#CFE2ED"
+  },
+  "colorRoles": {
+    "brand-primary": {
+      "hex": "#083B80",
+      "name": "Azul Institucional",
+      "usage": "Main navigation headers, primary buttons, corporate accents, hero backings"
+    },
+    "brand-deep": {
+      "hex": "#0A2E67",
+      "name": "Azul Profundo",
+      "usage": "Footers, prominent banners, heavy headings, dark theme anchors"
+    },
+    "brand-sky": {
+      "hex": "#29ABE2",
+      "name": "Celeste",
+      "usage": "Visual accent wave lines, active states, key interactive indicators, links"
+    },
+    "brand-pale": {
+      "hex": "#9ED8F5",
+      "name": "Celeste Claro",
+      "usage": "Secondary wave highlights, pill badges, selected state fills, subtle card backgrounds"
+    },
+    "brand-white": {
+      "hex": "#FFFFFF",
+      "name": "Blanco",
+      "usage": "Standard clean background, reversed text, crisp contrast cards"
+    },
+    "brand-wash": {
+      "hex": "#EFF8FC",
+      "name": "Fondo Suave / Wash",
+      "usage": "Table alternating stripes, section alternate backgrounds, subtle surfaces"
+    },
+    "brand-ink": {
+      "hex": "#102D50",
+      "name": "Tinta / Ink Oscuro",
+      "usage": "Primary body copy, strong readable text on light backgrounds"
+    },
+    "brand-slate": {
+      "hex": "#405F77",
+      "name": "Gris Azulado / Slate",
+      "usage": "Muted descriptive copy, secondary metadata, breadcrumbs, timestamps"
+    },
+    "brand-border": {
+      "hex": "#CFE2ED",
+      "name": "Borde Institucional",
+      "usage": "Divider lines, card boundaries, table cell grids"
+    }
+  },
+  "typography": {
+    "primaryFont": "Myriad Variable",
+    "fontFamily": "'Myriad Variable', 'Myriad Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    "hierarchy": {
+      "headlines": "Bold / Heavy (700 / 800)",
+      "subtitles": "Semibold / Bold (600 / 700)",
+      "body": "Regular / Medium (400 / 500)"
+    }
+  },
+  "assets": {
+    "logoColor": "/assets/brand/logo-coop-color.png",
+    "logoWhite": "/assets/brand/logo-coop-blanco.png",
+    "logoBlack": "/assets/brand/logo-coop-negro.png",
+    "favicon": "/assets/brand/favicon.png"
+  }
+}

@@ -1,0 +1,254 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('veterinaria');
+
+const servicios = [
+  {
+    title: 'Sanidad & Biológicos para Grandes Animales',
+    desc: 'Vacunas antiaftosa, carbunclo bacteridiano, enfermedades reproductivas, complejo respiratorio bovino, queratoconjuntivitis y clostridiales.',
+    icon: 'veterinary',
+  },
+  {
+    title: 'Antiparasitarios & Terapéuticos Específicos',
+    desc: 'Ivermectinas, doramectinas, antiparasitarios orales e inyectables, antibióticos de amplio espectro, antiinflamatorios y cicatrizantes.',
+    icon: 'check',
+  },
+  {
+    title: 'Minerales, Vitaminas & Nutrición para Feed-Lot',
+    desc: 'Cobre, zinc, selenio inyectable, núcleos vitamínicos-minerales, sales con monensina, premezclas para corral y bloques de lamido.',
+    icon: 'shield',
+  },
+  {
+    title: 'Reparto de Alimentos Balanceados a Campo',
+    desc: 'Distribución programada de alimentos balanceados para terneros, recría y vacas lecheras con logística directa hasta el establecimiento.',
+    icon: 'cattle',
+  },
+  {
+    title: 'Línea Completa para Pequeños Animales & Mascotas',
+    desc: 'Alimentos balanceados premium, pipetas antipulgas y garrapatas, antiparasitarios internos, collares, champúes y accesorios para caninos y felinos.',
+    icon: 'heart',
+  },
+  {
+    title: 'Asesoramiento Clínico & Sanitario Matriculado',
+    desc: 'Acompañamiento personalizado en manga para diseño de calendarios sanitarios anuales y diagnóstico de mermas reproductivas.',
+    icon: 'user',
+  },
+];
+---
+
+<BaseLayout
+  title="Veterinaria & Sanidad Animal · Cooperativa de Carhué"
+  description="Asesoramiento profesional por Médico Veterinario, fármacos para bovinos, equinos y porcinos, nutrición a corral, reparto de balanceados y línea de mascotas."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Veterinaria & Sanidad', href: '/veterinaria' },
+  ]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Veterinaria</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Veterinaria & Sanidad Animal
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Comprometidos con el bienestar y la productividad del rodeo: asesoramiento técnico veterinario profesional, medicamentos biológicos y soluciones para la ganadería de cría, invernada y feed-lot.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Propuesta de Valor Sanitaria -->
+    <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
+          SANIDAD PREVENTIVA Y RENTABILIDAD
+        </span>
+        <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
+          Asesoramiento Veterinario Especializado
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
+          Protegé el índice de preñez y la ganancia diaria de peso vivo de tus terneros con planes sanitarios rigurosos y productos de laboratorios líderes con respaldo oficial.
+        </p>
+      </div>
+      <a
+        href="tel:02923484248"
+        class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
+      >
+        <Icon name="phone" class="w-4 h-4" />
+        <span>Contactar al Veterinario</span>
+      </a>
+    </div>
+
+    <!-- Catálogo de Servicios Veterinarios -->
+    <section aria-labelledby="servicios-vete-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          COBERTURA INTEGRAL
+        </span>
+        <h2 id="servicios-vete-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Líneas de Sanidad y Nutrición Animal
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {servicios.map((s) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {s.title}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {s.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Asesoramiento y Plan Sanitario Ganadero -->
+    <section aria-labelledby="plan-sanitario-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
+          <img
+            src="/assets/secciones/veterinaria/sanidad-animal-bovinos.png"
+            alt="Manejo Sanitario de Rodeos Bovinos y Prevención Clínica en Carhué"
+            class="w-full h-auto object-cover rounded-xl"
+            width="500"
+            height="375"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            MANEJO SANITARIO PREVENTIVO
+          </span>
+          <h2 id="plan-sanitario-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Planes Sanitarios a Medida de Cada Rodeo
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Nuestro servicio veterinario diseña calendarios de inmunización y control parasitario adaptados a la receptividad forrajera de cada establecimiento de Adolfo Alsina, minimizando pérdidas perinatales y asegurando altas tasas de destete.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Control serológico de brucelosis y raspaje de toros (Tricomoniasis y Campylobacteriosis).</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Plan de vacunación anticlostridial, carbunclo y respiratoria en terneros de destete.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Monitoreo coprológico (HPG) para dosificación racional de antiparasitarios.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Recetas oficiales y archivo de trazabilidad exigido por SENASA.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atención, Contacto y Consultas -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-vete-heading">
+      <div class="max-w-4xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            CONSULTORIO Y MOSTRADOR
+          </span>
+          <h2 id="contacto-vete-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Atención Profesional de la Sección Veterinaria
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
+            Consulte por recetas agronómicas y veterinarias oficiales, certificados sanitarios para traslados y cotizaciones de fármacos en cuenta corriente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Profesional a Cargo</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Med. Vet. Braian Alcetegaray'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block text-[11px] text-brand-primary dark:text-brand-sky mt-0.5">Asesoramiento Técnico</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '133'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Celular: {seccion.whatsapp}</span>}
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios de Atención</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar al Veterinario</span>
+          </a>
+          <a
+            href={`mailto:${seccion.email || 'braianvete@gmail.com'}`}
+            class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+            <span>Consultar por Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

@@ -1,0 +1,717 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { guardarConsulta } from '@/lib/consultas';
+import Accordion from '@/components/public/Accordion.astro';
+import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
+import { getRematesData } from '@/lib/data';
+
+const remates = await getRematesData();
+const proximos = remates.filter((r) => r.status === 'proximo' || r.status === 'en_curso');
+const anteriores = remates.filter((r) => r.status === 'finalizado');
+
+// Technical SEO: Schema.org Event JSON-LD
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.cooperativacarhue.com.ar';
+const eventSchemas = proximos.map((r) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BusinessEvent',
+  name: r.title,
+  startDate: new Date(r.date).toISOString().split('T')[0],
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
+  location: {
+    '@type': 'Place',
+    name: r.location || 'Predio Ferial Carhué',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Carhué',
+      addressRegion: 'Buenos Aires',
+      addressCountry: 'AR',
+    },
+  },
+  description: r.observations || 'Remate feria ganadero en Carhué con hacienda de invernada, cría y faena.',
+  organizer: {
+    '@type': 'Organization',
+    name: 'Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina',
+    url: siteUrl,
+  },
+}));
+
+// Technical SEO & GEO: Schema.org FAQPage JSON-LD
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuáles son los plazos habituales de cobro y pago en los remates feria?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Para los remitentes vendedores, la liquidación se realiza con garantía de pago total emitida por la Cooperativa dentro de los plazos comerciales acordados (habitualmente 30 días). Para los compradores habilitados, se ofrecen plazos especiales de 30, 60 y 90 días previa aprobación de la cuenta corriente societaria.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cómo tramitar la guía de traslado (DTe) hacia el Predio Ferial Carhué?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El Documento de Tránsito electrónico (DTe) de SENASA debe emitirse con destino al Predio Ferial Carhué (RENSPA Oficial de la Cooperativa). Nuestro personal de mesa de entradas ganadera asiste al productor en la confección de las guías y verificación de marcas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Se puede consignar hacienda gorda directa a frigorífico sin pasar por feria?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí, la sección hacienda realiza intermediación y venta directa a frigoríficos exportadores y de consumo en pie o al gancho, con pesaje oficial en nuestra balanza pública habilitada por SENASA.',
+      },
+    },
+  ],
+};
+
+const combinedStructuredData = [...eventSchemas, faqSchema];
+
+// Server-side action para Formulario de Consignación Zero-JS
+let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const honeypot = data.get('empresa_verificacion');
+    if (honeypot) {
+      formFeedback = { type: 'success', text: 'Solicitud recibida correctamente.' };
+    } else {
+      const productor = data.get('productor')?.toString().trim();
+      const telefono = data.get('telefono')?.toString().trim();
+      const cabezas = data.get('cabezas')?.toString().trim();
+      const categoria = data.get('categoria')?.toString().trim() || 'Invernada';
+
+      if (!productor || !telefono || !cabezas) {
+        formFeedback = { type: 'error', text: 'Por favor complete todos los datos requeridos (Productor, Teléfono y Cabezas).' };
+      } else {
+        await guardarConsulta('hacienda', data);
+        formFeedback = {
+          type: 'success',
+          text: `¡Excelente ${productor}! Registramos la intención de consignar ${cabezas} cabezas de "${categoria}". El martillero o encargado de hacienda se comunicará al ${telefono} para coordinar pesaje e ingreso al predio.`,
+        };
+      }
+    }
+  } catch {
+    formFeedback = { type: 'error', text: 'Error en el envío. Por favor llame al conmutador.' };
+  }
+}
+---
+
+<BaseLayout
+  title="Remates Feria Ganaderos en Carhué · Calendario y Consignación · Cooperativa Adolfo Alsina"
+  description="Calendario oficial de remates feria ganaderos en Carhué, consignación de hacienda gorda e invernada, órdenes de venta y subastas con garantía de cobro."
+  breadcrumbs={[{ name: 'Hacienda & Remates', href: '/hacienda' }]}
+  structuredData={combinedStructuredData}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Hacienda & Remates</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Sección Hacienda & Remates Feria
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Remates físicos y por pantalla en el Predio Ferial Carhué. Consignaciones directas a faena, invernada y cría con respaldo financiero cooperativo y transparencia comercial.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Próximos Remates -->
+    <section aria-labelledby="calendario-heading">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            CALENDARIO OFICIAL
+          </span>
+          <h2 id="calendario-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Próximas Subastas Anunciadas
+          </h2>
+          <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
+            Fechas fijadas en las instalaciones del Predio Ferial Carhué.
+          </p>
+        </div>
+        <a
+          href="#consignar-hacienda"
+          class="btn-press bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs inline-flex items-center gap-2 self-start sm:self-auto group"
+        >
+          <Icon name="cattle" class="w-4 h-4 text-brand-pale group-hover:scale-105 transition-transform" />
+          <span>Consignar para el Próximo Remate</span>
+        </a>
+      </div>
+
+      <div class="space-y-6">
+        {proximos.map((r, idx) => {
+          const modalId = `modal-remate-${idx}`;
+          return (
+            <div class="interactive-card bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div class="space-y-3 max-w-2xl">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="bg-brand-primary text-brand-white text-xs font-bold px-2.5 py-1 rounded">
+                    {r.category}
+                  </span>
+                  <span class="bg-brand-wash dark:bg-brand-dark-elevated text-brand-deep dark:text-brand-dark-text text-xs font-semibold px-2.5 py-1 rounded border border-brand-border dark:border-brand-dark-border flex items-center gap-1">
+                    <Icon name="pin" class="w-3.5 h-3.5 text-brand-primary dark:text-brand-sky" />
+                    <span>{r.location || 'Predio Ferial Carhué'}</span>
+                  </span>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
+                  {r.title}
+                </h3>
+
+                <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+                  {r.observations || 'Hacienda destacada de la zona. Se transmitirá también por streaming para compradores a distancia.'}
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-brand-deep dark:text-brand-dark-text font-semibold pt-2">
+                  <div class="flex items-start gap-2">
+                    <Icon name="calendar" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+                    <div>
+                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Fecha & Horario:</span>
+                      <strong>{new Date(r.date).toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {r.time || '14:30 hs'}</strong>
+                    </div>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <Icon name="cattle" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+                    <div>
+                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Cabezas estimadas:</span>
+                      <strong class="text-brand-primary dark:text-brand-sky">{r.headsEstimated ? `${r.headsEstimated} vacunos` : 'A definir'}</strong>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Martillo:</span>
+                    <span>{r.auctioneer || 'Consignataria Coop. Carhué'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                <a
+                  href={`#${modalId}`}
+                  class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-pale/40 text-brand-deep dark:text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 border border-brand-border dark:border-brand-dark-border"
+                >
+                  <Icon name="info" class="w-3.5 h-3.5 text-brand-primary dark:text-brand-sky" />
+                  <span>Condiciones de Remate</span>
+                </a>
+
+                {r.flyerUrl && (
+                  <a
+                    href={r.flyerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs"
+                  >
+                    <span>Ver Flyer Oficial</span>
+                    <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {r.catalogPdfUrl && (
+                  <a
+                    href={r.catalogPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-press inline-flex items-center justify-center gap-1.5 text-center border border-brand-sky text-brand-primary dark:text-brand-sky hover:bg-brand-wash dark:hover:bg-brand-dark-elevated font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5"
+                  >
+                    <Icon name="download" class="w-3.5 h-3.5" />
+                    <span>Catálogo PDF</span>
+                  </a>
+                )}
+                <a
+                  href="#consignar-hacienda"
+                  class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-deep hover:bg-brand-primary text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs group"
+                >
+                  <span>Inscribir Lotes</span>
+                  <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-pale group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+
+              <!-- Modal Zero-JS para Condiciones del Remate -->
+              <ModalZeroJS id={modalId} title={r.title} subtitle={`${r.category} · Predio Ferial Carhué`}>
+                <div class="space-y-4">
+                  <div class="p-4 bg-brand-wash dark:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-1">
+                      Fecha y Ubicación de Entrada
+                    </h4>
+                    <p class="text-sm font-bold text-brand-deep dark:text-brand-white">
+                      {new Date(r.date).toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {r.time || '14:30 hs'}
+                    </p>
+                    <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
+                      Ingreso de hacienda hasta las 11:00 hs del mismo día para pesaje y loteo.
+                    </p>
+                  </div>
+
+                  <div class="space-y-2 text-xs">
+                    <p><strong>Plazos de Pago:</strong> 30, 60 y 90 días con cheques de pago diferido o financiamiento cooperativo para socios habilitados.</p>
+                    <p><strong>Documentación Sanitaria:</strong> DTe emitido a nombre de Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina, certificado de vacunación aftosa/brucelosis y guía municipal.</p>
+                    <p><strong>Flete Bonificado:</strong> Consulte escala de bonificación de flete según distancia y cantidad de cabezas remitidas.</p>
+                  </div>
+                </div>
+              </ModalZeroJS>
+
+            </div>
+          );
+        })}
+
+        {proximos.length === 0 && (
+          <div class="text-center py-12 bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <p class="text-sm font-semibold text-brand-slate dark:text-brand-dark-muted">
+              No hay remates activos programados en este momento. Consultá con la sección hacienda para nuevas fechas.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Modalidades Comerciales y Alianzas Estratégicas -->
+    <section aria-labelledby="modalidades-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          CANALES DE COMERCIALIZACIÓN
+        </span>
+        <h2 id="modalidades-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Diversas Alternativas para Comercializar su Hacienda
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Buscamos permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda vacuna y porcina, garantizando transparencia, seriedad y puntualidad en cada negocio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="cattle" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Remates Feria con Ganadera Salliqueló</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Subastas presenciales mensuales en las instalaciones del Predio Ferial Carhué en conjunto con Ganadera Salliqueló S.A., con importante concurrencia de compradores de toda la provincia.
+          </p>
+        </div>
+
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+            <span>Ventas Directas a Frigorífico</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Colocación directa para faena en plantas de consumo interno y exportación, tanto al pie como al rendimiento en gancho con pesaje oficial.
+          </p>
+        </div>
+
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+            <span>Remisiones a Cañuelas / ACA</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Envío de tropas al Mercado Agroganadero (MAG) a través de nuestra entidad madre, la Asociación de Cooperativas Argentinas (A.C.A.).
+          </p>
+        </div>
+
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+            <span>Remates por Pantalla MEGANAR</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Subastas mensuales televisadas y transmitidas por internet a todo el país para lotes de invernada y cría filmados en campo.
+          </p>
+        </div>
+
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="cattle" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Comercialización Directa & Cabañas</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Operaciones particulares entre productores de terneros, vaquillonas y el tradicional remate anual de toros y vientres seleccionados.
+          </p>
+        </div>
+
+        <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="shield" class="w-4 h-4 text-brand-sky shrink-0" />
+            <span>Balanza Pública Oficial</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Pesaje oficial homologado para camiones jaula y tropas en tránsito en las instalaciones de la Cooperativa.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Software de Nutrición y Feed-Lot -->
+      <div class="bg-brand-deep text-brand-white p-6 sm:p-8 rounded-xl border border-brand-primary flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-sky block">
+            NUEVO SERVICIO TÉCNICO GANADERO
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white">
+            Asesoramiento Nutricional para Alimentación a Corral y Suplementación
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
+            Contamos con software avanzado para formular dietas bien equilibradas, realizar presupuestaciones y ganar máxima eficiencia en la conversión de kilos de carne.
+          </p>
+          <span class="text-xs font-semibold text-brand-sky block">
+            Responsable: Med. Vet. Fernando López · Cel: (02923) 15506230
+          </span>
+        </div>
+        <a
+          href="tel:0292315506230"
+          class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
+        >
+          <Icon name="phone" class="w-4 h-4 text-brand-deep" />
+          <span>Contactar a Veterinaria Ganadera</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONSIGNACIÓN DE HACIENDA (Server-Side Action Zero-JS) -->
+    <section id="consignar-hacienda" aria-labelledby="form-consignar-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
+      <div class="max-w-3xl mx-auto space-y-6">
+        
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            CONSIGNACIÓN DIRECTA & REMATE FERIA
+          </span>
+          <h2 id="form-consignar-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Inscribir Hacienda para Próximas Subastas
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
+            Anotá tus tropas con anticipación para coordinar fletes, emisión de guías y correcta difusión entre nuestra cartera de compradores de todo el país.
+          </p>
+        </div>
+
+        {formFeedback && (
+          <div
+            role="alert"
+            class={`p-4 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
+              formFeedback.type === 'success'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+            }`}
+          >
+            <Icon name={formFeedback.type === 'success' ? 'check' : 'info'} class="w-5 h-5 shrink-0 mt-0.5" />
+            <p>{formFeedback.text}</p>
+          </div>
+        )}
+
+        <form method="POST" action="#consignar-hacienda" class="space-y-4">
+          <!-- Honeypot Anti-Spam Zero-JS -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="empresa_verificacion">No completar este campo:</label>
+            <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="productor" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Productor / Establecimiento *
+              </label>
+              <input
+                type="text"
+                id="productor"
+                name="productor"
+                required
+                placeholder="Ej: Cabaña La Pampa / Juan Pérez"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+
+            <div>
+              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Teléfono de Contacto *
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                required
+                placeholder="Ej: 2936 430482"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="categoria" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Categoría Ganadera
+              </label>
+              <select
+                id="categoria"
+                name="categoria"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              >
+                <option value="Terneros / Terneras Invernada">Terneros / Terneras Invernada</option>
+                <option value="Novillitos / Vaquillonas">Novillitos / Vaquillonas</option>
+                <option value="Vacas Invernada / Gordas">Vacas Invernada / Gordas</option>
+                <option value="Gordo a Faena">Gordo a Faena</option>
+                <option value="Vientres Preñados / Reproductores">Vientres Preñados / Reproductores</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cabezas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Cantidad Estimada de Cabezas *
+              </label>
+              <input
+                type="number"
+                id="cabezas"
+                name="cabezas"
+                min="1"
+                required
+                placeholder="Ej: 60"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2 text-right">
+            <button
+              type="submit"
+              class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>Registrar Intención de Consignación</span>
+              <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Resultados de Remates Anteriores -->
+    {anteriores.length > 0 && (
+      <section aria-labelledby="anteriores-heading">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            REGISTRO DE PRECIOS
+          </span>
+          <h2 id="anteriores-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Resultados de Remates Anteriores
+          </h2>
+          <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
+            Precios promedios y máximos obtenidos por categoría.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          {anteriores.map((remate) => (
+            <div class="bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-brand-border dark:border-brand-dark-border">
+                <div>
+                  <h3 class="font-extrabold text-lg text-brand-deep dark:text-brand-white">{remate.title}</h3>
+                  <span class="text-xs text-brand-slate dark:text-brand-dark-muted">
+                    Realizado el {new Date(remate.date).toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' })}
+                  </span>
+                </div>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-3 py-1 rounded border border-emerald-200 dark:border-emerald-800">
+                  Finalizado
+                </span>
+              </div>
+
+              {remate.results && remate.results.length > 0 ? (
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <caption class="sr-only">Resultados y precios promedios del remate {remate.title}</caption>
+                    <thead class="bg-brand-wash dark:bg-brand-dark-elevated uppercase font-bold text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border">
+                      <tr>
+                        <th scope="col" class="py-2.5 px-4">Categoría</th>
+                        <th scope="col" class="py-2.5 px-4 text-center">Cabezas</th>
+                        <th scope="col" class="py-2.5 px-4 text-right">Precio Promedio ($/kg ó $/cab)</th>
+                        <th scope="col" class="py-2.5 px-4 text-right">Precio Máximo</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-brand-border dark:divide-brand-dark-border">
+                      {remate.results.map((res: any) => (
+                        <tr class="hover:bg-brand-wash/40 dark:hover:bg-brand-dark-elevated/40">
+                          <td scope="row" class="py-3 px-4 font-bold text-brand-deep dark:text-brand-white">{res.category}</td>
+                          <td class="py-3 px-4 text-center text-brand-slate dark:text-brand-dark-muted">{res.heads}</td>
+                          <td class="py-3 px-4 text-right font-extrabold text-brand-ink dark:text-brand-white">
+                            $ {res.avgPrice.toLocaleString('es-AR')}
+                          </td>
+                          <td class="py-3 px-4 text-right font-semibold text-emerald-700 dark:text-emerald-400">
+                            {res.maxPrice ? `$ ${res.maxPrice.toLocaleString('es-AR')}` : '-'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p class="text-xs text-brand-slate dark:text-brand-dark-muted">Ficha de resultados archivada en administración de hacienda.</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Predio Ferial e Infraestructura Ganadera -->
+    <section aria-labelledby="predio-ferial-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          INFRAESTRUCTURA Y OPERATORIA
+        </span>
+        <h2 id="predio-ferial-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Predio Ferial Carhué: Corrales, Pistas y Manga
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Instalaciones modelo diseñadas para garantizar el bienestar animal, pesaje público con balanza electrónica homologada y comodidad para compradores y remitentes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/hacienda/remate-corrales-01.png"
+              alt="Corrales de concentración y clasificación en el Predio Ferial Carhué"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Corrales de Clasificación</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
+              Amplia capacidad de encierre con aguadas, sombras y mangas para loteo prolijo según destino e invernada.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/hacienda/remate-tribuna-03.png"
+              alt="Tribuna techada de compradores y remitentes en remate feria presencial"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Tribuna Techada de Compradores</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
+              Comodidad para invernadores, operadores de frigoríficos y socios durante las extensas jornadas de subasta.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/hacienda/remate-pista-04.png"
+              alt="Pista central de subastas y martillo en plena actividad en Carhué"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="480"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Pista Central de Remates</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
+              Dinámica ágil de pasada de lotes con visualización clara de caravanas, marcas y pesaje en tiempo real.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Alianzas Comerciales: Mercado Agroganadero y Remates por Pantalla -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
+          <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
+            <img
+              src="/assets/logos/mercado-agroganadero-liniers.png"
+              alt="Logo del Mercado Agroganadero MAG Cañuelas"
+              class="h-12 w-auto object-contain"
+              width="120"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="space-y-1">
+            <h4 class="font-extrabold text-sm text-brand-deep dark:text-brand-white">
+              Mercado Agroganadero (MAG Cañuelas)
+            </h4>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Consignación directa de tropas de gordos para faena al mercado concentrador de hacienda más importante del país.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
+          <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
+            <img
+              src="/assets/logos/meganar-pantalla.png"
+              alt="Logo de Meganar Remates por Pantalla"
+              class="h-12 w-auto object-contain"
+              width="120"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="space-y-1">
+            <h4 class="font-extrabold text-sm text-brand-deep dark:text-brand-white">
+              Meganar · Subastas por Pantalla & Streaming
+            </h4>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Comercialización de invernada y cría filmada directamente en lote, conectando remitentes locales con compradores de todo el país.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acordeones FAQ Hacienda (Paso 6 Zero-JS) -->
+    <section aria-labelledby="faq-hacienda">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          OPERATORIA DE HACIENDA
+        </span>
+        <h2 id="faq-hacienda" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Preguntas Frecuentes sobre Remates y Consignación
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <Accordion title="¿Cuáles son los plazos habituales de cobro y pago en los remates feria?">
+          <p>
+            Para los remitentes vendedores, la liquidación se realiza con garantía de pago total emitida por la Cooperativa dentro de los plazos comerciales acordados (habitualmente 30 días). Para los compradores habilitados, se ofrecen plazos especiales de 30, 60 y 90 días previa aprobación de la cuenta corriente societaria.
+          </p>
+        </Accordion>
+
+        <Accordion title="¿Cómo tramitar la guía de traslado (DTe) hacia el Predio Ferial Carhué?">
+          <p>
+            El Documento de Tránsito electrónico (DTe) de SENASA debe emitirse con destino al Predio Ferial Carhué (RENSPA Oficial de la Cooperativa). Nuestro personal de mesa de entradas ganadera está a disposición para asistir al productor en la confección de las guías y verificación de marcas.
+          </p>
+        </Accordion>
+
+        <Accordion title="¿Se puede consignar hacienda gorda directa a frigorífico sin pasar por feria?">
+          <p>
+            Sí, la sección hacienda realiza intermediación y venta directa a frigoríficos exportadores y de consumo en pie o al gancho, con pesaje oficial en nuestra balanza pública habilitada por SENASA.
+          </p>
+        </Accordion>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

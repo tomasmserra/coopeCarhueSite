@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant?: 'top' | 'bottom' | 'separator';
+  className?: string;
+}
+
+const { variant = 'separator', className = '' } = Astro.props;
+---
+
+{variant === 'separator' && (
+  <div class={`w-full overflow-hidden leading-none ${className}`} aria-hidden="true">
+    <svg class="w-full h-4 sm:h-6 text-brand-sky" viewBox="0 0 1200 40" preserveAspectRatio="none">
+      <path d="M0,0 C300,35 600,5 900,25 L1200,10 L1200,40 L0,40 Z" fill="currentColor" opacity="0.3"></path>
+      <path d="M0,15 C350,40 700,10 1000,30 L1200,20 L1200,40 L0,40 Z" fill="currentColor"></path>
+    </svg>
+  </div>
+)}
+
+{variant === 'top' && (
+  <div class={`w-full overflow-hidden leading-none ${className}`} aria-hidden="true">
+    <svg class="w-full h-8 sm:h-12 text-brand-sky" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,35 C320,10 650,55 950,25 C1080,12 1150,22 1200,30 L1200,0 L0,0 Z" fill="currentColor" opacity="0.3"></path>
+      <path d="M0,18 C280,45 680,12 980,38 C1100,48 1160,35 1200,25 L1200,0 L0,0 Z" fill="#9ED8F5"></path>
+    </svg>
+  </div>
+)}
+
+{variant === 'bottom' && (
+  <div class={`w-full overflow-hidden leading-none ${className}`} aria-hidden="true">
+    <svg class="w-full h-8 sm:h-12 text-brand-sky" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0,25 C300,50 680,10 980,42 C1090,52 1160,38 1200,30 L1200,60 L0,60 Z" fill="currentColor" opacity="0.4"></path>
+      <path d="M0,40 C350,15 720,52 1020,25 C1110,18 1170,26 1200,32 L1200,60 L0,60 Z" fill="#9ED8F5"></path>
+    </svg>
+  </div>
+)}

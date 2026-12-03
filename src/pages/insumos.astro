@@ -1,0 +1,574 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { guardarConsulta } from '@/lib/consultas';
+import Accordion from '@/components/public/Accordion.astro';
+import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
+import { getInsumosData } from '@/lib/data';
+
+const insumos = await getInsumosData();
+
+const categories = [
+  'Todas',
+  'Semillas',
+  'Fertilizantes',
+  'Fitosanitarios',
+  'Nutrición Animal',
+  'Combustibles y Lubricantes',
+];
+
+// Procesamiento de Búsqueda y Filtros Zero-JS
+const searchParams = Astro.url.searchParams;
+const selectedCat = searchParams.get('rubro') || 'Todas';
+const query = searchParams.get('buscar')?.trim().toLowerCase() || '';
+
+const filteredInsumos = insumos.filter((item) => {
+  const matchesCat = selectedCat === 'Todas' || item.category === selectedCat;
+  const matchesQuery =
+    !query ||
+    item.title.toLowerCase().includes(query) ||
+    item.brand.toLowerCase().includes(query) ||
+    item.description.toLowerCase().includes(query);
+  return matchesCat && matchesQuery;
+});
+
+// Manejo de Formulario de Pedido de Insumos / Asesoramiento (Server-Side Action en Astro)
+let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
+if (Astro.request.method === 'POST') {
+  try {
+    const data = await Astro.request.formData();
+    const honeypot = data.get('empresa_verificacion');
+    if (honeypot) {
+      // Bot descartado silenciosamente
+      formFeedback = { type: 'success', text: 'Consulta recibida correctamente.' };
+    } else {
+      const nombre = data.get('nombre')?.toString().trim();
+      const telefono = data.get('telefono')?.toString().trim();
+      const insumo = data.get('insumo_interes')?.toString().trim() || 'Insumos Generales';
+      const hectareas = data.get('hectareas')?.toString().trim();
+
+      if (!nombre || !telefono) {
+        formFeedback = { type: 'error', text: 'Por favor complete los campos obligatorios (Nombre y Teléfono).' };
+      } else {
+        await guardarConsulta('insumos', data);
+        formFeedback = {
+          type: 'success',
+          text: `¡Gracias ${nombre}! Su solicitud por "${insumo}" ${hectareas ? `para ${hectareas} hectáreas` : ''} fue recibida. Un asesor técnico de la Cooperativa se contactará a la brevedad al ${telefono}.`,
+        };
+      }
+    }
+  } catch (e) {
+    formFeedback = { type: 'error', text: 'Ocurrió un error al procesar la solicitud. Por favor comuníquese al conmutador.' };
+  }
+}
+
+// Technical SEO & GEO: Schema.org FAQPage JSON-LD
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo se coordina el despacho de combustible a granel en lote propio?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Contamos con camiones cisterna propios que llevan combustible PUMA Energy directamente hasta el tanque de tu campo en Carhué y localidades vecinas con pedido previo de 24 horas llamando al (02936) 430480 o al móvil de combustibles.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué marcas de semillas fiscalizadas distribuye la Cooperativa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Trabajamos con los principales semilleros del país a través de la Asociación de Cooperativas Argentinas (ACA), Don Mario, Nidera, Dekalb y KWS, con análisis de germinación y vigor respaldados por laboratorio.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Puedo financiar fertilizantes con entrega de cereal a cosecha?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí, podés retirar fertilizantes (Urea granulada, superfosfato, fosfato diamónico) fijando el pago con la entrega de grano en la campaña siguiente mediante contrato de canje cereal o fijación comercial.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Semillas, Fertilizantes y Combustible PUMA a Campo · Cooperativa Carhué"
+  description="Semillas fiscalizadas ACA y Don Mario, fertilizantes a granel con autodescargable en lote, fitosanitarios y combustibles PUMA Energy con canje cereal en Carhué."
+  breadcrumbs={[{ name: 'Insumos Agropecuarios', href: '/insumos' }]}
+  structuredData={faqSchema}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Insumos Agropecuarios</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Insumos Agrícolas, Semillas & Combustibles
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Soluciones integrales para cada etapa productiva del cultivo y la ganadería. Asesoramiento agronómico a campo, marcas líderes y convenios de canje cereal.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Destacado Plan Canje Cereal -->
+    <div class="bg-brand-wash dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky flex items-center gap-1.5">
+          <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky" />
+          <span>BENEFICIO EXCLUSIVO ASOCIADOS</span>
+        </span>
+        <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Comprá tus insumos con Plan Canje Cereal
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl leading-relaxed">
+          Financiá tus semillas, fertilizantes y agroquímicos con entrega disponible o a cosecha. Ahorrá costos de retenciones impositivas y comisiones bancarias.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/cereales#simulador-canje"
+          class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-2 shadow-xs"
+        >
+          <Icon name="calculator" class="w-4 h-4" />
+          <span>Simular Canje Online</span>
+        </a>
+        <a
+          href="#solicitar-cotizacion"
+          class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-2 shadow-xs"
+        >
+          <span>Cotizar Insumos</span>
+          <Icon name="arrow-right" class="w-4 h-4 text-brand-pale" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Buscador y Filtro por Categoría Zero-JS -->
+    <section aria-labelledby="buscador-insumos">
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs space-y-4">
+        
+        <form method="GET" action="/insumos" class="flex flex-col sm:flex-row gap-3">
+          <input type="hidden" name="rubro" value={selectedCat} />
+          
+          <div class="relative flex-grow">
+            <input
+              type="text"
+              name="buscar"
+              value={query}
+              placeholder="Buscar por nombre de semilla, marca o principio activo..."
+              class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-xl pl-10 pr-4 py-3 text-sm text-brand-deep dark:text-brand-dark-text font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky placeholder:text-brand-slate/60"
+            />
+            <div class="absolute left-3.5 top-3.5 text-brand-slate dark:text-brand-dark-muted pointer-events-none">
+              <Icon name="search" class="w-4 h-4" />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition-colors shrink-0 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>Buscar</span>
+            <Icon name="arrow-right" class="w-3.5 h-3.5" />
+          </button>
+
+          {query && (
+            <a
+              href={`/insumos?rubro=${encodeURIComponent(selectedCat)}`}
+              class="px-4 py-3 text-xs font-bold text-brand-slate dark:text-brand-dark-muted hover:underline flex items-center justify-center"
+            >
+              Borrar filtro
+            </a>
+          )}
+        </form>
+
+        <!-- Pestañas de Rubro Zero-JS -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-brand-border/60 dark:border-brand-dark-border/60">
+          <span class="text-xs font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider mr-2">
+            Rubros:
+          </span>
+          {categories.map((cat) => {
+            const isActive = selectedCat === cat;
+            const targetUrl = `/insumos?rubro=${encodeURIComponent(cat)}${query ? `&buscar=${encodeURIComponent(query)}` : ''}`;
+            return (
+              <a
+                href={targetUrl}
+                class={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  isActive
+                    ? 'bg-brand-primary text-brand-white shadow-xs'
+                    : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
+                }`}
+              >
+                {cat}
+              </a>
+            );
+          })}
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Catálogo de Insumos -->
+    <section aria-labelledby="catalogo-heading">
+      <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-border dark:border-brand-dark-border">
+        <div>
+          <h2 id="catalogo-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Catálogo Disponible ({filteredInsumos.length})
+          </h2>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
+            Líneas oficiales y convenios con garantía de origen.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredInsumos.map((item, idx) => {
+          const modalId = `modal-insumo-${idx}`;
+          return (
+            <div class="interactive-card bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+              <div>
+                <div class="flex justify-between items-start gap-2 mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated px-2.5 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">
+                    {item.brand || 'Línea Oficial'}
+                  </span>
+                  {item.featured && (
+                    <span class="text-[10px] font-bold text-amber-800 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded">
+                      Destacado
+                    </span>
+                  )}
+                </div>
+
+                <h3 class="font-extrabold text-lg text-brand-deep dark:text-brand-white mb-2">
+                  {item.title}
+                </h3>
+
+                <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
+                  {item.description}
+                </p>
+
+                {item.promotionText && (
+                  <div class="bg-brand-pale/25 dark:bg-brand-primary/20 p-3 rounded-lg text-xs font-semibold text-brand-deep dark:text-brand-dark-text mb-4 border border-brand-pale/50 dark:border-brand-primary/40 flex items-center gap-2">
+                    <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+                    <span>{item.promotionText}</span>
+                  </div>
+                )}
+              </div>
+
+              <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex items-center justify-between text-xs">
+                <a
+                  href={`#${modalId}`}
+                  class="text-brand-primary dark:text-brand-sky font-bold hover:underline inline-flex items-center gap-1 group/link"
+                >
+                  <Icon name="info" class="w-3.5 h-3.5" />
+                  <span>Ficha Técnica</span>
+                </a>
+
+                <a
+                  href="#solicitar-cotizacion"
+                  class="btn-press bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-primary hover:text-white dark:hover:bg-brand-sky dark:hover:text-brand-deep text-brand-deep dark:text-brand-dark-text font-bold px-3 py-1.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-1 group"
+                >
+                  <span>Consultar</span>
+                  <Icon name="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </div>
+
+              <!-- Modal Zero-JS para Ficha Técnica -->
+              <ModalZeroJS id={modalId} title={item.title} subtitle={`${item.brand || 'Línea Oficial'} · ${item.category}`}>
+                <div class="space-y-4">
+                  <div class="p-4 bg-brand-wash dark:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border">
+                    <h4 class="font-bold text-xs uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-1">
+                      Descripción del Insumo
+                    </h4>
+                    <p class="text-xs leading-relaxed text-brand-ink dark:text-brand-dark-text">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div class="space-y-2 text-xs">
+                    <p><strong>Rubro Técnico:</strong> {item.category}</p>
+                    <p><strong>Responsable Técnico:</strong> {item.contactPerson || 'Ingeniería Agronómica Cooperativa Carhué'}</p>
+                    <p><strong>Condiciones de Adquisición:</strong> Disponible con pago contado, cuenta corriente o Plan Canje Cereal con bonificación impositiva.</p>
+                  </div>
+
+                  <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex justify-end">
+                    <a
+                      href={`tel:02936430483`}
+                      class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg font-bold text-xs"
+                    >
+                      <Icon name="phone" class="w-3.5 h-3.5" />
+                      <span>Llamar al Depto. de Insumos: (02936) 430483</span>
+                    </a>
+                  </div>
+                </div>
+              </ModalZeroJS>
+
+            </div>
+          );
+        })}
+
+        {filteredInsumos.length === 0 && (
+          <div class="col-span-full py-12 text-center bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <p class="text-sm font-semibold text-brand-slate dark:text-brand-dark-muted">
+              No se encontraron insumos bajo los criterios seleccionados.
+            </p>
+            <a href="/insumos" class="text-brand-primary dark:text-brand-sky font-bold text-xs underline mt-2 inline-block">
+              Ver catálogo completo
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Galería de Depósitos, Stock e Ingeniería Agronómica -->
+    <section aria-labelledby="galeria-insumos-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          CAPACIDAD Y PRESENCIA EN LOTE
+        </span>
+        <h2 id="galeria-insumos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Nuestros Depósitos & Acompañamiento Técnico a Campo
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Infraestructura de acopio de agroquímicos y fertilizantes con normas ambientales IRAM, logística de entrega rápida y asesoramiento agronómico en cada campaña.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/insumos/deposito-insumos.jpg"
+              alt="Depósito central de insumos agrícolas y fertilizantes en Carhué"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Depósito Central de Insumos</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Almacenamiento categorizado para entrega inmediata de semillas y fertilizantes a granel o embolsados.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/insumos/fitosanitarios-stock.jpg"
+              alt="Almacén de fitosanitarios y agroquímicos fiscalizados en depósito cooperativo"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Fitosanitarios Fiscalizados</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Herbicidas, fungicidas e insecticidas de laboratorios líderes con trazabilidad oficial de SENASA.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/insumos/siembras-conjuntas.jpg"
+              alt="Convenio de siembras conjuntas y asesoramiento agronómico en lote"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Siembras Conjuntas</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Planes asociativos entre socios y la Cooperativa para mitigar riesgos productivos y optimizar insumos.
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/insumos/tractor-asesoramiento.png"
+              alt="Ingenieros agrónomos de la Cooperativa brindando asistencia técnica y monitoreo a campo"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-4 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Monitoreo Agronómico</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
+              Recorridas periódicas en lote para diagnóstico de plagas, malezas y recomendaciones de aplicación.
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE CONSULTA & COTIZACIÓN (Server-Side Action Zero-JS) -->
+    <section id="solicitar-cotizacion" aria-labelledby="formulario-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
+      <div class="max-w-3xl mx-auto space-y-6">
+        
+        <div class="text-center space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            ATENCIÓN PERSONALIZADA A CAMPO
+          </span>
+          <h2 id="formulario-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Solicitar Cotización de Insumos o Combustible
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
+            Completá este formulario y el equipo de ingenieros agrónomos de la Cooperativa te enviará una propuesta técnica con opciones de financiamiento y canje cereal.
+          </p>
+        </div>
+
+        {formFeedback && (
+          <div
+            role="alert"
+            class={`p-4 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
+              formFeedback.type === 'success'
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+            }`}
+          >
+            <Icon name={formFeedback.type === 'success' ? 'check' : 'info'} class="w-5 h-5 shrink-0 mt-0.5" />
+            <p>{formFeedback.text}</p>
+          </div>
+        )}
+
+        <form method="POST" action="#solicitar-cotizacion" class="space-y-4">
+          <!-- Campo Honeypot Anti-Spam Zero-JS (invisible para humanos, cazador de bots) -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="empresa_verificacion">No completar este campo:</label>
+            <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Nombre y Apellido / Razón Social *
+              </label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                placeholder="Ej: Juan Pérez"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+
+            <div>
+              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Teléfono de Contacto (con código de área) *
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                required
+                placeholder="Ej: 2936 430480"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="insumo_interes" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Línea o Insumo Requerido
+              </label>
+              <select
+                id="insumo_interes"
+                name="insumo_interes"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              >
+                <option value="Semillas de Siembra">Semillas de Siembra (Maíz, Soja, Girasol, Trigo)</option>
+                <option value="Fertilizantes (Urea, MAP, DAP)">Fertilizantes (Urea, MAP, DAP)</option>
+                <option value="Fitosanitarios">Fitosanitarios & Coadyuvantes</option>
+                <option value="Combustibles PUMA Energy a Campo">Combustibles PUMA Energy (Gasoil Agro a Chacra)</option>
+                <option value="Nutrición Animal y Sales">Nutrición Animal, Balanceados y Sales</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="hectareas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                Superficie Estimada (Hectáreas)
+              </label>
+              <input
+                type="text"
+                id="hectareas"
+                name="hectareas"
+                placeholder="Ej: 150 has"
+                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              />
+            </div>
+          </div>
+
+          <div class="pt-2 text-right">
+            <button
+              type="submit"
+              class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>Enviar Solicitud al Equipo</span>
+              <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- Acordeón FAQ Insumos (Paso 6 Zero-JS) -->
+    <section aria-labelledby="faq-insumos">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          CONSULTAS FRECUENTES
+        </span>
+        <h2 id="faq-insumos" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Preguntas sobre Provisión de Insumos y Combustibles
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <Accordion title="¿Cómo se coordina el despacho de combustible a granel en lote propio?">
+          <p>
+            Contamos con camiones cisterna propios que llevan gasoil Infinia Diesel o Diesel 500 directamente hasta el tanque o cisterna de tu campo en Carhué y localidades vecinas. Solo tenés que solicitar el despacho con 24 horas de anticipación llamando a la guardia de combustibles al (02936) 430488.
+          </p>
+        </Accordion>
+
+        <Accordion title="¿Qué marcas de semillas fiscalizadas distribuye la Cooperativa?">
+          <p>
+            Trabajamos con los principales semilleros del país a través de la Asociación de Cooperativas Argentinas (ACA), Don Mario, Nidera, Dekalb y KWS, con análisis de germinación y vigor respaldados por laboratorio.
+          </p>
+        </Accordion>
+
+        <Accordion title="¿Puedo financiar fertilizantes con entrega de cereal a cosecha?">
+          <p>
+            Sí, podés retirar fertilizantes (Urea granulada, superfosfato, fosfato diamónico) fijando el pago con la entrega de grano en la campaña siguiente mediante contrato de canje cereal o fijación comercial.
+          </p>
+        </Accordion>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { verifyAuth } from '@/lib/auth';
+import { query } from '@/lib/db';
+import connectDB from '@/lib/db';
+import { fetchBcp, BCP_URL, BCP_SOURCE, type BcpPrice } from '@/lib/cereales/bahia-fuente';
+import { randomUUID } from 'node:crypto';
+
+const user = await verifyAuth(Astro.request);
+if (!user) return Astro.redirect('/admin/login');
+Astro.response.headers.set('Cache-Control', 'no-store');
+let message = '';
+let error = '';
+if (Astro.request.method === 'POST') {
+  const data = await Astro.request.formData();
+  const action = data.get('action');
+  try {
+    if (action === 'consultar') {
+      const snapshot = await fetchBcp();
+      await query('INSERT INTO pizarra_bahia_propuestas (source_date, prices, created_by) VALUES ($1::date, $2::jsonb, $3)', [snapshot.date, JSON.stringify(snapshot.prices), user.userId]);
+      message = 'Consulta guardada para revisión. Todavía no se publicó ningún precio.';
+    } else if (action === 'publicar') {
+      const id = String(data.get('id') || '');
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) throw new Error('Propuesta inválida.');
+      const pool = await connectDB();
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query("SELECT pg_advisory_xact_lock(hashtext('pizarra_bahia_publicacion'))");
+        const found = await client.query('SELECT id, source_date::text AS source_date, prices, published_at FROM pizarra_bahia_propuestas WHERE id = $1 FOR UPDATE', [id]);
+        const proposal = found.rows[0];
+        if (!proposal || proposal.published_at) throw new Error('La propuesta ya fue publicada o no existe.');
+        const latest = await client.query('SELECT id FROM pizarra_bahia_propuestas ORDER BY created_at DESC, id DESC LIMIT 1');
+        if (latest.rows[0]?.id !== id) throw new Error('Hay una consulta más reciente. Revisala antes de publicar.');
+        const sourceDate = new Date(`${proposal.source_date}T12:00:00-03:00`);
+        if (!Number.isFinite(sourceDate.getTime()) || Date.now() - sourceDate.getTime() > 7 * 86400000) throw new Error('La pizarra tiene más de siete días. Consultá nuevamente la fuente.');
+        const prices = proposal.prices as BcpPrice[];
+        if (!Array.isArray(prices) || prices.length !== 12 || prices.some(p => !['Trigo Pan','Cebada','Maíz','Girasol','Soja','Sorgo'].includes(p.crop) || !['ARS','USD'].includes(p.currency) || (p.price !== null && (typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price <= 0 || p.price > 100000000)))) throw new Error('La propuesta está incompleta o contiene datos inválidos.');
+        await client.query('UPDATE cereales SET active = false, "updatedAt" = now() WHERE source = $1 AND "sourceUrl" = $2 AND active = true', [BCP_SOURCE, BCP_URL]);
+        for (const price of prices) {
+          if (price.price === null) continue;
+          await client.query('INSERT INTO cereales (id, crop, "pizarraPrice", currency, destination, condition, variation, date, active, source, "sourceUrl", "lastSyncAt", "isAutomated", "createdAt", "updatedAt") VALUES ($1,$2,$3,$4,$5,$6,0,$7,true,$8,$9,now(),false,now(),now())', [randomUUID(), price.crop, price.price, price.currency, 'Bahía Blanca', 'Disponible', sourceDate, BCP_SOURCE, BCP_URL]);
+        }
+        await client.query('UPDATE pizarra_bahia_propuestas SET published_at = now() WHERE id = $1', [id]);
+        await client.query('COMMIT');
+        message = 'Pizarra publicada. Los valores sin cotización no se reemplazaron por estimaciones.';
+      } catch (e) { await client.query('ROLLBACK'); throw e; } finally { client.release(); }
+    } else throw new Error('Acción no válida.');
+  } catch (e) { error = e instanceof Error ? e.message : 'No se pudo completar la operación.'; }
+}
+let proposal: { id: string; source_date: string; prices: BcpPrice[]; created_at: Date; published_at: Date | null } | undefined;
+try { proposal = (await query('SELECT id, source_date::text AS source_date, prices, created_at, published_at FROM pizarra_bahia_propuestas ORDER BY created_at DESC, id DESC LIMIT 1')).rows[0] as typeof proposal; }
+catch { if (!error) error = 'No se pudo leer la propuesta. Verificá la base de datos.'; }
+---
+<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Revisión de pizarra · Bahía Blanca</title><style>body{font:16px system-ui,sans-serif;color:#102d50;background:#eff8fc;margin:0}header{background:#0a2e67;color:white;padding:20px 5%}header a{color:white}main{max-width:900px;margin:auto;padding:32px 5%}h1{color:#0a2e67}section{background:white;border:1px solid #cfe2ed;border-radius:10px;padding:24px;margin-top:20px}button{background:#083b80;color:white;padding:12px 18px;border:0;border-radius:6px;cursor:pointer;font:inherit}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #cfe2ed}a{color:#083b80}p{line-height:1.5}.status{padding:15px;background:#d9f1fb}.error{background:#fff0ef}button:focus-visible,a:focus-visible{outline:3px solid #29abe2;outline-offset:3px}</style></head><body><header><a href="/admin/cereales">← Volver a Cereales</a></header><main><h1>Precios de Cámara · Bahía Blanca</h1><p>Consulta manual de la columna BHI de la <a href={BCP_URL} target="_blank" rel="noopener noreferrer">Bolsa de Cereales y Productos de Bahía Blanca</a>. La consulta no publica valores automáticamente.</p><p>Revisá fecha, moneda y valores contra la fuente. “Sin cotización” no se convierte ni se reemplaza por un precio estimado.</p><form method="POST"><input type="hidden" name="action" value="consultar"/><button type="submit">Consultar precios de la Bolsa</button></form>{message && <p class="status" role="status">{message}</p>}{error && <p class="status error" role="alert">{error}</p>}{proposal && <section><h2>Última consulta para revisión</h2><p>Fecha de pizarra: <strong>{proposal.source_date}</strong>. Consultada: {new Date(proposal.created_at).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}. {proposal.published_at ? 'Esta propuesta fue publicada.' : 'Pendiente de publicación.'}</p><table><thead><tr><th scope="col">Producto</th><th scope="col">Moneda</th><th scope="col">Precio por tonelada</th></tr></thead><tbody>{proposal.prices.map(p => <tr><td>{p.crop}</td><td>{p.currency}</td><td>{p.price === null ? 'Sin cotización' : p.price.toLocaleString('es-AR')}</td></tr>)}</tbody></table>{!proposal.published_at && <form method="POST" style="margin-top:20px"><input type="hidden" name="action" value="publicar"/><input type="hidden" name="id" value={proposal.id}/><p>Publicar reemplaza únicamente los precios cargados previamente desde esta fuente. Verificá los datos y el permiso de reproducción.</p><button type="submit">Confirmar y publicar esta pizarra</button></form>}</section>}</main></body></html>

@@ -1,0 +1,240 @@
+---
+import BrandWave from './BrandWave.astro';
+import Icon from './Icon.astro';
+
+const sections = [
+  { name: 'Administración Central', href: '/administracion' },
+  { name: 'Cereales & Acopio', href: '/cereales' },
+  { name: 'Planta de Silos (70.000 Tn)', href: '/planta-silos' },
+  { name: 'Hacienda & Remates Feria', href: '/hacienda' },
+  { name: 'Insumos Agropecuarios', href: '/insumos' },
+  { name: 'Combustibles PUMA Energy', href: '/combustibles' },
+  { name: 'Veterinaria & Sanidad', href: '/veterinaria' },
+  { name: 'Autoservicio & Panadería', href: '/autoservicio' },
+  { name: 'Ferretería Industrial', href: '/ferreteria' },
+  { name: 'Corralón & Alambrados', href: '/corralon' },
+  { name: 'Repuestos & Filtros', href: '/repuestos' },
+  { name: 'Seguros La Segunda & El Progreso', href: '/seguros' },
+  { name: 'Avalian Medicina Prepaga', href: '/avalian' },
+];
+
+const institutionalLinks = [
+  { name: 'Consejo de Administración', href: '/institucional#consejo' },
+  { name: 'Nuestra Historia', href: '/institucional#historia' },
+  { name: 'Grupo de Damas', href: '/institucional#damas' },
+  { name: 'Juventud Agraria', href: '/institucional#juventud' },
+  { name: 'Noticias & Pizarra', href: '/noticias' },
+  { name: 'Memoria y Balance', href: '/institucional#balance' },
+];
+
+const sectorPartners = [
+  { name: 'ACA · Asoc. de Cooperativas Argentinas', href: 'https://www.acacoop.com.ar/' },
+  { name: 'La Segunda Seguros', href: 'https://www.lasegunda.com.ar/' },
+  { name: 'Avalian Cobertura Médica', href: 'https://www.avalian.com/' },
+  { name: 'Bolsa de Cereales Bahía Blanca', href: 'https://www.bccba.com.ar/' },
+  { name: 'Cámara Arbitral de Cereales BBL', href: 'https://www.cacbb.com.ar/' },
+  { name: 'Coninagro', href: 'https://www.coninagro.org.ar/' },
+  { name: 'INTA', href: 'https://www.argentina.gob.ar/inta' },
+  { name: 'INAES Cooperativismo', href: 'https://www.argentina.gob.ar/inaes' },
+];
+---
+
+<footer class="bg-brand-deep text-brand-white relative mt-16 pt-2" role="contentinfo">
+  <!-- Olas decorativas institucionales superiores -->
+  <BrandWave variant="separator" className="text-brand-sky" />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      
+      <!-- Columna 1 & 2: Identidad y Contacto Principal -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3.5 mb-5">
+          <img
+            src="/assets/brand/logo-coop-blanco.png"
+            alt="Cooperativa Agrícola Ganadera de Carhué"
+            class="h-16 w-auto object-contain"
+            width="64"
+            height="64"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h3 class="font-extrabold text-lg leading-tight text-brand-white">
+              Cooperativa Agrícola Ganadera
+            </h3>
+            <p class="text-xs text-brand-pale uppercase tracking-wider font-semibold">
+              Ltda. de Adolfo Alsina · Carhué
+            </p>
+          </div>
+        </div>
+
+        <p class="text-sm text-brand-pale/90 leading-relaxed mb-6 max-w-sm">
+          Más de siete décadas comprometidos con el desarrollo integral del productor agropecuario, el crecimiento regional y los valores del cooperativismo argentino.
+        </p>
+
+        <div class="space-y-2.5 text-sm text-brand-pale/90">
+          <div class="flex items-start gap-2.5">
+            <Icon name="pin" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+            <span>San Martín 1000 · (6430) Carhué, Buenos Aires</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <Icon name="phone" class="w-4 h-4 text-brand-sky shrink-0" />
+            <a href="tel:02936430480" class="hover:text-brand-white transition-colors">
+              Conmutador: (02936) 430480 (Rotativas)
+            </a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <Icon name="chat" class="w-4 h-4 text-emerald-400 shrink-0" />
+            <a href="https://wa.me/5492923560414?text=Hola%20GENO" target="_blank" rel="noopener noreferrer" class="hover:text-brand-white transition-colors">
+              Bot WhatsApp GENO: (02923) 560414
+            </a>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <Icon name="mail" class="w-4 h-4 text-brand-sky shrink-0" />
+            <a href="mailto:contacto@cooperativacarhue.com.ar" class="hover:text-brand-white transition-colors">
+              contacto@cooperativacarhue.com.ar
+            </a>
+          </div>
+        </div>
+
+        <!-- Botones de Acceso Rápido -->
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <a
+            href="http://131.196.1.30/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-brand-primary hover:bg-brand-sky text-brand-white px-3.5 py-2 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Portal Socios</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://www.agrocanje.com.ar/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider border border-brand-sky/40 hover:border-brand-sky text-brand-pale hover:text-brand-white px-3.5 py-2 rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          >
+            <span>Agrocanje</span>
+            <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna 3: Secciones Operativas -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-brand-sky mb-4 border-b border-brand-primary/60 pb-2">
+          Nuestras Secciones
+        </h4>
+        <ul class="space-y-2 text-xs text-brand-pale/90">
+          {sections.slice(0, 6).map((sec) => (
+            <li>
+              <a href={sec.href} class="hover:text-brand-white hover:underline transition-colors block py-0.5">
+                {sec.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-brand-sky mb-4 border-b border-brand-primary/60 pb-2">
+          Servicios al Socio
+        </h4>
+        <ul class="space-y-2 text-xs text-brand-pale/90">
+          {sections.slice(6).map((sec) => (
+            <li>
+              <a href={sec.href} class="hover:text-brand-white hover:underline transition-colors block py-0.5">
+                {sec.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Columna 5: Institucional & Comunidad -->
+      <div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-brand-sky mb-4 border-b border-brand-primary/60 pb-2">
+          Institucional
+        </h4>
+        <ul class="space-y-2 text-xs text-brand-pale/90 mb-6">
+          {institutionalLinks.map((item) => (
+            <li>
+              <a href={item.href} class="hover:text-brand-white hover:underline transition-colors block py-0.5">
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+          Red Cooperativa
+        </h4>
+        <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-brand-pale/70">
+          {sectorPartners.slice(0, 5).map((p) => (
+            <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-brand-white transition-colors">
+              {p.name.split('·')[0].trim()}
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Cintillo de Estándares de Calidad Web & Seguridad -->
+    <div class="mt-12 pt-8 pb-4 border-t border-brand-primary/60 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-brand-pale/80">
+      <div class="flex items-center gap-2">
+        <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+        <span>Accesibilidad WCAG 2.1 AA</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <Icon name="shield" class="w-4 h-4 text-brand-sky shrink-0" />
+        <span>Conexión Segura SSL/TLS</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" aria-hidden="true"></span>
+        <span>Plataforma & Pizarra Activas</span>
+      </div>
+    </div>
+
+    <!-- Barra Inferior: Derechos, Legal y Crédito de Desarrolladores -->
+    <div class="mt-4 pt-6 border-t border-brand-white/10 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-brand-pale/70">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start lg:items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <p>
+          © {new Date().getFullYear()} Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina. Todos los derechos reservados.
+        </p>
+        <span class="hidden sm:inline text-brand-pale/40" aria-hidden="true">|</span>
+        <div class="flex items-center gap-3 text-[11px] text-brand-pale/60">
+          <span>CUIT: 30-54157140-7</span>
+          <span aria-hidden="true">·</span>
+          <span>Carhué, Buenos Aires</span>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-brand-white hover:underline transition-colors"
+          >
+            Defensa del Consumidor
+          </a>
+        </div>
+      </div>
+
+      <!-- Crédito de Consultora Tecnológica / Desarrolladores (Facilito) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] text-brand-pale/60">Diseño & Desarrollo:</span>
+        <a
+          href="https://facilito.ar/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-press group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-white/5 hover:bg-brand-white/10 border border-brand-white/15 hover:border-brand-sky/60 text-brand-pale hover:text-brand-white transition-all duration-150 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+          title="Facilito · Consultoría y Desarrollo de Software (https://facilito.ar/)"
+        >
+          <Icon name="code" class="w-3.5 h-3.5 text-brand-sky group-hover:scale-110 transition-transform" />
+          <span class="font-extrabold text-xs text-brand-white tracking-wide">Facilito</span>
+          <span class="text-[10px] text-brand-pale/60 group-hover:text-brand-sky transition-colors font-medium">· Soluciones Digitales</span>
+          <Icon name="arrow-up-right" class="w-3 h-3 text-brand-sky/70 group-hover:text-brand-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

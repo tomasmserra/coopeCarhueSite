@@ -1,0 +1,31 @@
+---
+import { verifyAuth, isAdminOrSuperAdmin } from '@/lib/auth';
+import AdminLayout from '@/components/admin/AdminLayout';
+import RolesManager from '@/components/admin/RolesManager';
+
+const user = await verifyAuth(Astro.request);
+if (!user) {
+  return Astro.redirect('/admin/login');
+}
+
+// Control de acceso: Administradores y Super Administradores pueden gestionar roles
+if (!isAdminOrSuperAdmin(user)) {
+  return Astro.redirect('/admin');
+}
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Roles & Permisos · CMS Cooperativa de Carhué</title>
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  </head>
+  <body class="bg-brand-wash font-sans antialiased text-brand-ink">
+    <AdminLayout client:only="react" activeTab="roles" userName={user.name} userRole={user.role}>
+      <RolesManager client:only="react" />
+    </AdminLayout>
+  </body>
+</html>

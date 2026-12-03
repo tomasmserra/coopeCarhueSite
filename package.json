@@ -1,0 +1,45 @@
+{
+  "name": "cooperativa-carhue",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portal Web & Headless CMS para Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué",
+  "scripts": {
+    "dev": "astro dev",
+    "clean:port": "lsof -ti:4321 | xargs kill -9 2>/dev/null || true",
+    "prestart": "npm run clean:port",
+    "start": "node ./dist/server/entry.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:dump": "docker exec coop-carhue-postgres pg_dump -U coop_user -d cooperativa_carhue --clean --if-exists --no-owner --no-privileges --column-inserts | sed 's/^\\\\restrict/-- \\\\restrict/' | sed 's/^\\\\unrestrict/-- \\\\unrestrict/' > backup.sql",
+    "db:restore": "docker exec -i coop-carhue-postgres psql -U coop_user -d cooperativa_carhue < backup.sql",
+    "dev:local": "node --env-file=.env ./node_modules/astro/astro.js dev --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.0.2",
+    "@astrojs/react": "^4.2.1",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/tailwind": "^5.1.5",
+    "astro": "^5.4.1",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.475.0",
+    "parse5": "8.1.1",
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.8",
+    "@types/node": "^20.17.19",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

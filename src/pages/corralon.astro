@@ -1,0 +1,205 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('corralon');
+
+const lineas = [
+  {
+    title: 'Postes, Varillas & Alambrados',
+    desc: 'Postes de quebracho colorado y caldén en todas las medidas, varillas curadas, carillones, alambre liso y de púa de alta resistencia, torniquetes y grampas para el alambrador profesional.',
+    icon: 'hammer',
+  },
+  {
+    title: 'Tranqueras, Corrales & Toriles',
+    desc: 'Tranqueras reforzadas de madera dura y caño estructural para mangas, corrales, toriles y divisiones de potreros con herrajes de alta durabilidad.',
+    icon: 'check',
+  },
+  {
+    title: 'Molinería, Tanques & Aguadas',
+    desc: 'Máquinas de molino completas, torres, caños galvanizados, accesorios, cilindros, cueros, tanques australianos de chapa y bebederos para hacienda.',
+    icon: 'cog',
+  },
+  {
+    title: 'Herrería, Perfilería & Chapas',
+    desc: 'Chapas lisas, acanaladas y estampadas, perfiles C, tubos estructurales, hierros de construcción, planchuelas y ángulos para galpones y tinglados.',
+    icon: 'shield',
+  },
+  {
+    title: 'Soluciones para la Quinta y el Hogar',
+    desc: 'Tejidos romboidales para cercos perimetrales, postes para cercos domiciliarios, carretillas, palas y materiales para ampliaciones edilicias.',
+    icon: 'check',
+  },
+  {
+    title: 'Carga & Despacho a Campo',
+    desc: 'Disponemos de autoelevadores y personal capacitado para carga rápida sobre acoplados o camiones del productor en nuestro patio de materiales.',
+    icon: 'user',
+  },
+];
+---
+
+<BaseLayout
+  title="Corralón, Alambrados & Molinería · Cooperativa de Carhué"
+  description="Postes de quebracho, varillas, alambres, tranqueras, molinos, tanques y perfilería en la Cooperativa de Carhué. Venta para el campo e imputación en cuenta corriente."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Corralón & Alambrados', href: '/corralon' },
+  ]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Corralón & Molinería</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Corralón, Alambrados & Molinería
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Infraestructura duradera para el campo argentino: postes de madera dura, alambres, aguadas, herrería pesada y atención especializada para el productor rural.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Propuesta de Valor -->
+    <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
+          INFRAESTRUCTURA RURAL
+        </span>
+        <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
+          Stock Permanente en Madera Dura y Aguadas
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
+          Contamos con partida directa de postes de quebracho santiagueño y caldén seleccionado, con financiación a cosecha e imputación directa en cuenta corriente para asociados.
+        </p>
+      </div>
+      <a
+        href="tel:02936430480"
+        class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
+      >
+        <Icon name="phone" class="w-4 h-4" />
+        <span>Consultar Cotización (Int. 114)</span>
+      </a>
+    </div>
+
+    <!-- Catálogo de Líneas -->
+    <section aria-labelledby="lineas-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          RUBROS DEL CORRALÓN
+        </span>
+        <h2 id="lineas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Materiales para la Empresa Agropecuaria
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {lineas.map((item) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {item.title}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {item.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Atención, Horarios y Contacto -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-corralon-heading">
+      <div class="max-w-4xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            PATIO DE MATERIALES Y VENTAS
+          </span>
+          <h2 id="contacto-corralon-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Consultas, Presupuestos y Logística
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
+            Coordinamos la carga de postes, alambres y chapas directamente en nuestro patio de despacho para agilizar los viajes de camiones y acoplados rurales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar al Corralón</span>
+          </a>
+          <a
+            href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
+            class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+            <span>Solicitar Cotización por Correo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

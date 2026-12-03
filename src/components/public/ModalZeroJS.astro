@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  className?: string;
+}
+
+const { id, title, subtitle, className = '' } = Astro.props;
+---
+
+<div
+  id={id}
+  class="fixed inset-0 z-50 bg-brand-deep/80 backdrop-blur-xs hidden target:flex items-center justify-center p-4 overflow-y-auto animate-fade-in"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`${id}-title`}
+>
+  <!-- Enlace de fondo para cerrar al hacer clic afuera (Zero-JS) -->
+  <a href="#" class="fixed inset-0 cursor-default" aria-label="Cerrar ventana emergente" tabindex="-1"></a>
+
+  <!-- Tarjeta Modal -->
+  <div class={`relative bg-brand-white dark:bg-brand-dark-surface rounded-2xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl border border-brand-border dark:border-brand-dark-border z-10 max-h-[90vh] overflow-y-auto animate-modal-in ${className}`}>
+    
+    <div class="flex items-start justify-between pb-4 mb-4 border-b border-brand-border dark:border-brand-dark-border">
+      <div>
+        <h3 id={`${id}-title`} class="text-xl sm:text-2xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          {title}
+        </h3>
+        {subtitle && (
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-1 font-medium">
+            {subtitle}
+          </p>
+        )}
+      </div>
+
+      <a
+        href="#"
+        class="w-8 h-8 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white flex items-center justify-center hover:bg-brand-pale/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky shrink-0 ml-4"
+        aria-label="Cerrar ventana"
+      >
+        <Icon name="close" class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted space-y-4 leading-relaxed">
+      <slot />
+    </div>
+
+    <div class="pt-6 mt-6 border-t border-brand-border dark:border-brand-dark-border flex justify-end">
+      <a
+        href="#"
+        class="bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-pale/40 text-brand-deep dark:text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors"
+      >
+        Cerrar
+      </a>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,225 @@
+---
+import Navbar from '@/components/public/Navbar.astro';
+import Footer from '@/components/public/Footer.astro';
+
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  structuredData?: Record<string, any> | Record<string, any>[];
+  prerendered?: boolean;
+}
+
+const {
+  title = 'Cooperativa Agrícola Ganadera de Carhué · Adolfo Alsina',
+  description = 'Portal institucional y servicios agropecuarios de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué. Pizarra de cereales, remates feria, insumos agrícolas y seguros La Segunda.',
+  ogImage = '/assets/brand/logo-coop-color.png',
+  breadcrumbs = [],
+  structuredData,
+  prerendered = false,
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.cooperativacarhue.com.ar';
+const currentPath = Astro.url.pathname;
+const canonicalURL = new URL(currentPath, siteUrl).toString();
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+
+// Modo Oscuro Zero-JS (Lectura de Cookie SSR solo en rutas dinámicas para evitar advertencias de prerenderizado)
+const cookieTheme = !prerendered ? Astro.cookies.get('coop_theme')?.value : undefined;
+const isDark = cookieTheme === 'dark';
+
+// Structured JSON-LD: Institutional Entity
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Cooperative', 'LocalBusiness', 'Organization'],
+  '@id': `${siteUrl}/#organization`,
+  name: 'Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina · Carhué',
+  legalName: 'Cooperativa Agrícola Ganadera Limitada de Adolfo Alsina',
+  alternateName: ['Cooperativa de Carhué', 'Coop. Adolfo Alsina'],
+  url: siteUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/assets/brand/logo-coop-color.png`,
+    width: 600,
+    height: 600,
+  },
+  image: `${siteUrl}/assets/brand/logo-coop-color.png`,
+  foundingDate: '1948',
+  description:
+    'Entidad cooperativa agropecuaria de Carhué, Adolfo Alsina. Acopio y comercialización de cereales, remates feria de hacienda, provisión de insumos, combustibles y seguros.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'San Martín 1000',
+    addressLocality: 'Carhué',
+    addressRegion: 'Buenos Aires',
+    postalCode: 'B6430',
+    addressCountry: 'AR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -37.1772,
+    longitude: -62.7594,
+  },
+  telephone: '+54-2936-430480',
+  email: 'contacto@cooperativacarhue.com.ar',
+  memberOf: [
+    {
+      '@type': 'Organization',
+      name: 'Asociación de Cooperativas Argentinas (A.C.A.)',
+      url: 'https://www.acacoop.com.ar/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'CONINAGRO',
+      url: 'https://www.coninagro.org.ar/',
+    },
+  ],
+  sameAs: [
+    'https://www.agrocanje.com.ar/',
+    'https://www.acacoop.com.ar/',
+  ],
+};
+
+// BreadcrumbList JSON-LD if breadcrumbs are present
+const breadcrumbSchema = breadcrumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: siteUrl,
+    },
+    ...breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: b.name,
+      item: new URL(b.href, siteUrl).toString(),
+    })),
+  ],
+} : null;
+
+const combinedSchemas = [
+  organizationSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : []),
+];
+---
+
+<!doctype html>
+<html lang="es" class={`scroll-smooth ${isDark ? 'dark' : ''}`}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:site_name" content="Cooperativa Agrícola Ganadera de Carhué" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:alt" content="Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina · Carhué" />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    <!-- Favicon & Identidad Oficial -->
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512x512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#083B80" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Tipografía del sistema y renderizado nativo -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+
+    <!-- Datos Estructurados Schema.org (JSON-LD) -->
+    {combinedSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <!-- Micro-interacciones & Animaciones 100% Zero-JS y Accesibles -->
+    <style is:global>
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      /* Apertura fluida de acordeones semánticos sin JS */
+      details[open] > summary ~ * {
+        animation: accordionDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Elevación suave en tarjetas interactivas */
+      .interactive-card {
+        transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        will-change: transform;
+      }
+      .interactive-card:hover {
+        transform: translateY(-2px);
+      }
+      .interactive-card:active {
+        transform: translateY(0) scale(0.99);
+      }
+
+      /* Micro-feedback táctil para botones */
+      button:active,
+      a[role='button']:active,
+      .btn-press:active {
+        transform: scale(0.985);
+        transition: transform 0.08s ease-out;
+      }
+
+      /* Suavizado de bordes e íconos vectoriales */
+      svg {
+        shape-rendering: geometricPrecision;
+      }
+    </style>
+
+  </head>
+  <body class="bg-brand-white text-brand-ink dark:bg-brand-dark-canvas dark:text-brand-dark-text font-sans antialiased min-h-screen flex flex-col selection:bg-brand-pale selection:text-brand-deep transition-colors duration-200">
+    <!-- Enlace accesible de salto al contenido principal (WCAG 2.1 AA) -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-brand-primary focus:text-brand-white focus:rounded focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-brand-sky text-xs font-bold uppercase tracking-wider"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- Navbar Institucional (100% Zero-JS) -->
+    <Navbar currentPath={currentPath} isDark={isDark} />
+
+    <!-- Contenedor Principal Semántico -->
+    <main id="main-content" class="flex-grow focus:outline-none" tabindex="-1">
+      <slot />
+    </main>
+
+    <!-- Footer Institucional (100% Zero-JS) -->
+    <Footer />
+  </body>
+</html>

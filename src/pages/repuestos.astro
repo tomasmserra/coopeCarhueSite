@@ -1,0 +1,253 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('repuestos');
+
+const especialidades = [
+  {
+    title: 'Filtración Integral Agrícola & Pesada',
+    desc: 'Línea completa de filtros de aceite, combustible, trampa de agua, aire primario y secundario, y filtros de cabina para tractores y cosechadoras Deutz, John Deere, Perkins, Case, New Holland y Massey Ferguson.',
+    icon: 'cog',
+  },
+  {
+    title: 'Filtros para Automotores & Utilitarios',
+    desc: 'Equipamiento de filtrado original y marcas líderes para camionetas, furgones y automóviles nafteros y diésel de uso urbano y rural.',
+    icon: 'check',
+  },
+  {
+    title: 'Baterías de Arranque Pesado & Liviano',
+    desc: 'Baterías reforzadas de alto amperaje para resistir la vibración en maquinaria agrícola, tractores, cosechadoras y camiones, con garantía directa.',
+    icon: 'shield',
+  },
+  {
+    title: 'Correas, Cadenas & Rodamientos',
+    desc: 'Correas en V agrícolas dentadas y lisas, cadenas de transmisión para alzadores y norias, rodamientos blindados, retenes y seguros seeger.',
+    icon: 'hammer',
+  },
+  {
+    title: 'Mangueras Hidráulicas & Conexiones',
+    desc: 'Armado de mangueras de alta y extrema presión con acoples rápidos para circuitos hidráulicos de sembradoras y cilindros de levante.',
+    icon: 'check',
+  },
+  {
+    title: '50 Años de Asesoramiento en Mostrador',
+    desc: 'Medio siglo de experiencia identificando el repuesto exacto que su máquina necesita para no frenar la jornada en plena siembra o cosecha.',
+    icon: 'user',
+  },
+];
+---
+
+<BaseLayout
+  title="Repuestos Agrícolas & Filtros · Cooperativa de Carhué"
+  description="Más de 50 años en repuestos para el agro. Filtros Deutz, John Deere, Perkins, baterías de alta potencia, correas y rodamientos en la Cooperativa de Carhué."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Repuestos Agrícolas', href: '/repuestos' },
+  ]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Repuestos Agrícolas</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Repuestos Agrícolas & Filtros
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        50 años acompañando al productor en el campo y en el taller: repuestos legítimos y alternativos, sistemas de filtración y baterías de máxima durabilidad.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Propuesta de Valor -->
+    <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
+          RESPUESTA RÁPIDA EN CAMPAÑA
+        </span>
+        <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
+          Que la maquinaria nunca se detenga
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
+          Contamos con catálogo completo de equivalencias para tractores y cosechadoras de todas las marcas con retiro inmediato en mostrador o despacho urgente.
+        </p>
+      </div>
+      <a
+        href="tel:02936430480"
+        class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
+      >
+        <Icon name="phone" class="w-4 h-4" />
+        <span>Consultar Repuesto (Int. 114)</span>
+      </a>
+    </div>
+
+    <!-- Catálogo de Especialidades -->
+    <section aria-labelledby="repuestos-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          LÍNEAS PRINCIPALES
+        </span>
+        <h2 id="repuestos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Filtración, Electricidad y Elementos de Transmisión
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {especialidades.map((e) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {e.title}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {e.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Línea de Neumáticos Agrícolas & Rodados Pesados -->
+    <section aria-labelledby="neumaticos-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
+          <img
+            src="/assets/secciones/repuestos/neumaticos-agricolas.png"
+            alt="Neumáticos agrícolas, viales y de transporte pesado en la Cooperativa de Carhué"
+            class="w-full h-auto object-cover rounded-xl"
+            width="500"
+            height="375"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+            RODADOS & TRACCIÓN PESADA
+          </span>
+          <h2 id="neumaticos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Neumáticos para Tractores, Cosechadoras & Tolvas
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Disponemos de rodados agrícolas de alta flotación, neumáticos radiales y convencionales, cámaras, protectores y válvulas para maquinaria de gran porte y transporte pesado.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Medidas específicas para trenes delanteros y traseros de tracción simple y doble (DT/4WD).</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Cubiertas de alta flotación para tolvas cerealeras y carros forrajeros para evitar compactación.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Planes de financiación en cuotas y modalidad de imputación a cuenta corriente del asociado.</span>
+            </div>
+            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
+              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
+              <span>Marcas líderes nacionales e importadas con garantía de fábrica ante fallas estructurales.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atención, Horarios y Contacto -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-repuestos-heading">
+      <div class="max-w-4xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            MOSTRADOR ESPECIALIZADO
+          </span>
+          <h2 id="contacto-repuestos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Atención al Mecánico y al Productor
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
+            Acercate con el código o muestra del repuesto a nuestra sede central de Carhué o solicitá asesoramiento telefónico directo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Mostrador</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Líneas de Contacto</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar a Repuestos</span>
+          </a>
+          <a
+            href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
+            class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+            <span>Consultar por Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

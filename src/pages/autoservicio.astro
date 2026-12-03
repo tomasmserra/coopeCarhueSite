@@ -1,0 +1,381 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('autoservicio');
+
+const promos = [
+  {
+    title: 'Cuota Simple en 3 y 6 Cuotas',
+    desc: 'Comprá en el autoservicio con planes de 3 y 6 cuotas fijas con las principales tarjetas bancarias.',
+    badge: 'Financiación Oficial',
+    icon: 'check',
+  },
+  {
+    title: '10% OFF Diario con App AL2',
+    desc: 'Pagando con la aplicación y tarjeta de La Segunda Seguros, obtenés un 10% de reintegro en tus compras diarias.',
+    badge: 'Beneficio Exclusivo',
+    icon: 'shield',
+  },
+  {
+    title: 'Panadería Propia Todos los Días',
+    desc: 'Elaboración propia y artesanal de pan caliente, facturas de manteca, pasteles y especialidades dulces.',
+    badge: 'Elaboración Diaria',
+    icon: 'check',
+  },
+  {
+    title: 'Descuento e Imputación en Cuenta Corriente',
+    desc: 'Los socios activos pueden debitar sus compras de supermercado directamente de su cuenta social.',
+    badge: 'Para Asociados',
+    icon: 'user',
+  },
+];
+
+const categories = [
+  { name: 'Panadería y Confitería Propia', desc: 'Pan francés, miñones, facturas, tortas negras, pasteles y bizcochos horneados en el día.' },
+  { name: 'Almacén y Comestibles', desc: 'Arroz, fideos, aceites, harinas, conservas, aderezos y productos de primeras marcas nacionales.' },
+  { name: 'Fiambrería y Carnicería', desc: 'Cortes seleccionados, fiambres de primera calidad, quesos de la cuenca regional y encurtidos.' },
+  { name: 'Frutas y Verduras Seleccionadas', desc: 'Mercadería fresca ingresada diariamente con estricto control de calidad y maduración.' },
+  { name: 'Bebidas y Bodega', desc: 'Vinos de destacadas bodegas, espumantes, cervezas, gaseosas, aguas y jugos naturales.' },
+  { name: 'Limpieza, Perfumería y Bazar', desc: 'Artículos de higiene personal, limpieza institucional y menaje para el hogar.' },
+];
+---
+
+<BaseLayout
+  title="Autoservicio & Panadería · Cooperativa de Carhué"
+  description="Supermercado integral y panadería propia de la Cooperativa Agrícola Ganadera de Carhué. Promociones con Cuota Simple, reintegro AL2 La Segunda y compras en cuenta corriente."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Autoservicio & Panadería', href: '/autoservicio' },
+  ]}
+  prerendered={true}
+>
+  <!-- Encabezado de Sección -->
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Autoservicio & Panadería</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Autoservicio & Panadería Propia
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Pensando en el vecino y su familia: surtido completo de alimentos, carnicería, fiambres, productos de higiene, panadería de elaboración propia y beneficios comerciales para toda la comunidad.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Tarjeta de Beneficios y Promociones Destacadas -->
+    <section aria-labelledby="promos-heading">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          AHORRO Y FINANCIACIÓN
+        </span>
+        <h2 id="promos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Beneficios Activos en el Autoservicio
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {promos.map((p) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors flex flex-col justify-between">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2.5 py-1 rounded inline-block mb-3 border border-brand-border dark:border-brand-dark-border">
+                {p.badge}
+              </span>
+              <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 leading-snug">
+                {p.title}
+              </h3>
+              <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+                {p.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Afiches Oficiales de Promociones y Medios de Pago -->
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
+          <img
+            src="/assets/secciones/autoservicio/cuota-simple-flyer.jpg"
+            alt="Programa Cuota Simple en 3 y 6 Cuotas en el Autoservicio de la Cooperativa"
+            class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
+            width="176"
+            height="192"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
+              Financiación Bancaria
+            </span>
+            <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
+              Cuota Simple 3 y 6 Cuotas Fijas
+            </h4>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Aprovechá la financiación en cuotas con las principales tarjetas de crédito bancarias para abastecer tu hogar y tu familia con la mayor comodidad.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
+          <img
+            src="/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"
+            alt="Descuento del 10% diario con la aplicación AL2 La Segunda Seguros"
+            class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
+            width="176"
+            height="192"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
+              Convenio Exclusivo
+            </span>
+            <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
+              10% de Ahorro Diario con AL2
+            </h4>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              Pagando tus compras con la billetera virtual y tarjeta prepaga de La Segunda Seguros, acumulás reintegros directos en tu cuenta todos los días.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {seccion.promotions && seccion.promotions.length > 0 && (
+        <div class="mt-6 p-4 rounded-xl bg-brand-wash dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-2 flex items-center gap-1.5">
+            <Icon name="check" class="w-4 h-4" />
+            <span>Condiciones comerciales adicionales vigentes</span>
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {seccion.promotions.map((promo) => (
+              <div class="flex items-center gap-2 text-xs text-brand-deep dark:text-brand-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-sky shrink-0"></span>
+                <span>{promo}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+
+    <!-- Sectores del Autoservicio -->
+    <section aria-labelledby="sectores-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          VARIEDAD Y CALIDAD
+        </span>
+        <h2 id="sectores-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Sectores y Rubros de Comercialización
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Trabajamos día a día para brindarle al socio y al cliente particular la mejor atención, precios competitivos y mercadería rigurosamente seleccionada.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((c) => (
+          <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 pb-1 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {c.name}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {c.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Galería de Instalaciones y Salón de Ventas -->
+    <section aria-labelledby="galeria-autoservicio-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          NUESTRAS INSTALACIONES
+        </span>
+        <h2 id="galeria-autoservicio-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Recorrido por Nuestro Salón de Ventas
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
+          Góndolas amplias, elaboración propia a la vista y variedad de marcas seleccionadas para la mesa de las familias de Carhué.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg"
+              alt="Pasillos y góndolas con surtido completo de comestibles"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Góndolas de Comestibles</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">Surtido integral de almacén y primeras marcas.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/autoservicio/autoservicio-panaderia.jpg"
+              alt="Sector de panadería y confitería de elaboración propia artesanal"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Panadería & Confitería</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">Horneado diario propio, facturas y especialidades.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/autoservicio/autoservicio-fiambreria.jpg"
+              alt="Sector de fiambrería y quesos seleccionados de la cuenca láctea regional"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Fiambrería & Lácteos</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">Fiambres de primera calidad y quesos regionales.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
+            <img
+              src="/assets/secciones/autoservicio/autoservicio-vinos-almacen.jpg"
+              alt="Sector de vinos, bebidas y bodega del autoservicio"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              width="400"
+              height="300"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Bodega & Bebidas</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">Variedad de etiquetas de bodegas y bebidas frías.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Información de Atención, Ubicación y Pedidos -->
+    <section class="bg-brand-white dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" aria-labelledby="atencion-heading">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+          ATENCIÓN PERSONALIZADA
+        </span>
+        <h2 id="atencion-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Hacé tu pedido o visitanos en el local
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          Contamos con línea telefónica e interno directo para recepción de pedidos, reservas de panadería y consultas de cuentas corrientes de asociados.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
+          <div class="p-3 bg-brand-wash dark:bg-brand-dark-bg rounded-lg border border-brand-border/60 dark:border-brand-dark-border/60">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+          <div class="p-3 bg-brand-wash dark:bg-brand-dark-bg rounded-lg border border-brand-border/60 dark:border-brand-dark-border/60">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Contacto Directo</strong>
+            {seccion.contactPerson && <span class="text-brand-slate dark:text-brand-dark-muted block">Responsable: {seccion.contactPerson}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">Conmutador: {seccion.phone} Int. {seccion.internal || '116'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Celular: {seccion.whatsapp}</span>}
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar al Autoservicio</span>
+          </a>
+          <a
+            href={`mailto:${seccion.email || 'autoservicio.coopcarhue@gmail.com'}`}
+            class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+            <span>Enviar Correo</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-brand-wash dark:bg-brand-dark-bg p-6 rounded-xl border border-brand-border dark:border-brand-dark-border text-center space-y-3">
+        <Icon name="cart" class="w-12 h-12 text-brand-primary dark:text-brand-sky mx-auto" />
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
+          Sede Central Carhué
+        </h3>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted">
+          San Martín N° 1000 esquina 25 de Mayo<br />(CP 6430) Carhué, Adolfo Alsina
+        </p>
+        <span class="inline-block text-[11px] font-bold text-brand-primary dark:text-brand-sky bg-brand-white dark:bg-brand-dark-surface px-3 py-1 rounded border border-brand-border dark:border-brand-dark-border">
+          Estacionamiento e ingreso accesible
+        </span>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>

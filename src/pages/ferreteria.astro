@@ -1,0 +1,205 @@
+---
+export const prerender = true;
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/public/Icon.astro';
+import { getSeccionData } from '@/lib/data';
+
+const seccion = await getSeccionData('ferreteria');
+
+const rubros = [
+  {
+    title: 'Herramientas Eléctricas & a Explosión',
+    desc: 'Amoladoras, taladros de banco e inalámbricos, sierras circulares, motosierras, motoguadañas y generadores de primeras marcas.',
+    icon: 'hammer',
+  },
+  {
+    title: 'Electricidad e Iluminación Industrial',
+    desc: 'Conductores normalizados, térmicas, disyuntores, reflectores LED para galpones y patios, gabinetes estancos y llaves de corte.',
+    icon: 'check',
+  },
+  {
+    title: 'Seguridad Industrial & Protección Personal',
+    desc: 'Calzado con puntera de acero, guantes de trabajo, antiparras, arneses de altura, indumentaria reflectiva y protección auditiva.',
+    icon: 'shield',
+  },
+  {
+    title: 'Conducción de Fluidos, Agua & Cloacas',
+    desc: 'Tuberías y accesorios para termofusión, caños de PVC reforzado, polietileno de alta y baja densidad, válvulas y griferías.',
+    icon: 'check',
+  },
+  {
+    title: 'Bulonería & Fijaciones Pesadas',
+    desc: 'Tornillería métrica y en pulgadas grado 5 y 8, varillas roscadas, anclajes químicos, tarugos, arandelas y tuercas autofrenantes.',
+    icon: 'cog',
+  },
+  {
+    title: 'Accesorios Vehiculares & Cerrajería',
+    desc: 'Correas de sujeción, lingas de tiro, crikets hidráulicos, candados reforzados y cerrajería para portones de galpones y talleres.',
+    icon: 'check',
+  },
+];
+---
+
+<BaseLayout
+  title="Ferretería Industrial & Hogar · Cooperativa de Carhué"
+  description="Ferretería industrial, herramientas eléctricas, electricidad, seguridad y conexiones sanitarias en la Cooperativa de Carhué. Financiación en Cuota Simple."
+  breadcrumbs={[
+    { name: 'Secciones', href: '/#secciones' },
+    { name: 'Ferretería Industrial', href: '/ferreteria' },
+  ]}
+  prerendered={true}
+>
+  <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
+    <div class="max-w-7xl mx-auto">
+      <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
+        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span>Secciones</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-brand-pale" aria-current="page">Ferretería</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
+        Ferretería Industrial & Rural
+      </h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+        Soluciones integrales en herramientas, materiales eléctricos, elementos de fijación y seguridad para el taller agropecuario, la industria y las obras de la región.
+      </p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+    
+    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    {seccion.urgentNoticeActive && seccion.urgentNotice && (
+      <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
+        <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
+          <Icon name="info" class="w-5 h-5" />
+        </div>
+        <div>
+          <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
+            Aviso de la Sección
+          </h2>
+          <p class="text-sm font-medium mt-1 leading-relaxed">
+            {seccion.urgentNotice}
+          </p>
+        </div>
+      </div>
+    )}
+
+    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    {seccion.bannerUrl && (
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
+          FOLLETO Y PROMOCIÓN VIGENTE
+        </span>
+        <img
+          src={seccion.bannerUrl}
+          alt={`Folleto vigente de ${seccion.name}`}
+          class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <!-- Banner Cuota Simple y Beneficios -->
+    <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
+          FINANCIACIÓN EN FERRETERÍA
+        </span>
+        <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
+          Comprá en 3 y 6 Cuotas Fijas con Cuota Simple
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
+          Equipá tu taller o hacé reformas en el hogar con planes de financiación oficiales en cuotas fijas y convenios de cuenta corriente para productores asociados.
+        </p>
+      </div>
+      <a
+        href="tel:02936430480"
+        class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
+      >
+        <Icon name="phone" class="w-4 h-4" />
+        <span>Consultar Stock (Int. 114)</span>
+      </a>
+    </div>
+
+    <!-- Catálogo de Rubros -->
+    <section aria-labelledby="rubros-heading">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          AMPLIO SURTIDO EN STOCK
+        </span>
+        <h2 id="rubros-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Líneas de Productos y Servicios
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {rubros.map((r) => (
+          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
+              {r.title}
+            </h3>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+              {r.desc}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Atención y Contactos de Sección -->
+    <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-ferr-heading">
+      <div class="max-w-4xl space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            MOSTRADOR DE ATENCIÓN
+          </span>
+          <h2 id="contacto-ferr-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Asesoramiento Técnico & Pedidos de Ferretería
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
+            Nuestro equipo de ventas en mostrador brinda cotizaciones ágiles por teléfono, WhatsApp o correo electrónico para compras minoristas y pedidos por volumen.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+          </div>
+
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="phone" class="w-4 h-4" />
+            <span>Llamar a Ventas Ferretería</span>
+          </a>
+          <a
+            href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
+            class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+            <span>Enviar Solicitud de Cotización</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
