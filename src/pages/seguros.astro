@@ -1,9 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { guardarConsulta } from '@/lib/consultas';
-import Accordion from '@/components/public/Accordion.astro';
-import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getSegurosData } from '@/lib/data';
 
 const seguros = await getSegurosData();
@@ -37,49 +36,12 @@ if (Astro.request.method === 'POST') {
     cotizacionError = 'No se pudo registrar la solicitud. Revisá los datos o comunicate al (02936) 430480.';
   }
 }
-
-const faqSeguros = [
-  {
-    title: '¿Cómo y en qué plazo debo realizar la denuncia de un siniestro de granizo?',
-    content: 'La denuncia de siniestro de granizo debe realizarse ante nuestra agencia en un plazo máximo de 72 horas hábiles de ocurrido el evento meteorológico. El productor debe indicar geolocalización aproximada, lote catastral, superficie estimada afectada y estado fenológico del cultivo para que el equipo pericial de La Segunda programe la inspección a campo.',
-  },
-  {
-    title: '¿Cómo funciona la modalidad de pago a cosecha con canje cereal?',
-    content: 'Podés asegurar la totalidad de tus hectáreas de granos finos (trigo, cebada) o gruesos (soja, maíz, girasol) sin desembolsar dinero en efectivo al contratar. El costo de la prima se fija en quintales de cereal a entregar en nuestras plantas de silos al momento de la cosecha, disfrutando de bonificaciones arancelarias y sin retenciones bancarias.',
-  },
-  {
-    title: '¿Qué coberturas adicionales contempla el seguro de granizo tradicional?',
-    content: 'Las pólizas agrícolas de La Segunda permiten anexar sin costo o con tarifas diferenciales adicionales como: resiembra al 100% en etapas tempranas, incendio de rastrojo y cultivo en pie, heladas tempranas/tardías, planchado de suelo y daños por viento extremo.',
-  },
-  {
-    title: '¿Qué requisitos son necesarios para asegurar flotas de maquinaria o tractores?',
-    content: 'Para maquinarias agrícolas se requiere título de propiedad o factura de compra, número de chasis y motor, año de fabricación y valor venal estimado. Las pólizas contemplan responsabilidad civil obligatoria, incendio total y parcial, robo y cobertura de tránsito en rutas y caminos rurales.',
-  },
-  {
-    title: '¿Qué coberturas de personas y ART se gestionan para el personal rural?',
-    content: 'Gestionamos seguros de Accidentes Personales para tareas rurales específicas (zafra, cosecha, esquila, siembra) y cobertura de ART conforme a la Ley de Riesgos del Trabajo, con atención médica integral y centros de derivación rápida en Carhué y la región.',
-  },
-];
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqSeguros.map((faq) => ({
-    '@type': 'Question',
-    name: faq.title,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.content,
-    },
-  })),
-};
 ---
 
 <BaseLayout
-  title="Seguros Agrícolas La Segunda en Carhué · Granizo y Automotor · Cooperativa de Carhué"
-  description="Agencia oficial La Segunda Seguros en Carhué. Seguros de granizo, multirriesgo agrícola con pago a cosecha en canje cereal, automotores, ART y maquinarias."
+  title="Seguros La Segunda & El Progreso en Carhué · Cooperativa de Carhué"
+  description="Sección Seguros de la Cooperativa de Carhué. Coberturas agrícola ganaderas y generales junto a Grupo Asegurador La Segunda y ramo automotor con El Progreso Seguros S.A."
   breadcrumbs={[{ name: 'Seguros La Segunda', href: '/seguros' }]}
-  structuredData={faqSchema}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
@@ -94,7 +56,7 @@ const faqSchema = {
         Seguros & Protección Integral para el Campo
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Agencia oficial de La Segunda Seguros en Carhué. Atención personalizada, peritajes locales y opciones de pago a cosecha con canje cereal.
+        Donde nuestros asociados confían sus bienes más preciados, con la solvencia del Grupo Asegurador La Segunda y las coberturas automotor de El Progreso Seguros S.A.
       </p>
     </div>
   </div>
@@ -109,7 +71,7 @@ const faqSchema = {
         </div>
         <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">Pago a Cosecha</h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          Asegurá tu inversión en granos finos y gruesos y pagá la prima directamente con el cereal cosechado a través de nuestra cooperativa.
+          Coberturas agrícolas y ganaderas junto a la más amplia gama de seguros del Grupo Asegurador La Segunda.
         </p>
       </div>
 
@@ -117,9 +79,9 @@ const faqSchema = {
         <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
           <Icon name="pin" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
         </div>
-        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">Atención & Peritaje Local</h3>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">Atención Personalizada</h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          Ante cualquier eventualidad climática o siniestro, nuestros tasadores propios inspeccionan el lote con rapidez y criterio justo.
+          Asesoramiento directo en nuestra sede central de San Martín Nº 1000, Carhué (Interno 112).
         </p>
       </div>
 
@@ -137,7 +99,7 @@ const faqSchema = {
     <!-- Beneficio AL2 de La Segunda Seguros -->
     <div class="bg-gradient-to-r from-brand-deep to-brand-primary text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="flex flex-col sm:flex-row items-center gap-6">
-        <img
+        <ImageZoom
           src="/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"
           alt="Beneficio AL2 La Segunda Seguros con reintegros en el Autoservicio"
           class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-sky/40 shadow-md shrink-0"
@@ -171,24 +133,43 @@ const faqSchema = {
       </a>
     </div>
 
-    <!-- Ramos y Pólizas Disponibles -->
+    <!-- Respaldo Institucional: La Segunda & El Progreso -->
+    <section aria-labelledby="respaldo-seguros-heading" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-brand-white dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+          FUNDADO EN 1933
+        </span>
+        <h2 id="respaldo-seguros-heading" class="text-xl sm:text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text">
+          Grupo Asegurador La Segunda
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          Nos acompaña año tras año con gran eficiencia, responsabilidad y compromiso, abarcando el más amplio abanico de coberturas, desde las referidas a nuestra actividad agrícola ganadera hasta las más diversas del sector asegurador. Cuenta con 1.070 centros de atención distribuidos en 3.129 localidades y ampara a más de 1.500.000 asegurados.
+        </p>
+      </div>
+
+      <div class="bg-brand-white dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+          DESDE 1898 EN PIGÜÉ
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text">
+          El Progreso Seguros S.A.
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+          También contamos con El Progreso Seguros S.A., entidad de la localidad de Pigüé fundada en 1898, ofreciendo a nuestros asociados todas las coberturas disponibles en el ramo automotor.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ramos y Pólizas Disponibles (Dinámico desde Admin) -->
+    {seguros.length > 0 && (
     <section aria-labelledby="coberturas-heading">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            COBERTURAS DISPONIBLES
-          </span>
-          <h2 id="coberturas-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            Líneas de Pólizas Especializadas
-          </h2>
-        </div>
-        <a
-          href="#protocolo-siniestro"
-          class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
-        >
-          <Icon name="info" class="w-4 h-4" />
-          <span>Ver Protocolo de Denuncia de Siniestros</span>
-        </a>
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          COBERTURAS DISPONIBLES
+        </span>
+        <h2 id="coberturas-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+          Líneas de Pólizas Especializadas
+        </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -243,6 +224,7 @@ const faqSchema = {
         ))}
       </div>
     </section>
+    )}
 
     <!-- Formulario Server-Action con Anti-Spam Honeypot -->
     <section id="formulario-cotizacion" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="form-heading">
@@ -393,7 +375,7 @@ const faqSchema = {
     <section aria-labelledby="agencia-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
-          <img
+          <ImageZoom
             src="/assets/secciones/seguros/la-segunda-agencia.jpg"
             alt="Oficina de atención y agencia oficial de La Segunda Seguros en Carhué"
             class="w-full h-auto object-cover rounded-xl"
@@ -409,55 +391,38 @@ const faqSchema = {
             RESPALDO Y ATENCIÓN PERSONALIZADA
           </span>
           <h2 id="agencia-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            Agencia Exclusiva en San Martín 1000
+            Sección Seguros en San Martín Nº 1000
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Nuestra oficina cuenta con personal capacitado para emisión inmediata de pólizas, asesoramiento en coberturas de granizo, seguro técnico para maquinarias de precisión y gestión integral de siniestros sin intermediarios ni demoras burocráticas.
+            Atención directa en nuestra sede central para asesoramiento en coberturas agrícola ganaderas, automotor y generales, con el respaldo de Grupo Asegurador La Segunda y El Progreso Seguros S.A.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Emisión y renovación automática de pólizas para asociados.</span>
+            <div class="p-3 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border">
+              <strong class="text-brand-deep dark:text-brand-dark-text block">Carlos Enrique Sagasti</strong>
+              <a href="mailto:cagla@lasegunda.com.ar" class="text-brand-primary dark:text-brand-sky underline">cagla@lasegunda.com.ar</a>
             </div>
-            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Modalidad de pago con canje cereal a cosecha de trigo o soja.</span>
+            <div class="p-3 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border">
+              <strong class="text-brand-deep dark:text-brand-dark-text block">Gisela Bagnasco</strong>
+              <a href="mailto:seguros-acasaludcoop@invertel.com.ar" class="text-brand-primary dark:text-brand-sky underline">seguros-acasaludcoop@invertel.com.ar</a>
             </div>
-            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Tasación rápida a campo ante eventos de granizo o vendaval.</span>
-            </div>
-            <div class="flex items-start gap-2 text-brand-deep dark:text-brand-dark-text">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Atención telefónica directa en el interno 112 de la sede central.</span>
-            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 pt-1 text-xs text-brand-deep dark:text-brand-dark-text font-semibold">
+            <span>Teléfono: (02936) 430480 · Int. 112</span>
+            <span>Celular: 02923-15431031</span>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- Acordeón de Preguntas Frecuentes y Procedimientos de Siniestro -->
-    <section aria-labelledby="faq-heading">
-      <div class="mb-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          RESPUESTAS Y PROTOCOLOS
-        </span>
-        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Preguntas Frecuentes de Seguros
-        </h2>
-      </div>
-
-      <Accordion items={faqSeguros} />
     </section>
 
     <!-- Asesoría Directa -->
     <section class="bg-brand-deep text-brand-white p-8 rounded-xl shadow-lg border border-brand-primary" aria-labelledby="asesoria-heading">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h3 id="asesoria-heading" class="text-2xl font-extrabold mb-2 tracking-tight">¿Querés cotizar tu póliza de granizo o flota?</h3>
+          <h3 id="asesoria-heading" class="text-2xl font-extrabold mb-2 tracking-tight">¿Querés cotizar tu póliza o consultar coberturas?</h3>
           <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-            Comunicate directamente con la sección seguros en nuestra sede central San Martín 1000, Carhué, o llamá a la línea directa de atención.
+            Comunicate directamente con la sección seguros en nuestra sede central San Martín Nº 1000, Carhué, al Interno 112 o al celular 02923-15431031.
           </p>
         </div>
         <div class="shrink-0 flex flex-col sm:flex-row gap-3">
@@ -479,36 +444,4 @@ const faqSchema = {
     </section>
 
   </div>
-
-  <!-- Modal Zero-JS para Protocolo de Siniestro -->
-  <ModalZeroJS
-    id="protocolo-siniestro"
-    title="Guía Oficial para la Denuncia de Siniestro Agrícola"
-    maxWidth="max-w-2xl"
-  >
-    <div class="space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-      <p>
-        Ante la ocurrencia de granizo, helada o vendaval sobre su lote asegurado, siga los siguientes pasos operativos para garantizar una pronta y justa tasación:
-      </p>
-      
-      <ol class="list-decimal pl-5 space-y-2 font-medium text-brand-deep dark:text-brand-dark-text">
-        <li>
-          <strong>Notificación Temprana (Hasta 72 hs):</strong> Tome contacto telefónico al (02936) 430480 o concurra a nuestra sede San Martín 1000 con los datos de póliza.
-        </li>
-        <li>
-          <strong>Georreferenciación del Lote:</strong> Indique coordenadas GPS o identificación catastral del potrero afectado, variedad sembrada y fecha estimativa de siembra.
-        </li>
-        <li>
-          <strong>Inspección Pericial:</strong> Un tasador oficial de La Segunda coordinará con usted el ingreso al lote para realizar las muestras de conteo y evaluar el porcentaje de daño y capacidad de rebrote.
-        </li>
-        <li>
-          <strong>Acta de Conformidad:</strong> Se firma la liquidación técnica y se emite la orden de indemnización o acreditación correspondiente según la modalidad pactada.
-        </li>
-      </ol>
-
-      <div class="bg-brand-wash dark:bg-brand-dark-elevated p-3.5 rounded-lg border border-brand-border dark:border-brand-dark-border text-xs text-brand-deep dark:text-brand-dark-text font-bold">
-        Línea de Guardia para Emergencias Climáticas: (02936) 430480 · Int. 104
-      </div>
-    </div>
-  </ModalZeroJS>
 </BaseLayout>
