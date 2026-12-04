@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import { guardarConsulta } from '@/lib/consultas';
-import Accordion from '@/components/public/Accordion.astro';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getInsumosData } from '@/lib/data';
 
@@ -61,45 +60,12 @@ if (Astro.request.method === 'POST') {
     formFeedback = { type: 'error', text: 'Ocurrió un error al procesar la solicitud. Por favor comuníquese al conmutador.' };
   }
 }
-
-// Technical SEO & GEO: Schema.org FAQPage JSON-LD
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cómo se coordina el despacho de combustible a granel en lote propio?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Contamos con camiones cisterna propios que llevan combustible PUMA Energy directamente hasta el tanque de tu campo en Carhué y localidades vecinas con pedido previo de 24 horas llamando al (02936) 430480 o al móvil de combustibles.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Qué marcas de semillas fiscalizadas distribuye la Cooperativa?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Trabajamos con los principales semilleros del país a través de la Asociación de Cooperativas Argentinas (ACA), Don Mario, Nidera, Dekalb y KWS, con análisis de germinación y vigor respaldados por laboratorio.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Puedo financiar fertilizantes con entrega de cereal a cosecha?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Sí, podés retirar fertilizantes (Urea granulada, superfosfato, fosfato diamónico) fijando el pago con la entrega de grano en la campaña siguiente mediante contrato de canje cereal o fijación comercial.',
-      },
-    },
-  ],
-};
 ---
 
 <BaseLayout
-  title="Semillas, Fertilizantes y Combustible PUMA a Campo · Cooperativa Carhué"
-  description="Semillas fiscalizadas ACA y Don Mario, fertilizantes a granel con autodescargable en lote, fitosanitarios y combustibles PUMA Energy con canje cereal en Carhué."
+  title="Insumos Agrícolas, Semillas y Fertilizantes · Cooperativa Carhué"
+  description="Agroquímicos, fertilizantes fosforados y nitrogenados con distribución al campo, y semillas de trigo de primera multiplicación de semillero propio en Carhué."
   breadcrumbs={[{ name: 'Insumos Agropecuarios', href: '/insumos' }]}
-  structuredData={faqSchema}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
@@ -132,7 +98,7 @@ const faqSchema = {
           Comprá tus insumos con Plan Canje Cereal
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl leading-relaxed">
-          Financiá tus semillas, fertilizantes y agroquímicos con entrega disponible o a cosecha. Ahorrá costos de retenciones impositivas y comisiones bancarias.
+          Financiá tus semillas, fertilizantes y agroquímicos mediante Plan Canje Cereal con asesoramiento técnico personalizado de nuestro equipo de agronomía.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -146,6 +112,55 @@ const faqSchema = {
       </div>
     </div>
 
+    <!-- Líneas de Insumos & Agronomía (Contenido Oficial) -->
+    <section aria-labelledby="agronomia-heading" class="space-y-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+          SECCIÓN AGRONOMÍA
+        </span>
+        <h2 id="agronomia-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Paleta Completa de Insumos para el Productor
+        </h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-2 max-w-3xl leading-relaxed">
+          Mediante una atención personalizada, ponemos al alcance insumos e información de las últimas tecnologías aplicadas a la producción de la zona. Gracias a nuestro vínculo comercial con laboratorios de agroquímicos, semilleros y distribuidores de fertilizantes, ofrecemos soluciones acordes a las necesidades de nuestra área de influencia.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="sprout" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Agroquímicos</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Amplio stock de toda la línea de glifosatos y herbicidas para el control de malezas latifoliadas tanto en barbechos como en cultivos de gramíneas de invierno y verano.
+          </p>
+        </div>
+
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Fertilizantes</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Toda la línea de fertilizantes fosforados, nitrogenados y mezclas físicas y químicas para responder a la demanda en siembra directa y alcanzar los rendimientos potenciales de la zona, con servicio de distribución al campo.
+          </p>
+        </div>
+
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Semillas y Semillero Propio</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Semilla de primera multiplicación en trigo producida por nuestro semillero. Además disponemos de cebada, verdeos de invierno, pasturas consociadas y cultivos de verano (girasol, sorgos graníferos y forrajeros) de marcas líderes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {insumos.length > 0 && (
+    <>
     <!-- Buscador y Filtro por Categoría Zero-JS -->
     <section aria-labelledby="buscador-insumos">
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs space-y-4">
@@ -294,11 +309,11 @@ const faqSchema = {
 
                   <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex justify-end">
                     <a
-                      href={`tel:02936430483`}
+                      href="tel:02936430480"
                       class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg font-bold text-xs"
                     >
                       <Icon name="phone" class="w-3.5 h-3.5" />
-                      <span>Llamar al Depto. de Insumos: (02936) 430483</span>
+                      <span>Llamar al Conmutador: (02936) 430480</span>
                     </a>
                   </div>
                 </div>
@@ -320,6 +335,8 @@ const faqSchema = {
         )}
       </div>
     </section>
+    </>
+    )}
 
     <!-- Galería de Depósitos, Stock e Ingeniería Agronómica -->
     <section aria-labelledby="galeria-insumos-heading">
@@ -331,7 +348,7 @@ const faqSchema = {
           Nuestros Depósitos & Acompañamiento Técnico a Campo
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Infraestructura de acopio de agroquímicos y fertilizantes con normas ambientales IRAM, logística de entrega rápida y asesoramiento agronómico en cada campaña.
+          Infraestructura de almacenamiento para semillas, fertilizantes y agroquímicos, logística de entrega al campo y acompañamiento agronómico en cada campaña.
         </p>
       </div>
 
@@ -531,35 +548,50 @@ const faqSchema = {
       </div>
     </section>
 
-    <!-- Acordeón FAQ Insumos (Paso 6 Zero-JS) -->
-    <section aria-labelledby="faq-insumos">
-      <div class="mb-6">
+    <!-- Contactos Directos Equipo de Agronomía -->
+    <section aria-labelledby="contacto-insumos-heading" class="space-y-6">
+      <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          CONSULTAS FRECUENTES
+          EQUIPO TÉCNICO DE AGRONOMÍA · SAN MARTÍN 1000
         </span>
-        <h2 id="faq-insumos" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Preguntas sobre Provisión de Insumos y Combustibles
+        <h2 id="contacto-insumos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+          Contacto Directo Sección Insumos
         </h2>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-1">
+          Comunicate directamente con nuestros ingenieros agrónomos o a través del conmutador central (02936) 430480.
+        </p>
       </div>
 
-      <div class="space-y-3">
-        <Accordion title="¿Cómo se coordina el despacho de combustible a granel en lote propio?">
-          <p>
-            Contamos con camiones cisterna propios que llevan gasoil Infinia Diesel o Diesel 500 directamente hasta el tanque o cisterna de tu campo en Carhué y localidades vecinas. Solo tenés que solicitar el despacho con 24 horas de anticipación llamando a la guardia de combustibles al (02936) 430488.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-2">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">Ing. Lucas Martínez</h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted">
+            Cel: <a href="tel:0292315649019" class="font-semibold text-brand-ink dark:text-brand-white hover:underline">2923-15649019</a>
           </p>
-        </Accordion>
+          <p class="text-xs">
+            <a href="mailto:agrolucasmartinez@gmail.com" class="text-brand-primary dark:text-brand-sky underline font-medium">agrolucasmartinez@gmail.com</a>
+          </p>
+        </div>
 
-        <Accordion title="¿Qué marcas de semillas fiscalizadas distribuye la Cooperativa?">
-          <p>
-            Trabajamos con los principales semilleros del país a través de la Asociación de Cooperativas Argentinas (ACA), Don Mario, Nidera, Dekalb y KWS, con análisis de germinación y vigor respaldados por laboratorio.
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-2">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">Ing. Florencia López</h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted">
+            Cel: <a href="tel:02923461786" class="font-semibold text-brand-ink dark:text-brand-white hover:underline">2923-461786</a>
           </p>
-        </Accordion>
+          <p class="text-xs">
+            <a href="mailto:agronomia.coopcarhue@gmail.com" class="text-brand-primary dark:text-brand-sky underline font-medium">agronomia.coopcarhue@gmail.com</a>
+          </p>
+        </div>
 
-        <Accordion title="¿Puedo financiar fertilizantes con entrega de cereal a cosecha?">
-          <p>
-            Sí, podés retirar fertilizantes (Urea granulada, superfosfato, fosfato diamónico) fijando el pago con la entrega de grano en la campaña siguiente mediante contrato de canje cereal o fijación comercial.
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-2">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">Ing. Sebastián Rovein</h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted">
+            Cel: <a href="tel:02923462385" class="font-semibold text-brand-ink dark:text-brand-white hover:underline">2923-462385</a>
           </p>
-        </Accordion>
+          <p class="text-xs">
+            <a href="mailto:sebaroveincoop@gmail.com" class="text-brand-primary dark:text-brand-sky underline font-medium">sebaroveincoop@gmail.com</a>
+          </p>
+        </div>
       </div>
     </section>
 
