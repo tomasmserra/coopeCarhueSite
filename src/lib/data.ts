@@ -8,141 +8,6 @@ import Seguro from '@/models/Seguro';
 import Seccion, { type ISeccion } from '@/models/Seccion';
 import { triggerBackgroundSyncIfDue } from '@/lib/cereales/scheduler';
 
-// Initial fallback mock data in case MongoDB is temporarily starting or offline
-export const FALLBACK_CEREALES = [
-  { crop: 'Trigo Pan', pizarraPrice: 215000, currency: 'ARS', destination: 'Bahía Blanca', condition: 'Disponible', variation: 1.4, date: new Date() },
-  { crop: 'Maíz', pizarraPrice: 178000, currency: 'ARS', destination: 'Bahía Blanca', condition: 'Disponible', variation: -0.5, date: new Date() },
-  { crop: 'Soja', pizarraPrice: 285000, currency: 'ARS', destination: 'Rosario', condition: 'Disponible', variation: 0.8, date: new Date() },
-  { crop: 'Girasol', pizarraPrice: 310000, currency: 'ARS', destination: 'Bahía Blanca', condition: 'Disponible', variation: 2.1, date: new Date() },
-  { crop: 'Cebada Forrajera', pizarraPrice: 165000, currency: 'ARS', destination: 'Necochea', condition: 'Disponible', variation: 0.0, date: new Date() },
-  { crop: 'Trigo Enero 2027', pizarraPrice: 210, currency: 'USD', destination: 'Bahía Blanca', condition: 'Futuro', variation: 0.5, date: new Date() },
-];
-
-export const FALLBACK_REMATES = [
-  {
-    _id: 'remate-proximo-1',
-    title: 'Gran Remate Especial de Fin de Año - Invernada y Cría',
-    date: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000),
-    time: '14:30 hs',
-    location: 'Predio Ferial Carhué',
-    auctioneer: 'Cooperativa Agrícola Ganadera de Carhué',
-    category: 'Invernada y Cría',
-    headsEstimated: 1450,
-    flyerUrl: '',
-    catalogPdfUrl: '',
-    status: 'proximo',
-    observations: 'Excelente conjunto de terneros marca líquida y vaquillonas preñadas con garantía de preñez.',
-    results: [],
-  },
-  {
-    _id: 'remate-anterior-1',
-    title: 'Remate Mensual de Hacienda General y Faena',
-    date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000),
-    time: '14:00 hs',
-    location: 'Predio Ferial Carhué',
-    auctioneer: 'Cooperativa Agrícola Ganadera de Carhué',
-    category: 'Gordo',
-    headsEstimated: 820,
-    status: 'finalizado',
-    results: [
-      { category: 'Novillos Gordos', heads: 240, avgPrice: 2150, maxPrice: 2280, minPrice: 2050 },
-      { category: 'Vaquillonas Gordas', heads: 190, avgPrice: 2080, maxPrice: 2190, minPrice: 1980 },
-      { category: 'Vacas Consumo', heads: 210, avgPrice: 1650, maxPrice: 1780, minPrice: 1520 },
-      { category: 'Toros', heads: 180, avgPrice: 1420, maxPrice: 1580, minPrice: 1350 },
-    ],
-  },
-];
-
-export const FALLBACK_NOTICIAS = [
-  {
-    _id: 'noticia-1',
-    title: 'Nuevos canales de difusión por WhatsApp: Información ágil para el socio',
-    slug: 'nuevos-canales-difusion-whatsapp',
-    excerpt: 'Sumate a las listas oficiales de la Cooperativa para recibir cotizaciones, informes climáticos y avisos comerciales en tiempo real.',
-    content: 'Con el objetivo de agilizar y modernizar la comunicación directa con nuestros productores asociados, la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina pone en marcha su canal oficial de WhatsApp (GENO). A través de esta herramienta los socios podrán consultar pizarras de cereales diarias, estado de cuentas corrientes, recordatorios de vencimientos y novedades de remates feria con solo un mensaje.',
-    category: 'Avisos y Servicios',
-    coverImageUrl: '',
-    featured: true,
-    publishedAt: new Date(),
-  },
-  {
-    _id: 'noticia-2',
-    title: 'Recomendaciones técnicas para la siembra de gruesa y manejo de barbechos',
-    slug: 'recomendaciones-siembra-gruesa-barbechos',
-    excerpt: 'El equipo de ingenieros agrónomos de la Cooperativa comparte pautas clave para optimizar la humedad del suelo y la nutrición en maíz y girasol.',
-    content: 'Ante la cercanía de la ventana de implantación de cultivos de verano, nuestro departamento técnico enfatiza la importancia del monitoreo temprano de plagas y malezas resistentes en lotes destinados a maíz y girasol. Contamos en nuestra sección Insumos con stock completo de híbridos fiscalizados, fertilizantes arrancadores y fitosanitarios con condiciones comerciales preferenciales para asociados.',
-    category: 'Cereales',
-    coverImageUrl: '',
-    featured: true,
-    publishedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-  },
-  {
-    _id: 'noticia-3',
-    title: 'La Juventud Agraria Cooperativista celebró su plenario anual',
-    slug: 'juventud-agraria-plenario-anual',
-    excerpt: 'Jóvenes vinculados a la producción agropecuaria debatieron sobre sustentabilidad, nuevas tecnologías y recambio generacional en el campo.',
-    content: 'El fin de semana pasado se llevó a cabo en las instalaciones de nuestra sede central el Encuentro Anual de la Juventud Agraria. Con la participación de más de 40 jóvenes de Carhué y localidades vecinas, se desarrollaron talleres sobre ganadería de precisión, uso de bioinsumos y el rol transformador del cooperativismo en las comunidades del interior bonaerense.',
-    category: 'Comunidad',
-    coverImageUrl: '',
-    featured: false,
-    publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-  },
-];
-
-export const FALLBACK_INSUMOS = [
-  {
-    _id: 'insumo-1',
-    title: 'Semillas de Maíz y Girasol - Campaña 2026/2027',
-    category: 'Semillas',
-    brand: 'Nidera / Don Mario / ACA',
-    description: 'Híbridos de alto potencial de rendimiento y estabilidad para la zona de influencia de Adolfo Alsina. Tratamiento profesional de semillas incluido.',
-    promotionText: 'Plan Canje Cereal disponible con entrega a cosecha.',
-    featured: true,
-    contactPerson: 'Ing. Agr. Sección Insumos Carhué',
-  },
-  {
-    _id: 'insumo-2',
-    title: 'Fertilizantes Sólidos y Líquidos (MAP, DAP, Urea)',
-    category: 'Fertilizantes',
-    brand: 'Yara / Profertil',
-    description: 'Entrega a granel o en big bags en planta de acopio o directo al lote del productor.',
-    promotionText: 'Financiación en pesos y dólares con convenios bancarios.',
-    featured: true,
-    contactPerson: 'Mesa Comercial Insumos',
-  },
-  {
-    _id: 'insumo-3',
-    title: 'Combustibles y Lubricantes para Maquinaria Agrícola',
-    category: 'Combustibles y Lubricantes',
-    brand: 'PUMA Energy / Lubricantes PUMA',
-    description: 'Infinia Diesel y Diesel 500 con entrega en chacra a través de camión cisterna propio homologado.',
-    promotionText: 'Descuento especial por volumen para socios.',
-    featured: false,
-    contactPerson: 'Sección Combustibles',
-  },
-];
-
-export const FALLBACK_SEGUROS = [
-  {
-    _id: 'seg-1',
-    title: 'Seguro Agrícola: Granizo + Viento + Helada',
-    branch: 'Granizo',
-    provider: 'La Segunda Seguros',
-    description: 'Protección integral para cultivos de fina y gruesa con cobertura inmediata desde emergencia hasta madurez comercial.',
-    benefits: ['Indemnización sin deducibles en granizo pleno', 'Bonificación especial por paquete multirriesgo', 'Pago a cosecha en cereal'],
-    contactAdvisor: 'Sección Seguros Carhué',
-  },
-  {
-    _id: 'seg-2',
-    title: 'Seguros para Maquinaria y Flota Automotor',
-    branch: 'Automotor',
-    provider: 'La Segunda Seguros',
-    description: 'Coberturas para tractores, cosechadoras, pulverizadoras y pickups con asistencia mecánica y responsabilidad civil agropecuaria.',
-    benefits: ['Auxilio mecánico 24hs en caminos rurales', 'Reposición de cubiertas', 'Cobertura de daños por vuelco o incendio en labor'],
-    contactAdvisor: 'Sección Seguros Carhué',
-  },
-];
-
 /**
  * Fetch Cereales with DB connection and graceful fallback
  */
@@ -156,7 +21,7 @@ export async function getCerealesData() {
     const items = await Cereal.find({ active: true, isAutomated: false }).sort({ condition: 1, crop: 1 }).lean();
     if (items && items.length > 0) return items;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Cereales debido a error de DB:', err);
+    console.warn('[Data] Error al consultar Cereales:', err);
   }
   return [];
 }
@@ -169,7 +34,7 @@ export async function getBahiaPublicada(): Promise<{source_date: string; prices:
 }
 
 /**
- * Fetch Remates with DB connection and graceful fallback
+ * Fetch Remates with DB connection
  */
 export async function getRematesData() {
   try {
@@ -177,13 +42,13 @@ export async function getRematesData() {
     const items = await Remate.find({ active: true }).sort({ date: 1 }).lean();
     if (items && items.length > 0) return items;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Remates debido a error de DB:', err);
+    console.warn('[Data] Error al consultar Remates:', err);
   }
-  return FALLBACK_REMATES;
+  return [];
 }
 
 /**
- * Fetch Noticias with DB connection and graceful fallback
+ * Fetch Noticias with DB connection
  */
 export async function getNoticiasData(limit: number = 20) {
   try {
@@ -191,9 +56,9 @@ export async function getNoticiasData(limit: number = 20) {
     const items = await Noticia.find({ active: true }).sort({ publishedAt: -1 }).limit(limit).lean();
     if (items && items.length > 0) return items;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Noticias debido a error de DB:', err);
+    console.warn('[Data] Error al consultar Noticias:', err);
   }
-  return FALLBACK_NOTICIAS;
+  return [];
 }
 
 /**
@@ -205,13 +70,13 @@ export async function getNoticiaBySlug(slug: string) {
     const item = await Noticia.findOne({ slug, active: true }).lean();
     if (item) return item;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Noticia por slug:', err);
+    console.warn('[Data] Error al consultar Noticia por slug:', err);
   }
-  return FALLBACK_NOTICIAS.find((n) => n.slug === slug) || null;
+  return null;
 }
 
 /**
- * Fetch Insumos with DB connection and graceful fallback
+ * Fetch Insumos with DB connection
  */
 export async function getInsumosData() {
   try {
@@ -219,13 +84,13 @@ export async function getInsumosData() {
     const items = await Insumo.find({ active: true }).sort({ featured: -1, title: 1 }).lean();
     if (items && items.length > 0) return items;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Insumos debido a error de DB:', err);
+    console.warn('[Data] Error al consultar Insumos:', err);
   }
-  return FALLBACK_INSUMOS;
+  return [];
 }
 
 /**
- * Fetch Seguros with DB connection and graceful fallback
+ * Fetch Seguros with DB connection
  */
 export async function getSegurosData() {
   try {
@@ -233,9 +98,9 @@ export async function getSegurosData() {
     const items = await Seguro.find({ active: true }).sort({ branch: 1 }).lean();
     if (items && items.length > 0) return items;
   } catch (err) {
-    console.warn('[Data] Usando datos fallback de Seguros debido a error de DB:', err);
+    console.warn('[Data] Error al consultar Seguros:', err);
   }
-  return FALLBACK_SEGUROS;
+  return [];
 }
 
 export const FALLBACK_SECCIONES: ISeccion[] = [

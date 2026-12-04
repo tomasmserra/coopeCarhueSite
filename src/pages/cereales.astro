@@ -148,32 +148,46 @@ const structuredData = [faqSchema, datasetSchema];
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
     
-    <!-- Filtros de Pizarra Zero-JS (URL SearchParams) -->
+    <!-- Filtros de Pizarra Zero-JS (Colapsables con <details>/<summary>) -->
     <section aria-labelledby="filtros-pizarra">
-      <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 sm:p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-brand-border/80 dark:border-brand-dark-border">
-          <div class="flex items-center gap-2">
-            <Icon name="filter" class="w-4 h-4 text-brand-primary dark:text-brand-sky" />
-            <h2 id="filtros-pizarra" class="text-sm font-extrabold text-brand-deep dark:text-brand-white uppercase tracking-wider">
-              Filtrar Pizarra de Cotizaciones
+      <details
+        class="group bg-brand-wash dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs"
+        open={hasActiveFilters}
+      >
+        <summary class="list-none cursor-pointer p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded-2xl">
+          <div class="flex items-center gap-2.5">
+            <Icon name="filter" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <h2 id="filtros-pizarra" class="text-xs sm:text-sm font-extrabold text-brand-deep dark:text-brand-white uppercase tracking-wider">
+              Filtros
             </h2>
+            {hasActiveFilters && (
+              <span class="text-[11px] font-bold bg-brand-primary text-brand-white px-2 py-0.5 rounded-md">
+                Activos
+              </span>
+            )}
           </div>
+
           <div class="flex items-center gap-3 text-xs">
-            <span class="text-brand-slate dark:text-brand-dark-muted font-medium">
-              Mostrando <strong class="text-brand-deep dark:text-brand-white">{filteredCereales.length}</strong> de {cereales.length} cotizaciones
+            <span class="text-brand-slate dark:text-brand-dark-muted font-medium hidden sm:inline">
+              Mostrando <strong class="text-brand-deep dark:text-brand-white">{filteredCereales.length}</strong> de {cereales.length}
             </span>
             {hasActiveFilters && (
               <a
                 href="/cereales"
                 class="text-brand-primary dark:text-brand-sky font-bold hover:underline"
               >
-                Limpiar filtros
+                Limpiar
               </a>
             )}
+            <span class="inline-flex items-center gap-1.5 bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border px-3 py-1.5 rounded-lg font-bold text-brand-deep dark:text-brand-white">
+              <span class="group-open:hidden">Mostrar filtros</span>
+              <span class="hidden group-open:inline">Ocultar filtros</span>
+              <Icon name="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180" />
+            </span>
           </div>
-        </div>
+        </summary>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-4 border-t border-brand-border/80 dark:border-brand-dark-border grid grid-cols-1 lg:grid-cols-2 gap-5">
           <!-- Filtro por Cereal / Grano -->
           <div class="space-y-2">
             <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
@@ -271,7 +285,7 @@ const structuredData = [faqSchema, datasetSchema];
             </div>
           </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Bloque Pizarra Disponible -->

@@ -64,6 +64,11 @@ export default defineConfig({
       priority: 0.8,
     }),
   ],
+  vite: {
+    resolve: {
+      dedupe: ['react', 'react-dom'],
+    },
+  },
   server: {
     port: 4321,
     host: true,
