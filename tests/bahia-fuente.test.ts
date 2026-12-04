@@ -1,21 +1,44 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseBcp } from '../src/lib/cereales/bahia-fuente';
+import { parsePreciosDia } from '../src/lib/cereales/bahia-fuente';
 
-const now = new Date('2026-11-16T15:00:00Z');
-function fixture() {
-  return ['Trigo','Cebada','Maíz','Girasol','Soja','Sorgo'].map(name => `<div id="table-${name}"><p>Pizarra <span>(13/11/2026)</span></p><table id="pizarra"><tr><th>Moneda</th><th>BHI</th><th>ROS</th><th>DAR</th><th>QQ</th></tr><tr><td>ARS</td><td>s/c</td><td>545000</td><td>s/c</td><td>s/c</td></tr><tr><td>USD</td><td>${name === 'Girasol' ? '470' : 's/c'}</td><td>s/c</td><td>s/c</td><td>195</td></tr></table><table id="fob-fas"><tr><td>999</td></tr></table></div>`).join('');
+function fixture(rowsHtml: string) {
+  return `<div id="resultados-dia"><table id="tablaDia"><tbody>${rowsHtml}</tbody></table></div>`;
 }
-test('lee solo BHI, conserva fecha, moneda y valores sin cotización', () => {
-  const result = parseBcp(fixture(), now);
-  assert.equal(result.date, '2026-11-13');
-  assert.equal(result.prices.length, 12);
-  assert.equal(result.prices.filter(x => x.price !== null).length, 1);
-  assert.deepEqual(result.prices.find(x => x.price !== null), { crop: 'Girasol', currency: 'USD', price: 470 });
+
+test('parsePreciosDia lee cultivos de Bahía Blanca, convierte 0 a null y normaliza Trigo', () => {
+  const html = fixture(`
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Trigo</td><td>245,500.50</td></tr>
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Cebada</td><td>210,000</td></tr>
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Maíz</td><td>0</td></tr>
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Girasol</td><td>470</td></tr>
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Soja</td><td>315,000</td></tr>
+    <tr><td>13/11/2026</td><td>Bahía Blanca</td><td>Sorgo</td><td>0</td></tr>
+  `);
+
+  const result = parsePreciosDia(html);
+  assert.ok(result instanceof Map);
+  assert.equal(result.get('Trigo Pan'), 245500.5);
+  assert.equal(result.get('Cebada'), 210000);
+  assert.equal(result.get('Maíz'), null);
+  assert.equal(result.get('Girasol'), 470);
+  assert.equal(result.get('Soja'), 315000);
+  assert.equal(result.get('Sorgo'), null);
 });
-test('rechaza cambios de columnas, fechas inconsistentes y datos inválidos', () => {
-  assert.throws(() => parseBcp(fixture().replace('<th>BHI</th>', '<th>ROS</th>'), now));
-  assert.throws(() => parseBcp(fixture().replace('13/11/2026', '12/11/2026'), now));
-  assert.throws(() => parseBcp(fixture().replace('<td>470</td>', '<td>1.234.567</td>'), now));
-  assert.throws(() => parseBcp(fixture().replaceAll('13/11/2026', '32/11/2026'), now));
+
+test('parsePreciosDia retorna null cuando no hay #tablaDia (sin cotizar)', () => {
+  const html = `<div id="resultados-dia"><p>Precio sin cotizar</p></div>`;
+  assert.equal(parsePreciosDia(html), null);
+});
+
+test('parsePreciosDia rechaza estructura cambiada y precios inválidos', () => {
+  assert.throws(() => parsePreciosDia('<html><body>Sin contenedor</body></html>'), /#resultados-dia/);
+  assert.throws(
+    () => parsePreciosDia(fixture('<tr><td>13/11/2026</td><td>BHI</td><td>Girasol</td><td>-10</td></tr>')),
+    /Precio inválido/,
+  );
+  assert.throws(
+    () => parsePreciosDia(fixture('<tr><td>13/11/2026</td><td>BHI</td><td>Girasol</td><td>999999999</td></tr>')),
+    /Precio inválido/,
+  );
 });

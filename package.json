@@ -9,6 +9,7 @@
     "prestart": "npm run clean:port",
     "start": "node ./dist/server/entry.mjs",
     "build": "astro build",
+    "test": "tsx --test tests/*.test.ts",
     "preview": "astro preview",
     "astro": "astro",
     "db:seed": "tsx scripts/seed.ts",
