@@ -9,7 +9,7 @@ const required: Record<string, string[]> = {
 const fields: Record<string, string[]> = {
   contacto: ['nombre', 'telefono', 'email', 'area', 'mensaje'],
   insumos: ['nombre', 'telefono', 'insumo_interes', 'hectareas'],
-  hacienda: ['productor', 'telefono', 'categoria', 'cabezas'],
+  hacienda: ['productor', 'telefono', 'remate', 'categoria', 'cabezas'],
   seguros: ['nombre', 'telefono', 'email', 'ramo', 'detalle'],
 };
 

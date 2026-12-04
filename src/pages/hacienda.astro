@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import { guardarConsulta } from '@/lib/consultas';
-import Accordion from '@/components/public/Accordion.astro';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getRematesData } from '@/lib/data';
 
@@ -37,39 +36,7 @@ const eventSchemas = proximos.map((r) => ({
   },
 }));
 
-// Technical SEO & GEO: Schema.org FAQPage JSON-LD
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cuáles son los plazos habituales de cobro y pago en los remates feria?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Para los remitentes vendedores, la liquidación se realiza con garantía de pago total emitida por la Cooperativa dentro de los plazos comerciales acordados (habitualmente 30 días). Para los compradores habilitados, se ofrecen plazos especiales de 30, 60 y 90 días previa aprobación de la cuenta corriente societaria.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Cómo tramitar la guía de traslado (DTe) hacia el Predio Ferial Carhué?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'El Documento de Tránsito electrónico (DTe) de SENASA debe emitirse con destino al Predio Ferial Carhué (RENSPA Oficial de la Cooperativa). Nuestro personal de mesa de entradas ganadera asiste al productor en la confección de las guías y verificación de marcas.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '¿Se puede consignar hacienda gorda directa a frigorífico sin pasar por feria?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Sí, la sección hacienda realiza intermediación y venta directa a frigoríficos exportadores y de consumo en pie o al gancho, con pesaje oficial en nuestra balanza pública habilitada por SENASA.',
-      },
-    },
-  ],
-};
-
-const combinedStructuredData = [...eventSchemas, faqSchema];
+const combinedStructuredData = eventSchemas.length > 0 ? eventSchemas : undefined;
 
 // Server-side action para Formulario de Consignación Zero-JS
 let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
@@ -84,6 +51,7 @@ if (Astro.request.method === 'POST') {
       const telefono = data.get('telefono')?.toString().trim();
       const cabezas = data.get('cabezas')?.toString().trim();
       const categoria = data.get('categoria')?.toString().trim() || 'Invernada';
+      const remateSeleccionado = data.get('remate')?.toString().trim();
 
       if (!productor || !telefono || !cabezas) {
         formFeedback = { type: 'error', text: 'Por favor complete todos los datos requeridos (Productor, Teléfono y Cabezas).' };
@@ -91,7 +59,7 @@ if (Astro.request.method === 'POST') {
         await guardarConsulta('hacienda', data);
         formFeedback = {
           type: 'success',
-          text: `¡Excelente ${productor}! Registramos la intención de consignar ${cabezas} cabezas de "${categoria}". El martillero o encargado de hacienda se comunicará al ${telefono} para coordinar pesaje e ingreso al predio.`,
+          text: `¡Excelente ${productor}! Registramos la intención de consignar ${cabezas} cabezas de "${categoria}"${remateSeleccionado ? ` para "${remateSeleccionado}"` : ''}. El encargado de hacienda se comunicará al ${telefono} para coordinar.`,
         };
       }
     }
@@ -141,13 +109,15 @@ if (Astro.request.method === 'POST') {
             Fechas fijadas en las instalaciones del Predio Ferial Carhué.
           </p>
         </div>
-        <a
-          href="#consignar-hacienda"
-          class="btn-press bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs inline-flex items-center gap-2 self-start sm:self-auto group"
-        >
-          <Icon name="cattle" class="w-4 h-4 text-brand-pale group-hover:scale-105 transition-transform" />
-          <span>Consignar para el Próximo Remate</span>
-        </a>
+        {proximos.length > 0 && (
+          <a
+            href="#consignar-hacienda"
+            class="btn-press bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs inline-flex items-center gap-2 self-start sm:self-auto group"
+          >
+            <Icon name="cattle" class="w-4 h-4 text-brand-pale group-hover:scale-105 transition-transform" />
+            <span>Consignar para el Próximo Remate</span>
+          </a>
+        )}
       </div>
 
       <div class="space-y-6">
@@ -247,14 +217,13 @@ if (Astro.request.method === 'POST') {
                       {new Date(r.date).toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {r.time || '14:30 hs'}
                     </p>
                     <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
-                      Ingreso de hacienda hasta las 11:00 hs del mismo día para pesaje y loteo.
+                      {r.location || 'Predio Ferial Carhué'} · {r.auctioneer || 'Cooperativa Agrícola Ganadera de Carhué'}
                     </p>
                   </div>
 
                   <div class="space-y-2 text-xs">
-                    <p><strong>Plazos de Pago:</strong> 30, 60 y 90 días con cheques de pago diferido o financiamiento cooperativo para socios habilitados.</p>
-                    <p><strong>Documentación Sanitaria:</strong> DTe emitido a nombre de Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina, certificado de vacunación aftosa/brucelosis y guía municipal.</p>
-                    <p><strong>Flete Bonificado:</strong> Consulte escala de bonificación de flete según distancia y cantidad de cabezas remitidas.</p>
+                    {r.observations && <p>{r.observations}</p>}
+                    <p><strong>Consultas e Inscripción de Lotes:</strong> Med. Vet. Fernando López · Cel: <a href="tel:0292315506230" class="underline font-bold">02923-15506230</a> · Conmutador: <a href="tel:02936430480" class="underline font-bold">(02936) 430480</a>.</p>
                   </div>
                 </div>
               </ModalZeroJS>
@@ -264,14 +233,175 @@ if (Astro.request.method === 'POST') {
         })}
 
         {proximos.length === 0 && (
-          <div class="text-center py-12 bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border">
+          <div class="text-center py-10 px-6 bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
             <p class="text-sm font-semibold text-brand-slate dark:text-brand-dark-muted">
-              No hay remates activos programados en este momento. Consultá con la sección hacienda para nuevas fechas.
+              No hay remates activos programados en este momento. Consultá con la sección Hacienda para próximas fechas y operaciones directas.
             </p>
+            <div class="flex flex-wrap justify-center gap-3 text-xs font-bold">
+              <a href="tel:0292315506230" class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">
+                <Icon name="phone" class="w-3.5 h-3.5" />
+                <span>Med. Vet. Fernando López · 02923-15506230</span>
+              </a>
+              <a href="tel:02936430480" class="inline-flex items-center gap-1.5 bg-brand-white dark:bg-brand-dark-elevated text-brand-deep dark:text-brand-white border border-brand-border dark:border-brand-dark-border px-4 py-2 rounded-lg hover:border-brand-sky transition-colors">
+                <span>Central: (02936) 430480</span>
+              </a>
+            </div>
           </div>
         )}
       </div>
     </section>
+
+    <!-- FORMULARIO DE CONSIGNACIÓN DE HACIENDA (Solo visible si hay remates activos) -->
+    {proximos.length > 0 && (
+      <section id="consignar-hacienda" aria-labelledby="form-consignar-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
+        <div class="max-w-3xl mx-auto space-y-6">
+          
+          <div class="text-center space-y-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+              CONSIGNACIÓN DIRECTA & REMATE FERIA
+            </span>
+            <h2 id="form-consignar-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+              Inscribir Hacienda para Próximas Subastas
+            </h2>
+            <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
+              Anotá tus tropas con anticipación para que nuestro equipo de Hacienda se comunique y coordine la participación en el remate.
+            </p>
+          </div>
+
+          {formFeedback && (
+            <div
+              role="alert"
+              class={`p-4 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
+                formFeedback.type === 'success'
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                  : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
+              }`}
+            >
+              <Icon name={formFeedback.type === 'success' ? 'check' : 'info'} class="w-5 h-5 shrink-0 mt-0.5" />
+              <p>{formFeedback.text}</p>
+            </div>
+          )}
+
+          <form method="POST" action="#consignar-hacienda" class="space-y-4">
+            <!-- Honeypot Anti-Spam Zero-JS -->
+            <div class="sr-only" aria-hidden="true">
+              <label for="empresa_verificacion">No completar este campo:</label>
+              <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
+            </div>
+
+            {proximos.length > 1 ? (
+              <div>
+                <label for="remate" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                  Seleccionar Remate *
+                </label>
+                <select
+                  id="remate"
+                  name="remate"
+                  required
+                  class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                >
+                  {proximos.map((r) => {
+                    const fechaStr = new Date(r.date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                    const label = `${r.title} (${fechaStr})`;
+                    return <option value={label}>{label}</option>;
+                  })}
+                </select>
+              </div>
+            ) : (
+              <div>
+                <input
+                  type="hidden"
+                  name="remate"
+                  value={`${proximos[0].title} (${new Date(proximos[0].date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })})`}
+                />
+                <div class="bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs text-brand-deep dark:text-brand-white flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold">Remate seleccionado: {proximos[0].title}</span>
+                  <span class="text-brand-primary dark:text-brand-sky font-semibold">
+                    {new Date(proximos[0].date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="productor" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                  Productor / Establecimiento *
+                </label>
+                <input
+                  type="text"
+                  id="productor"
+                  name="productor"
+                  required
+                  placeholder="Ej: Cabaña La Pampa / Juan Pérez"
+                  class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                />
+              </div>
+
+              <div>
+                <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                  Teléfono de Contacto *
+                </label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  required
+                  placeholder="Ej: 2936 430480"
+                  class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="categoria" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                  Categoría Ganadera
+                </label>
+                <select
+                  id="categoria"
+                  name="categoria"
+                  class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                >
+                  <option value="Terneros / Terneras Invernada">Terneros / Terneras Invernada</option>
+                  <option value="Novillitos / Vaquillonas">Novillitos / Vaquillonas</option>
+                  <option value="Vacas Invernada / Gordas">Vacas Invernada / Gordas</option>
+                  <option value="Gordo a Faena">Gordo a Faena</option>
+                  <option value="Vientres Preñados / Reproductores">Vientres Preñados / Reproductores</option>
+                  <option value="Porcinos">Porcinos</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cabezas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
+                  Cantidad Estimada de Cabezas *
+                </label>
+                <input
+                  type="number"
+                  id="cabezas"
+                  name="cabezas"
+                  min="1"
+                  required
+                  placeholder="Ej: 60"
+                  class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+                />
+              </div>
+            </div>
+
+            <div class="pt-2 text-right">
+              <button
+                type="submit"
+                class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
+              >
+                <span>Registrar Intención de Consignación</span>
+                <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </section>
+    )}
 
     <!-- Modalidades Comerciales y Alianzas Estratégicas -->
     <section aria-labelledby="modalidades-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
@@ -282,8 +412,8 @@ if (Astro.request.method === 'POST') {
         <h2 id="modalidades-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
           Diversas Alternativas para Comercializar su Hacienda
         </h2>
-        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Buscamos permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda vacuna y porcina, garantizando transparencia, seriedad y puntualidad en cada negocio.
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-3xl leading-relaxed">
+          Nuestra misión es buscar permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda, tanto bovinos como porcinos. Nuestro compromiso es contribuir a la transparencia, seguridad y puntualidad en cada negocio, con seriedad, idoneidad y una esmerada atención personalizada.
         </p>
       </div>
 
@@ -331,20 +461,20 @@ if (Astro.request.method === 'POST') {
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="cattle" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Comercialización Directa & Cabañas</span>
+            <span>Comercialización Directa de Invernada y Cría</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Operaciones particulares entre productores de terneros, vaquillonas y el tradicional remate anual de toros y vientres seleccionados.
+            Operaciones directas entre productores para hacienda de invernada y cría, con asesoramiento personalizado en cada etapa del negocio.
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
-            <Icon name="shield" class="w-4 h-4 text-brand-sky shrink-0" />
-            <span>Balanza Pública Oficial</span>
+            <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
+            <span>Remate Anual de Reproductores</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Pesaje oficial homologado para camiones jaula y tropas en tránsito en las instalaciones de la Cooperativa.
+            Tradicional subasta anual de reproductores seleccionados para acompañar la genética y el crecimiento de los rodeos de la región.
           </p>
         </div>
       </div>
@@ -372,121 +502,6 @@ if (Astro.request.method === 'POST') {
           <Icon name="phone" class="w-4 h-4 text-brand-deep" />
           <span>Contactar a Veterinaria Ganadera</span>
         </a>
-      </div>
-    </section>
-
-    <!-- FORMULARIO DE CONSIGNACIÓN DE HACIENDA (Server-Side Action Zero-JS) -->
-    <section id="consignar-hacienda" aria-labelledby="form-consignar-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
-      <div class="max-w-3xl mx-auto space-y-6">
-        
-        <div class="text-center space-y-2">
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            CONSIGNACIÓN DIRECTA & REMATE FERIA
-          </span>
-          <h2 id="form-consignar-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Inscribir Hacienda para Próximas Subastas
-          </h2>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
-            Anotá tus tropas con anticipación para coordinar fletes, emisión de guías y correcta difusión entre nuestra cartera de compradores de todo el país.
-          </p>
-        </div>
-
-        {formFeedback && (
-          <div
-            role="alert"
-            class={`p-4 rounded-xl text-xs sm:text-sm font-bold flex items-start gap-3 ${
-              formFeedback.type === 'success'
-                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800'
-            }`}
-          >
-            <Icon name={formFeedback.type === 'success' ? 'check' : 'info'} class="w-5 h-5 shrink-0 mt-0.5" />
-            <p>{formFeedback.text}</p>
-          </div>
-        )}
-
-        <form method="POST" action="#consignar-hacienda" class="space-y-4">
-          <!-- Honeypot Anti-Spam Zero-JS -->
-          <div class="sr-only" aria-hidden="true">
-            <label for="empresa_verificacion">No completar este campo:</label>
-            <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="productor" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Productor / Establecimiento *
-              </label>
-              <input
-                type="text"
-                id="productor"
-                name="productor"
-                required
-                placeholder="Ej: Cabaña La Pampa / Juan Pérez"
-                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-              />
-            </div>
-
-            <div>
-              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Teléfono de Contacto *
-              </label>
-              <input
-                type="tel"
-                id="telefono"
-                name="telefono"
-                required
-                placeholder="Ej: 2936 430480"
-                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="categoria" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Categoría Ganadera
-              </label>
-              <select
-                id="categoria"
-                name="categoria"
-                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-              >
-                <option value="Terneros / Terneras Invernada">Terneros / Terneras Invernada</option>
-                <option value="Novillitos / Vaquillonas">Novillitos / Vaquillonas</option>
-                <option value="Vacas Invernada / Gordas">Vacas Invernada / Gordas</option>
-                <option value="Gordo a Faena">Gordo a Faena</option>
-                <option value="Vientres Preñados / Reproductores">Vientres Preñados / Reproductores</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="cabezas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Cantidad Estimada de Cabezas *
-              </label>
-              <input
-                type="number"
-                id="cabezas"
-                name="cabezas"
-                min="1"
-                required
-                placeholder="Ej: 60"
-                class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-              />
-            </div>
-          </div>
-
-          <div class="pt-2 text-right">
-            <button
-              type="submit"
-              class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
-            >
-              <span>Registrar Intención de Consignación</span>
-              <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
-            </button>
-          </div>
-        </form>
-
       </div>
     </section>
 
@@ -681,36 +696,26 @@ if (Astro.request.method === 'POST') {
       </div>
     </section>
 
-    <!-- Acordeones FAQ Hacienda (Paso 6 Zero-JS) -->
-    <section aria-labelledby="faq-hacienda">
-      <div class="mb-6">
+    <!-- Contacto Directo Sección Hacienda -->
+    <section aria-labelledby="contacto-hacienda-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          OPERATORIA DE HACIENDA
+          CONTACTO SECCIÓN HACIENDA
         </span>
-        <h2 id="faq-hacienda" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Preguntas Frecuentes sobre Remates y Consignación
+        <h2 id="contacto-hacienda-heading" class="text-xl font-extrabold text-brand-deep dark:text-brand-white">
+          Med. Vet. Fernando López
         </h2>
+        <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
+          San Martín 1000, Carhué · Conmutador: (02936) 430480 · Celular: 02923-15506230
+        </p>
       </div>
-
-      <div class="space-y-3">
-        <Accordion title="¿Cuáles son los plazos habituales de cobro y pago en los remates feria?">
-          <p>
-            Para los remitentes vendedores, la liquidación se realiza con garantía de pago total emitida por la Cooperativa dentro de los plazos comerciales acordados (habitualmente 30 días). Para los compradores habilitados, se ofrecen plazos especiales de 30, 60 y 90 días previa aprobación de la cuenta corriente societaria.
-          </p>
-        </Accordion>
-
-        <Accordion title="¿Cómo tramitar la guía de traslado (DTe) hacia el Predio Ferial Carhué?">
-          <p>
-            El Documento de Tránsito electrónico (DTe) de SENASA debe emitirse con destino al Predio Ferial Carhué (RENSPA Oficial de la Cooperativa). Nuestro personal de mesa de entradas ganadera está a disposición para asistir al productor en la confección de las guías y verificación de marcas.
-          </p>
-        </Accordion>
-
-        <Accordion title="¿Se puede consignar hacienda gorda directa a frigorífico sin pasar por feria?">
-          <p>
-            Sí, la sección hacienda realiza intermediación y venta directa a frigoríficos exportadores y de consumo en pie o al gancho, con pesaje oficial en nuestra balanza pública habilitada por SENASA.
-          </p>
-        </Accordion>
-      </div>
+      <a
+        href="tel:0292315506230"
+        class="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shrink-0"
+      >
+        <Icon name="phone" class="w-4 h-4" />
+        <span>Llamar 02923-15506230</span>
+      </a>
     </section>
 
   </div>
