@@ -3,39 +3,40 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('ferreteria');
 
 const rubros = [
   {
-    title: 'Herramientas Eléctricas & a Explosión',
-    desc: 'Amoladoras, taladros de banco e inalámbricos, sierras circulares, motosierras, motoguadañas y generadores de primeras marcas.',
+    title: 'Artículos de Ferretería',
+    desc: 'Diversidad de opciones y completo stock en artículos generales de ferretería para el taller, el campo y el hogar.',
     icon: 'hammer',
   },
   {
-    title: 'Electricidad e Iluminación Industrial',
-    desc: 'Conductores normalizados, térmicas, disyuntores, reflectores LED para galpones y patios, gabinetes estancos y llaves de corte.',
-    icon: 'check',
-  },
-  {
-    title: 'Seguridad Industrial & Protección Personal',
-    desc: 'Calzado con puntera de acero, guantes de trabajo, antiparras, arneses de altura, indumentaria reflectiva y protección auditiva.',
-    icon: 'shield',
-  },
-  {
-    title: 'Conducción de Fluidos, Agua & Cloacas',
-    desc: 'Tuberías y accesorios para termofusión, caños de PVC reforzado, polietileno de alta y baja densidad, válvulas y griferías.',
-    icon: 'check',
-  },
-  {
-    title: 'Bulonería & Fijaciones Pesadas',
-    desc: 'Tornillería métrica y en pulgadas grado 5 y 8, varillas roscadas, anclajes químicos, tarugos, arandelas y tuercas autofrenantes.',
+    title: 'Herramientas Eléctricas & a Explosión',
+    desc: 'Amplia variedad de herramientas eléctricas y a explosión para acompañar las tareas rurales, industriales y de mantenimiento.',
     icon: 'cog',
   },
   {
-    title: 'Accesorios Vehiculares & Cerrajería',
-    desc: 'Correas de sujeción, lingas de tiro, crikets hidráulicos, candados reforzados y cerrajería para portones de galpones y talleres.',
+    title: 'Electricidad e Iluminación',
+    desc: 'Artículos de electricidad e iluminación para instalaciones domiciliarias, galpones y establecimientos agropecuarios.',
+    icon: 'check',
+  },
+  {
+    title: 'Seguridad Industrial',
+    desc: 'Elementos de protección personal y seguridad industrial para el trabajo diario en planta, taller y campo.',
+    icon: 'shield',
+  },
+  {
+    title: 'Accesorios para Vehículos',
+    desc: 'Accesorios y equipamiento para todo tipo de vehículos, utilitarios y unidades de trabajo.',
+    icon: 'check',
+  },
+  {
+    title: 'Redes de Cloacas y Agua',
+    desc: 'Accesorios y componentes para la instalación y mantenimiento de redes de agua y cloacas.',
     icon: 'check',
   },
 ];
@@ -93,7 +94,7 @@ const rubros = [
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
           FOLLETO Y PROMOCIÓN VIGENTE
         </span>
-        <img
+        <ImageZoom
           src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
@@ -165,15 +166,20 @@ const rubros = [
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Héctor Pérez:</strong> 02923-15423214 · <a href="mailto:compras.coopcarhue@gmail.com" class="underline">compras.coopcarhue@gmail.com</a>
+            </div>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Ezequiel Pérez:</strong> 02923-15420232 · <a href="mailto:gestion.compras.coopcarhue@gmail.com" class="underline">gestion.compras.coopcarhue@gmail.com</a>
+            </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador & Dirección</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín 1000, Carhué'}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">

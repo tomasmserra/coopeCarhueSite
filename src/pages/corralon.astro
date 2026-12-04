@@ -3,39 +3,40 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('corralon');
 
 const lineas = [
   {
-    title: 'Postes, Varillas & Alambrados',
-    desc: 'Postes de quebracho colorado y caldén en todas las medidas, varillas curadas, carillones, alambre liso y de púa de alta resistencia, torniquetes y grampas para el alambrador profesional.',
+    title: 'Postes, Varillas & Tranqueras',
+    desc: 'Amplio stock en postes de quebracho y caldén, varillas, carillones y variedad de tranqueras para corrales y toril.',
     icon: 'hammer',
   },
   {
-    title: 'Tranqueras, Corrales & Toriles',
-    desc: 'Tranqueras reforzadas de madera dura y caño estructural para mangas, corrales, toriles y divisiones de potreros con herrajes de alta durabilidad.',
+    title: 'Para el Alambrador',
+    desc: 'Alambres, torniquetes y todos los insumos necesarios para la construcción y reparación de alambrados rurales.',
     icon: 'check',
   },
   {
-    title: 'Molinería, Tanques & Aguadas',
-    desc: 'Máquinas de molino completas, torres, caños galvanizados, accesorios, cilindros, cueros, tanques australianos de chapa y bebederos para hacienda.',
+    title: 'Para el Molinero',
+    desc: 'Importante stock de caños, accesorios galvanizados, tanques, bebidas, máquinas de molino y todo tipo de repuestos.',
     icon: 'cog',
   },
   {
-    title: 'Herrería, Perfilería & Chapas',
-    desc: 'Chapas lisas, acanaladas y estampadas, perfiles C, tubos estructurales, hierros de construcción, planchuelas y ángulos para galpones y tinglados.',
+    title: 'Para el Herrero',
+    desc: 'Todas las medidas de perfilería, chapas lisas y estampadas y todo tipo de hierros para obra y taller.',
     icon: 'shield',
   },
   {
-    title: 'Soluciones para la Quinta y el Hogar',
-    desc: 'Tejidos romboidales para cercos perimetrales, postes para cercos domiciliarios, carretillas, palas y materiales para ampliaciones edilicias.',
+    title: 'Materiales para el Hogar',
+    desc: 'Soluciones y materiales necesarios para proyectos, refacciones y mantenimiento del hogar.',
     icon: 'check',
   },
   {
-    title: 'Carga & Despacho a Campo',
-    desc: 'Disponemos de autoelevadores y personal capacitado para carga rápida sobre acoplados o camiones del productor en nuestro patio de materiales.',
+    title: 'Atención al Productor',
+    desc: 'Asesoramiento personalizado para satisfacer las necesidades del productor agropecuario con respaldo cooperativo.',
     icon: 'user',
   },
 ];
@@ -93,7 +94,7 @@ const lineas = [
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
           FOLLETO Y PROMOCIÓN VIGENTE
         </span>
-        <img
+        <ImageZoom
           src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
@@ -112,7 +113,7 @@ const lineas = [
           Stock Permanente en Madera Dura y Aguadas
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Contamos con partida directa de postes de quebracho santiagueño y caldén seleccionado, con financiación a cosecha e imputación directa en cuenta corriente para asociados.
+          Amplio stock en postes de quebracho y caldén, varillas, carillones, tranqueras, molinos, hierros y todo lo necesario para el campo y el hogar.
         </p>
       </div>
       <a
@@ -160,20 +161,25 @@ const lineas = [
             Consultas, Presupuestos y Logística
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Coordinamos la carga de postes, alambres y chapas directamente en nuestro patio de despacho para agilizar los viajes de camiones y acoplados rurales.
+            Comunicate con nuestro equipo para consultar stock y presupuestos en materiales para el campo y el hogar.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Héctor Pérez:</strong> 02923-15423214 · <a href="mailto:compras.coopcarhue@gmail.com" class="underline">compras.coopcarhue@gmail.com</a>
+            </div>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Ezequiel Pérez:</strong> 02923-15420232 · <a href="mailto:gestion.compras.coopcarhue@gmail.com" class="underline">gestion.compras.coopcarhue@gmail.com</a>
+            </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador & Dirección</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">27 de Marzo Nº 742, Carhué</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
