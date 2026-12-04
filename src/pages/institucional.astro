@@ -133,11 +133,13 @@ const faqInstitucional = [
             <span>Requisitos para Asociarse</span>
           </a>
           <a
-            href="#balances"
+            href="/assets/docs/balance-76.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
           >
             <Icon name="document" class="w-4 h-4" />
-            <span>Memoria y Balance General</span>
+            <span>Memoria y Balance #76 (PDF)</span>
           </a>
         </div>
       </div>
@@ -315,6 +317,18 @@ const faqInstitucional = [
                 <p class="leading-relaxed">{ch.detalle}</p>
               </div>
             ))}
+
+            <div class="pt-2">
+              <a
+                href="/assets/docs/consejos-historicos.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs px-4 py-2.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+              >
+                <Icon name="download" class="w-4 h-4" />
+                <span>Descargar Nómina Completa de Consejos Históricos (PDF)</span>
+              </a>
+            </div>
           </div>
         </details>
       </div>
@@ -349,6 +363,40 @@ const faqInstitucional = [
               <span>Integración en redes de mujeres cooperativistas</span>
             </li>
           </ul>
+
+          <!-- Video Histórico Grupo de Damas -->
+          <div class="mb-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-2">
+              Video Histórico · Grupo de Damas
+            </span>
+            <div class="aspect-video w-full overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+              <iframe
+                src="https://www.youtube.com/embed/Y18fXXQVcbk?rel=0"
+                title="Grupo de Damas - Video histórico"
+                class="w-full h-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Primera Comisión Histórica (14/12/1989) -->
+          <details class="group/damas mb-4 bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-3.5 text-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-bold text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
+              <span>Primera Comisión Histórica (14/12/1989)</span>
+              <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/damas:rotate-180 text-brand-primary dark:text-brand-sky" />
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border space-y-1 text-brand-slate dark:text-brand-dark-muted">
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Presidente:</strong> Lía S. de Baratcabal</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidente:</strong> Mónica Borzi de Montenegro</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Hilda Bauser de Rodriguez</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora Garcia de Tirolo</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Ester Paladino de Borzi</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Olga Penna</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Alicia Neubauer de Rolandi, Paqui Guereño, Agustina Guereño</li>
+            </ul>
+          </details>
         </div>
         <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border">
           <a
@@ -365,7 +413,7 @@ const faqInstitucional = [
       <div id="juventud" class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            NUEVAS GENERACIONES · FUNDADA EL 7 DE ABRIL DE 1951
+            NUEVAS GENERACIONES · FUNDADA EL 2 DE ABRIL DE 1951
           </span>
           <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3 tracking-tight">
             Juventud Agraria Cooperativista
@@ -385,7 +433,7 @@ const faqInstitucional = [
           </div>
 
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
-            Fundada el 7 de abril de 1951 con la presencia del Consejo Central de Juventudes de A.C.A., eligiendo como primer presidente a Antonio Cricco. Tras décadas de labor cultural, bibliotecas rurales y cursos contables, se reactivó formalmente en 1986 por iniciativa de Oscar Rodríguez. Hoy es el semillero de formación dirigencial para los jóvenes del distrito.
+            Fundada el 2 de abril de 1951, constituyendo su primera comisión el 7 de abril con la presencia del Consejo Central de Juventudes de A.C.A. y eligiendo como primer presidente a Antonio Cricco. Tras décadas de labor cultural, bibliotecas rurales y cursos contables, se reactivó formalmente en 1986 por iniciativa de Oscar Rodríguez. Hoy es el semillero de formación dirigencial para los jóvenes del distrito.
           </p>
           <ul class="space-y-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold mb-6">
             <li class="flex items-center gap-2">

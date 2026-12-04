@@ -6,22 +6,23 @@ import Accordion from '@/components/public/Accordion.astro';
 
 const directory = [
   { section: 'Conmutador Central / Mesa de Entradas', tel: '(02936) 430480', cel: '', email: 'contacto@cooperativacarhue.com.ar', address: 'San Martín 1000', contact: 'Mesa de Entradas' },
-  { section: 'Gerencia General & Subgerencia', tel: '(02936) 430480 Int. 106 / 105', cel: '02923-15645320 / 15423076', email: 'gerencia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Cra. Mariana Pronsati / Cr. Mauro Schmidt' },
+  { section: 'Gerencia General & Subgerencia', tel: '(02936) 430480 Int. 106 / 105', cel: '02923-15645320 / 15423076', email: 'gerencia.coopcarhue@gmail.com / subgerencia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Cra. Mariana Pronsati / Cr. Mauro Schmidt' },
   { section: 'Finanzas & Tesorería', tel: '(02936) 430480 Int. 103', cel: '02923-15651605', email: 'finanzas.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Nestor Schiel' },
-  { section: 'Cuentas Corrientes & Contaduría', tel: '(02936) 430480 Int. 111', cel: '', email: 'cuentascorrientes.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Rosana Fino / Cr. Rudy Benjamin' },
+  { section: 'Cuentas Corrientes & Contaduría', tel: '(02936) 430480 Int. 111', cel: '', email: 'cuentascorrientes.coopcarhue@gmail.com / contador.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Rosana Fino / Cr. Benjamin Rudy' },
   { section: 'Caja & Proveedores', tel: '(02936) 430480 Int. 101', cel: '02923-15658665', email: 'proveedores.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Carlos Rodríguez / Carolina Prost' },
-  { section: 'Cereales, Fijaciones & Acopio', tel: '(02936) 430480 Int. 109', cel: '02923-568743 / 15560971', email: 'acopio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Pablo Detzel / Edgardo Losa / Daniel Gomez / Valeria Guillot' },
-  { section: 'Hacienda & Remates Feria', tel: '(02936) 430480', cel: '02923-15506230', email: 'hacienda@cooperativacarhue.com.ar', address: 'San Martín 1000', contact: 'Med. Vet. Fernando López' },
-  { section: 'Insumos Agropecuarios & Semillas', tel: '(02936) 430480', cel: '02923-15649019 / 461786 / 462385', email: 'agronomia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Ing. Lucas Martínez / Ing. Florencia López / Ing. Sebastián Rovein' },
-  { section: 'Combustibles & Lubricantes PUMA', tel: '(02936) 430480', cel: '02923-461786', email: 'combustibles@cooperativacarhue.com.ar', address: 'Acceso Av. Colón', contact: 'Servicio de Entrega a Campo' },
-  { section: 'Ferretería & Herramientas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Corralón, Alambrados & Molinería', tel: '(02936) 430480 Int. 114', cel: '02923-15420232', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Repuestos & Filtros Agrícolas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214', email: 'compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Autoservicio & Panadería Propia', tel: '(02936) 430480 Int. 116', cel: '02936-15418127', email: 'autoservicio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Valeria Ricolds' },
+  { section: 'Cereales, Fijaciones & Acopio', tel: '(02936) 430480 Int. 109', cel: '02923-15568743 / 15560971', email: 'acopio.coopcarhue@gmail.com / cereales.coopcarhue@gmail.com / losa.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Pablo Detzel / Edgardo Losa / Daniel Gomez / Valeria Guillot' },
+  { section: 'Hacienda & Remates Feria', tel: '(02936) 430480', cel: '02923-15506230', email: '', address: 'San Martín 1000', contact: 'Med. Vet. Fernando López' },
+  { section: 'Insumos Agropecuarios & Semillas', tel: '(02936) 430480', cel: '02923-15649019 / 461786 / 462385', email: 'agronomia.coopcarhue@gmail.com / agrolucasmartinez@gmail.com / sebaroveincoop@gmail.com', address: 'San Martín 1000', contact: 'Ing. Lucas Martínez / Ing. Florencia López / Ing. Sebastián Rovein' },
+  { section: 'Combustibles & Lubricantes PUMA', tel: '(02936) 430480', cel: '02923-461786', email: '', address: 'San Martín 1000', contact: 'Servicio de Entrega a Campo' },
+  { section: 'Ferretería & Herramientas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214 / 15420232', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Corralón, Alambrados & Molinería', tel: '(02936) 430480 Int. 114', cel: '02923-15420232 / 15423214', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Repuestos & Filtros Agrícolas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214 / 15420232', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
+  { section: 'Autoservicio & Panadería Propia', tel: '(02936) 430480 Int. 116', cel: '02936-15418127 / Pedidos WhatsApp: 02923-693970', email: 'autoservicio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Valeria Ricolds' },
   { section: 'Seguros La Segunda & El Progreso', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'cagla@lasegunda.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
   { section: 'Avalian Medicina Prepaga', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'seguros-acasaludcoop@invertel.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
   { section: 'Veterinaria & Sanidad Animal', tel: '(02936) 430480 Int. 133', cel: '02923-484248', email: 'braianvete@gmail.com', address: 'San Martín 1000', contact: 'Med. Vet. Braian Alcetegaray' },
-  { section: 'Planta Silos Carhué & Despacho Camiones', tel: '(02936) 432673', cel: '02923-15568743 / 15423080 / 15461787', email: 'camiones.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Pablo Detzel / Jorge Paladino / Guillermo Sequeira' },
+  { section: 'Planta Silos Carhué & Despacho Camiones', tel: '(02936) 432673', cel: '02923-15568743 / 15423080 / 15461787', email: 'planta.silos.coopcarhue@gmail.com / camiones.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Pablo Detzel / Jorge Paladino / Guillermo Sequeira' },
+  { section: 'Estaciones de Recibo (Erize, Arroyo Venado, Tres Lagunas)', tel: '(02936) 430480', cel: '02923-423073 (Arroyo Venado)', email: 'acopio.coopcarhue@gmail.com', address: 'Erize · Arroyo Venado · Tres Lagunas', contact: 'Nelson Gonzalez (Arroyo Venado)' },
   { section: 'Recursos Humanos / Búsquedas Laborales', tel: '(02936) 430480', cel: '', email: 'busquedasrrhh.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Envío de CV y Postulaciones' },
 ];
 
@@ -371,7 +372,7 @@ const faqSchema = {
                 {item.email && (
                   <div class="flex items-center gap-2">
                     <Icon name="mail" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-                    <a href={`mailto:${item.email}`} class="text-brand-ink dark:text-brand-white hover:text-brand-primary dark:hover:text-brand-sky focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded truncate">
+                    <a href={`mailto:${item.email.split('/')[0].trim()}`} class="text-brand-ink dark:text-brand-white hover:text-brand-primary dark:hover:text-brand-sky focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded truncate">
                       {item.email}
                     </a>
                   </div>
@@ -394,7 +395,7 @@ const faqSchema = {
               </a>
               {item.email && (
                 <a
-                  href={`mailto:${item.email}`}
+                  href={`mailto:${item.email.split('/')[0].trim()}`}
                   class="font-bold text-brand-slate dark:text-brand-dark-muted hover:text-brand-primary dark:hover:text-brand-sky inline-flex items-center gap-1"
                 >
                   <span>Enviar Correo</span>
