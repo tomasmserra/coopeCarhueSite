@@ -3,39 +3,40 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('repuestos');
 
 const especialidades = [
   {
-    title: 'Filtración Integral Agrícola & Pesada',
-    desc: 'Línea completa de filtros de aceite, combustible, trampa de agua, aire primario y secundario, y filtros de cabina para tractores y cosechadoras Deutz, John Deere, Perkins, Case, New Holland y Massey Ferguson.',
+    title: 'Filtros para el Agro',
+    desc: 'Toda la línea de filtros de Deutz, Perkins, John Deere y alternativos para maquinaria agrícola y tractores.',
     icon: 'cog',
   },
   {
     title: 'Filtros para Automotores & Utilitarios',
-    desc: 'Equipamiento de filtrado original y marcas líderes para camionetas, furgones y automóviles nafteros y diésel de uso urbano y rural.',
+    desc: 'Completa variedad de filtros para automotores y utilitarios de uso urbano y rural.',
     icon: 'check',
   },
   {
-    title: 'Baterías de Arranque Pesado & Liviano',
-    desc: 'Baterías reforzadas de alto amperaje para resistir la vibración en maquinaria agrícola, tractores, cosechadoras y camiones, con garantía directa.',
+    title: 'Baterías para Vehículos Pesados y Livianos',
+    desc: 'Amplio stock en baterías para vehículos pesados y livianos, adaptadas a las exigencias del trabajo en el campo.',
     icon: 'shield',
   },
   {
-    title: 'Correas, Cadenas & Rodamientos',
-    desc: 'Correas en V agrícolas dentadas y lisas, cadenas de transmisión para alzadores y norias, rodamientos blindados, retenes y seguros seeger.',
+    title: 'Artículos de Repuestos y Taller',
+    desc: 'Un sinnúmero de artículos y repuestos para satisfacer todas las necesidades de mantenimiento y reparación.',
     icon: 'hammer',
   },
   {
-    title: 'Mangueras Hidráulicas & Conexiones',
-    desc: 'Armado de mangueras de alta y extrema presión con acoples rápidos para circuitos hidráulicos de sembradoras y cilindros de levante.',
+    title: 'Neumáticos Agrícolas',
+    desc: 'Servicio de provisión de neumáticos para maquinaria agrícola, tractores, cosechadoras y transporte.',
     icon: 'check',
   },
   {
-    title: '50 Años de Asesoramiento en Mostrador',
-    desc: 'Medio siglo de experiencia identificando el repuesto exacto que su máquina necesita para no frenar la jornada en plena siembra o cosecha.',
+    title: '50 Años de Experiencia',
+    desc: 'Medio siglo brindando un excelente servicio y asesoramiento en mostrador para el productor y el mecánico.',
     icon: 'user',
   },
 ];
@@ -43,7 +44,7 @@ const especialidades = [
 
 <BaseLayout
   title="Repuestos Agrícolas & Filtros · Cooperativa de Carhué"
-  description="Más de 50 años en repuestos para el agro. Filtros Deutz, John Deere, Perkins, baterías de alta potencia, correas y rodamientos en la Cooperativa de Carhué."
+  description="50 años brindando servicio en repuestos. Filtros Deutz, Perkins, John Deere y alternativos para el agro, automotores y utilitarios, y baterías para vehículos pesados y livianos."
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Repuestos Agrícolas', href: '/repuestos' },
@@ -63,7 +64,7 @@ const especialidades = [
         Repuestos Agrícolas & Filtros
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        50 años acompañando al productor en el campo y en el taller: repuestos legítimos y alternativos, sistemas de filtración y baterías de máxima durabilidad.
+        50 años brindando un excelente servicio con un sinnúmero de artículos para satisfacer todas sus necesidades en el agro, automotores y utilitarios.
       </p>
     </div>
   </div>
@@ -93,7 +94,7 @@ const especialidades = [
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
           FOLLETO Y PROMOCIÓN VIGENTE
         </span>
-        <img
+        <ImageZoom
           src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
@@ -112,7 +113,7 @@ const especialidades = [
           Que la maquinaria nunca se detenga
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Contamos con catálogo completo de equivalencias para tractores y cosechadoras de todas las marcas con retiro inmediato en mostrador o despacho urgente.
+          Toda la línea de filtros Deutz, Perkins, John Deere y alternativos, además de baterías para vehículos pesados y livianos.
         </p>
       </div>
       <a
@@ -153,7 +154,7 @@ const especialidades = [
     <section aria-labelledby="neumaticos-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
-          <img
+          <ImageZoom
             src="/assets/secciones/repuestos/neumaticos-agricolas.png"
             alt="Neumáticos agrícolas, viales y de transporte pesado en la Cooperativa de Carhué"
             class="w-full h-auto object-cover rounded-xl"
@@ -172,25 +173,25 @@ const especialidades = [
             Neumáticos para Tractores, Cosechadoras & Tolvas
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Disponemos de rodados agrícolas de alta flotación, neumáticos radiales y convencionales, cámaras, protectores y válvulas para maquinaria de gran porte y transporte pesado.
+            Disponemos de neumáticos agrícolas y rodados para maquinaria de campo, tractores, cosechadoras y transporte.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Medidas específicas para trenes delanteros y traseros de tracción simple y doble (DT/4WD).</span>
+              <span>Cubiertas para tractores y cosechadoras.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Cubiertas de alta flotación para tolvas cerealeras y carros forrajeros para evitar compactación.</span>
+              <span>Neumáticos para tolvas y maquinaria agrícola.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Planes de financiación en cuotas y modalidad de imputación a cuenta corriente del asociado.</span>
+              <span>Consulte condiciones comerciales para asociados.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Marcas líderes nacionales e importadas con garantía de fábrica ante fallas estructurales.</span>
+              <span>Asesoramiento en mostrador en San Martín 1000.</span>
             </div>
           </div>
         </div>
@@ -213,15 +214,20 @@ const especialidades = [
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Mostrador</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Héctor Pérez / Ezequiel Pérez'}</span>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Héctor Pérez:</strong> 02923-15423214 · <a href="mailto:compras.coopcarhue@gmail.com" class="underline">compras.coopcarhue@gmail.com</a>
+            </div>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Ezequiel Pérez:</strong> 02923-15420232 · <a href="mailto:gestion.compras.coopcarhue@gmail.com" class="underline">gestion.compras.coopcarhue@gmail.com</a>
+            </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Líneas de Contacto</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Cel: {seccion.whatsapp}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín Nº 1000, Carhué'}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
