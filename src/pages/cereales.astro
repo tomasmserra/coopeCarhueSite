@@ -2,9 +2,10 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import Accordion from '@/components/public/Accordion.astro';
-import { getCerealesData } from '@/lib/data';
+import { getCerealesData, getBahiaPublicada } from '@/lib/data';
 
 const cereales = await getCerealesData();
+const bahia = await getBahiaPublicada();
 
 // Filtros por URL SearchParams (Zero-JS) — Ampliados: Puerto, Grano, Moneda y Condición
 const searchParams = Astro.url.searchParams;
@@ -148,6 +149,45 @@ const structuredData = [faqSchema, datasetSchema];
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
     
+    {bahia && (
+      <section aria-labelledby="bahia-publicada-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
+              PIZARRA OFICIAL DE CÁMARA
+            </span>
+            <h2 id="bahia-publicada-heading" class="text-xl font-extrabold text-brand-deep dark:text-brand-white">
+              Bahía Blanca · Precio de Cámara ({bahia.source_date.split('-').reverse().join('/')})
+            </h2>
+          </div>
+          <a href="https://www.bcp.org.ar/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-primary dark:text-brand-sky underline">
+            Fuente: Bolsa de Cereales de Bahía Blanca
+          </a>
+        </div>
+        {Date.now() - new Date(`${bahia.source_date}T12:00:00-03:00`).getTime() > 3 * 86400000 && (
+          <p class="text-xs font-semibold text-amber-800 dark:text-amber-300 mb-3">
+            Dato anterior: verificá la fecha antes de operar.
+          </p>
+        )}
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {['Trigo Pan', 'Cebada', 'Maíz', 'Girasol', 'Soja', 'Sorgo'].map((crop) => (
+            <div class="bg-brand-white dark:bg-brand-dark-bg border border-brand-border dark:border-brand-dark-border rounded-xl p-3">
+              <strong class="text-sm text-brand-deep dark:text-brand-white block mb-1">{crop}</strong>
+              {(['ARS', 'USD'] as const).map((currency) => {
+                const price = bahia.prices.find((p) => p.crop === crop && p.currency === currency);
+                return (
+                  <p class="text-xs text-brand-ink dark:text-brand-dark-text mt-0.5">
+                    <span class="font-semibold">{currency}:</span>{' '}
+                    {price?.price == null ? 'Sin cotización' : `${price.price.toLocaleString('es-AR')} / tn`}
+                  </p>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
     <!-- Filtros de Pizarra Zero-JS (Colapsables con <details>/<summary>) -->
     <section aria-labelledby="filtros-pizarra">
       <details
@@ -429,6 +469,141 @@ const structuredData = [faqSchema, datasetSchema];
         </div>
       </section>
     )}
+
+    <!-- Acopio & Planta de Silos -->
+    <section id="planta-silos" aria-labelledby="silos-heading" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            INFRAESTRUCTURA & SERVICIOS DE ACOPIO
+          </span>
+          <h2 id="silos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
+            Planta de Silos · 70.000 Toneladas de Capacidad
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-3xl leading-relaxed">
+            Cuatro plantas operativas con desvío férreo en <strong>Carhué, Erize, Arroyo Venado y Tres Lagunas</strong>, equipadas para acondicionar y conservar cereales y oleaginosas cuidando el medio ambiente.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="silo" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Planta Central Carhué</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Volquete y calador hidráulico, secadora de granos, zaranda, sistema de aireación, control de temperatura, secado, zarandeo y mezcla.
+          </p>
+        </div>
+
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="pin" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Estaciones de Recibo</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Plantas en Arroyo Venado, Erize y Tres Lagunas con servicio de zarandeo y mezcla, todas con desvío férreo propio.
+          </p>
+        </div>
+
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Transporte & Extractoras</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Transporte de campo a estación con camiones propios y dos extractoras de cereal a disposición del productor con personal de la Cooperativa.
+          </p>
+        </div>
+
+        <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+          <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
+            <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
+            <span>Cuidado del Cereal en Campo</span>
+          </h3>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Personal capacitado cala, revisa y controla insectos en las instalaciones del productor para preservar la calidad comercial del grano.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <img
+            src="/assets/secciones/silos/descarga-camion-planta.jpg"
+            alt="Descarga de camión en planta de silos de la Cooperativa de Carhué"
+            class="w-full h-48 object-cover"
+            width="480"
+            height="192"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Recepción y Calado Hidráulico</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">Agilidad en balanza y descarga en planta central.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <img
+            src="/assets/secciones/silos/extractoras-silobolsa.jpg"
+            alt="Servicio de extractoras de cereal en silobolsa"
+            class="w-full h-48 object-cover"
+            width="480"
+            height="192"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Extractoras de Cereal</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">Dos equipos disponibles con acompañamiento de nuestro personal.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+          <img
+            src="/assets/secciones/silos/reciclado-silobolsas.jpg"
+            alt="Programa de reciclado de silobolsas y sustentabilidad"
+            class="w-full h-48 object-cover"
+            width="480"
+            height="192"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="p-3.5 text-xs">
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">Sustentabilidad & Reciclado</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">Recupero y reciclado responsable de silobolsas en desuso.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Contactos Directos Cereales & Planta de Silos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border pb-2">
+            Contacto Sección Cereales (San Martín 1000)
+          </h3>
+          <ul class="space-y-2 text-xs text-brand-slate dark:text-brand-dark-muted">
+            <li><strong class="text-brand-deep dark:text-brand-white">Pablo Detzel:</strong> <a href="mailto:acopio.coopcarhue@gmail.com" class="underline">acopio.coopcarhue@gmail.com</a> · Cel: 02923-568743</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">Edgardo Losa:</strong> <a href="mailto:losa.coopcarhue@gmail.com" class="underline">losa.coopcarhue@gmail.com</a></li>
+            <li><strong class="text-brand-deep dark:text-brand-white">Daniel Gomez:</strong> <a href="mailto:cereales.coopcarhue@gmail.com" class="underline">cereales.coopcarhue@gmail.com</a> · (02936) 430480 Int. 109 · Cel: 02923-15560971</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">Valeria Guillot:</strong> (02936) 430480 Int. 109</li>
+          </ul>
+        </div>
+
+        <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
+          <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border pb-2">
+            Planta de Silos & Camiones (27 de Marzo Nº 742)
+          </h3>
+          <ul class="space-y-2 text-xs text-brand-slate dark:text-brand-dark-muted">
+            <li><strong class="text-brand-deep dark:text-brand-white">Pablo Detzel:</strong> <a href="mailto:acopio.coopcarhue@gmail.com" class="underline">acopio.coopcarhue@gmail.com</a> · Cel: 02923-15568743</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">Jorge Paladino (Camiones):</strong> <a href="mailto:camiones.coopcarhue@gmail.com" class="underline">camiones.coopcarhue@gmail.com</a> · Cel: 02923-15423080</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">Guillermo Sequeira (Planta):</strong> <a href="mailto:planta.silos.coopcarhue@gmail.com" class="underline">planta.silos.coopcarhue@gmail.com</a> · Tel: (02936) 432673 · Cel: 02923-15461787</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <!-- Promoción Especial F1 & Canje de Granos -->
     <div class="bg-gradient-to-r from-brand-deep via-brand-primary to-brand-deep text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">

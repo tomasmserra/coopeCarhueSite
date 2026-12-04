@@ -23,7 +23,7 @@ export default defineConfig({
     '/index.php/secciones/veterinaria': '/veterinaria',
     '/index.php/secciones/repuestos': '/repuestos',
     '/index.php/secciones/avalian': '/avalian',
-    '/index.php/secciones/planta-silos': '/planta-silos',
+    '/index.php/secciones/planta-silos': '/cereales#planta-silos',
     '/index.php/secciones/administracion': '/administracion',
     '/index.php/secciones/cereales': '/cereales',
     '/index.php/secciones/hacienda': '/hacienda',
