@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('autoservicio');
@@ -37,7 +38,7 @@ const promos = [
 const categories = [
   { name: 'Panadería y Confitería Propia', desc: 'Pan francés, miñones, facturas, tortas negras, pasteles y bizcochos horneados en el día.' },
   { name: 'Almacén y Comestibles', desc: 'Arroz, fideos, aceites, harinas, conservas, aderezos y productos de primeras marcas nacionales.' },
-  { name: 'Fiambrería y Carnicería', desc: 'Cortes seleccionados, fiambres de primera calidad, quesos de la cuenca regional y encurtidos.' },
+  { name: 'Fiambrería y Lácteos', desc: 'Fiambres de primera calidad, quesos regionales y productos seleccionados.' },
   { name: 'Frutas y Verduras Seleccionadas', desc: 'Mercadería fresca ingresada diariamente con estricto control de calidad y maduración.' },
   { name: 'Bebidas y Bodega', desc: 'Vinos de destacadas bodegas, espumantes, cervezas, gaseosas, aguas y jugos naturales.' },
   { name: 'Limpieza, Perfumería y Bazar', desc: 'Artículos de higiene personal, limpieza institucional y menaje para el hogar.' },
@@ -97,7 +98,7 @@ const categories = [
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
           FOLLETO Y PROMOCIÓN VIGENTE
         </span>
-        <img
+        <ImageZoom
           src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
@@ -138,7 +139,7 @@ const categories = [
       <!-- Afiches Oficiales de Promociones y Medios de Pago -->
       <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
-          <img
+          <ImageZoom
             src="/assets/secciones/autoservicio/cuota-simple-flyer.jpg"
             alt="Programa Cuota Simple en 3 y 6 Cuotas en el Autoservicio de la Cooperativa"
             class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
@@ -161,7 +162,7 @@ const categories = [
         </div>
 
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
-          <img
+          <ImageZoom
             src="/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"
             alt="Descuento del 10% diario con la aplicación AL2 La Segunda Seguros"
             class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
@@ -247,7 +248,7 @@ const categories = [
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg"
               alt="Pasillos y góndolas con surtido completo de comestibles"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -265,7 +266,7 @@ const categories = [
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/autoservicio/autoservicio-panaderia.jpg"
               alt="Sector de panadería y confitería de elaboración propia artesanal"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -283,7 +284,7 @@ const categories = [
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/autoservicio/autoservicio-fiambreria.jpg"
               alt="Sector de fiambrería y quesos seleccionados de la cuenca láctea regional"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -301,7 +302,7 @@ const categories = [
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/autoservicio/autoservicio-vinos-almacen.jpg"
               alt="Sector de vinos, bebidas y bodega del autoservicio"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -347,11 +348,20 @@ const categories = [
 
         <div class="pt-2 flex flex-wrap gap-3">
           <a
-            href={`tel:${(seccion.whatsapp || seccion.phone || '').replace(/[^0-9]/g, '')}`}
+            href={`tel:${((seccion.whatsapp || seccion.phone || '').split('/')[0]).replace(/[^0-9]/g, '')}`}
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
             <span>Llamar al Autoservicio</span>
+          </a>
+          <a
+            href="https://wa.me/5492923693970?text=Hola,%20deseo%20realizar%20un%20pedido%20al%20Autoservicio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-600 hover:bg-emerald-500 text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
+          >
+            <Icon name="chat" class="w-4 h-4" />
+            <span>Pedidos WhatsApp (2923-693970)</span>
           </a>
           <a
             href={`mailto:${seccion.email || 'autoservicio.coopcarhue@gmail.com'}`}
