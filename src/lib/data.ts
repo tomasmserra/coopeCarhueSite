@@ -195,7 +195,7 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     category: 'Producción Agropecuaria',
     schedule: 'Lunes a Viernes de 08:00 a 12:00 y 14:00 a 18:00 hs. Despachos y guardias en época de cosecha.',
     phone: '(02936) 430480',
-    internal: '114',
+    internal: '',
     whatsapp: '02923-461786',
     email: '',
     address: 'San Martín 1000, Carhué',

@@ -9,41 +9,41 @@ const seccion = await getSeccionData('combustibles');
 
 const ventajas = [
   {
-    title: 'Distribuidor Oficial PUMA Energy',
-    desc: 'Combustibles formulados bajo estrictos estándares internacionales de calidad, pureza y aditivación para motores de última generación.',
+    title: 'Combustibles PUMA',
+    desc: 'Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA necesaria para impulsar cada etapa productiva.',
     icon: 'fuel',
   },
   {
-    title: 'Entrega Bonificada en Chacra',
-    desc: 'Llevamos el gasoil directamente hasta el tanque de almacenamiento de tu establecimiento agropecuario sin recargo logístico.',
-    icon: 'check',
-  },
-  {
-    title: 'Medición Volumétrica Calibrada',
-    desc: 'Camiones cisterna equipados con caudalímetros de alta precisión que garantizan la exactitud milimétrica de cada litro despachado.',
-    icon: 'shield',
-  },
-  {
-    title: 'Lubricantes PUMA de Alta Gama',
-    desc: 'Línea completa para cárter, transmisiones hidráulicas, cajas de cambio, frenos húmedos y grasas para maquinaria agrícola.',
+    title: 'Lubricantes PUMA',
+    desc: 'Línea de lubricantes PUMA para acompañar el rendimiento y cuidado de la maquinaria agrícola y vehículos rurales.',
     icon: 'cog',
   },
   {
-    title: 'Financiación con Plan Canje Cereal',
-    desc: 'Cargá combustible pagando con tus granos (trigo, maíz, soja, girasol), optimizando retenciones impositivas y comisiones bancarias.',
+    title: 'Entregas a Campo Bonificadas',
+    desc: 'Servicio de entrega bonificada directamente en tu establecimiento agropecuario para mayor agilidad en campaña.',
+    icon: 'check',
+  },
+  {
+    title: 'Plan Canje',
+    desc: 'Posibilidad de abonar tus cargas de combustible y lubricantes mediante Plan Canje a través de la Cooperativa.',
     icon: 'wheat',
   },
   {
-    title: 'Tarjetas Agropecuarias Aceptadas',
-    desc: 'Operamos con convenios vigentes para tarjetas de crédito rurales: Procampo, Galicia Rural, Macro Agro, Santander y AgroNación.',
+    title: 'Tarjetas Agropecuarias',
+    desc: 'Operamos con Tarjetas Agropecuarias para facilitar la financiación y operatoria comercial del productor.',
     icon: 'credit-card',
+  },
+  {
+    title: 'Atención Personalizada',
+    desc: 'Recepción directa de pedidos y coordinación de entregas en Carhué y zona de influencia.',
+    icon: 'shield',
   },
 ];
 ---
 
 <BaseLayout
-  title="Combustibles PUMA Energy & Lubricantes · Cooperativa de Carhué"
-  description="Distribuidor Oficial PUMA Energy en Carhué. Gasoil grado 2 y 3 con entrega bonificada a campo, lubricantes agrícolas, plan canje cereal y tarjetas rurales."
+  title="Combustibles PUMA & Lubricantes · Cooperativa de Carhué"
+  description="Combustibles PUMA y lubricantes en Carhué. Entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias para el productor."
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Combustibles PUMA Energy', href: '/combustibles' },
@@ -112,7 +112,7 @@ const ventajas = [
           Gasoil en tu campo: Rápido, seguro y bonificado
         </h2>
         <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-          Coordiná tu pedido de gasoil grado 2 o grado 3 para siembra, cosecha o labores diarias. Nuestra flota cisterna abastece tu cisterna con total puntualidad y trazabilidad.
+          Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA y lubricantes necesarios para producir, con servicio de entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias.
         </p>
       </div>
 
@@ -171,7 +171,7 @@ const ventajas = [
           Nuestra Planta de Almacenamiento & Unidades de Reparto
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Instalaciones de almacenamiento de gran porte certificadas por la Secretaría de Energía y unidades móviles calibradas con caudalímetros electrónicos.
+          Planta de almacenamiento e infraestructura de reparto directo al campo para acompañar la actividad agropecuaria de la región.
         </p>
       </div>
 
@@ -180,7 +180,7 @@ const ventajas = [
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
             <img
               src="/assets/secciones/combustibles/combustibles-planta.jpg"
-              alt="Planta distribuidora y tanques de almacenamiento de gasoil PUMA Energy en Carhué"
+              alt="Planta distribuidora y tanques de almacenamiento de combustible PUMA en Carhué"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="600"
               height="375"
@@ -191,10 +191,10 @@ const ventajas = [
           <figcaption class="p-5 text-xs">
             <div class="flex items-center justify-between mb-1.5">
               <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Planta de Despacho & Tanques PUMA</strong>
-              <span class="text-[10px] font-bold text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">Capacidad Estratégica</span>
+              <span class="text-[10px] font-bold text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">Stock Permanente</span>
             </div>
             <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Tanques aéreos y subterráneos con filtros coalescentes para preservar la pureza, ausencia de agua y óptimo rendimiento del combustible.
+              Instalaciones preparadas para garantizar la cantidad y calidad del combustible y lubricantes PUMA que necesita el productor.
             </p>
           </figcaption>
         </figure>
@@ -203,7 +203,7 @@ const ventajas = [
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
             <img
               src="/assets/secciones/combustibles/camion-reparto-campo.jpg"
-              alt="Camión cisterna de la Cooperativa realizando entrega bonificada de gasoil directamente en el tanque de un campo"
+              alt="Camión cisterna de la Cooperativa realizando entrega bonificada de combustible directamente en el campo"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="600"
               height="375"
@@ -213,11 +213,11 @@ const ventajas = [
           </div>
           <figcaption class="p-5 text-xs">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Entrega Directa en Lote & Chacra</strong>
-              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">Flete Bonificado</span>
+              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Entrega Directa en Campo</strong>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">Entrega Bonificada</span>
             </div>
             <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Camiones cisterna equipados con mangueras de gran alcance y contadores volumétricos que entregan el gasoil directamente en tu cisterna o maquinaria.
+              Servicio de entregas bonificadas directamente al establecimiento agropecuario para abastecer tu producción sin demoras.
             </p>
           </figcaption>
         </figure>
@@ -248,8 +248,8 @@ const ventajas = [
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador Central</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.phone} Int. {seccion.internal || '114'}</span>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'Mesa de Entrada San Martín 1000'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.phone || '(02936) 430480'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín 1000, Carhué'}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
