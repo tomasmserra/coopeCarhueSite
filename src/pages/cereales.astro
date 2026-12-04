@@ -1,69 +1,63 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
-import CalculadoraCanje from '@/components/public/CalculadoraCanje.astro';
 import Accordion from '@/components/public/Accordion.astro';
-import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getCerealesData } from '@/lib/data';
 
 const cereales = await getCerealesData();
 
-// Filtros por URL SearchParams (Zero-JS)
+// Filtros por URL SearchParams (Zero-JS) — Ampliados: Puerto, Grano, Moneda y Condición
 const searchParams = Astro.url.searchParams;
-const currentPuerto = searchParams.get('puerto') || 'Todos';
-const currentCondicion = searchParams.get('condicion') || 'Todas';
+const activeDestinations = Array.from(new Set(cereales.map((c) => c.destination).filter(Boolean))).sort();
+const activeCrops = Array.from(new Set(cereales.map((c) => c.crop).filter(Boolean))).sort();
 
-const puertos = ['Todos', 'Bahía Blanca', 'Rosario', 'Buenos Aires', 'Necochea'];
+const puertos = activeDestinations.length > 1 ? ['Todos', ...activeDestinations] : (activeDestinations.length === 1 ? activeDestinations : ['Bahía Blanca']);
+const granos = ['Todos', ...activeCrops];
+const monedas = ['Todas', 'ARS', 'USD'];
 const condiciones = ['Todas', 'Disponible', 'Futuro'];
+
+const requestedPuerto = searchParams.get('puerto');
+const currentPuerto = requestedPuerto && puertos.includes(requestedPuerto) ? requestedPuerto : puertos[0];
+const requestedGrano = searchParams.get('grano');
+const currentGrano = requestedGrano && granos.includes(requestedGrano) ? requestedGrano : 'Todos';
+const requestedMoneda = searchParams.get('moneda');
+const currentMoneda = requestedMoneda && monedas.includes(requestedMoneda) ? requestedMoneda : 'Todas';
+const requestedCondicion = searchParams.get('condicion');
+const currentCondicion = requestedCondicion && condiciones.includes(requestedCondicion) ? requestedCondicion : 'Todas';
+
+const hasActiveFilters =
+  (puertos.length > 1 && currentPuerto !== 'Todos') ||
+  currentGrano !== 'Todos' ||
+  currentMoneda !== 'Todas' ||
+  currentCondicion !== 'Todas';
+
+function buildFilterUrl(overrides: Partial<{ puerto: string; grano: string; moneda: string; condicion: string }>) {
+  const params = new URLSearchParams();
+  const nextPuerto = overrides.puerto ?? currentPuerto;
+  const nextGrano = overrides.grano ?? currentGrano;
+  const nextMoneda = overrides.moneda ?? currentMoneda;
+  const nextCondicion = overrides.condicion ?? currentCondicion;
+
+  if (nextPuerto && nextPuerto !== 'Todos') params.set('puerto', nextPuerto);
+  if (nextGrano && nextGrano !== 'Todos') params.set('grano', nextGrano);
+  if (nextMoneda && nextMoneda !== 'Todas') params.set('moneda', nextMoneda);
+  if (nextCondicion && nextCondicion !== 'Todas') params.set('condicion', nextCondicion);
+
+  const qs = params.toString();
+  return qs ? `/cereales?${qs}` : '/cereales';
+}
 
 // Filtrado en el servidor
 const filteredCereales = cereales.filter((c) => {
-  const matchesPuerto = currentPuerto === 'Todos' || c.destination.toLowerCase().includes(currentPuerto.toLowerCase());
+  const matchesPuerto = currentPuerto === 'Todos' || c.destination.toLowerCase() === currentPuerto.toLowerCase();
+  const matchesGrano = currentGrano === 'Todos' || c.crop.toLowerCase() === currentGrano.toLowerCase();
+  const matchesMoneda = currentMoneda === 'Todas' || c.currency === currentMoneda;
   const matchesCondicion = currentCondicion === 'Todas' || c.condition.toLowerCase() === currentCondicion.toLowerCase();
-  return matchesPuerto && matchesCondicion;
+  return matchesPuerto && matchesGrano && matchesMoneda && matchesCondicion;
 });
 
 const disponibles = filteredCereales.filter((c) => c.condition === 'Disponible');
 const futuros = filteredCereales.filter((c) => c.condition === 'Futuro');
-
-const plantas = [
-  {
-    id: 'planta-carhue',
-    name: 'Planta Central Carhué (27 de Marzo Nº 742)',
-    capacidad: '40.000 Toneladas',
-    equipamiento: 'Volquete hidráulico, calador continuo, secadora de alta capacidad, zaranda limpiadora, aireación forzada, termometría digital y desvío ferroviario activo.',
-    ubicacion: '27 de Marzo Nº 742 · Carhué',
-    contacto: 'Pablo Detzel (02923-15568743) / Balanza: (02936) 432673',
-    detalles: 'Planta principal con laboratorio de análisis inmediato de humedad, peso hectolítrico y control de plagas. Dispone de dos extractoras móviles de cereal para silobolsa a campo.',
-  },
-  {
-    id: 'planta-arroyo-venado',
-    name: 'Estación de Recibo Arroyo Venado',
-    capacidad: '12.000 Toneladas',
-    equipamiento: 'Balanza oficial para camiones, zarandeo y mezcla, desvío ferroviario.',
-    ubicacion: 'Arroyo Venado · Adolfo Alsina',
-    contacto: '(02936) 430480',
-    detalles: 'Punto de acopio estratégico para la zona norte con conexión ferroviaria directa hacia puertos del sur.',
-  },
-  {
-    id: 'planta-erize',
-    name: 'Estación de Recibo Erize',
-    capacidad: '10.000 Toneladas',
-    equipamiento: 'Balanza para camiones, recepción en tolvas, desvío ferroviario.',
-    ubicacion: 'Erize · Adolfo Alsina',
-    contacto: '(02936) 430480',
-    detalles: 'Atención directa para productores del área sur con descarga ágil en cosecha.',
-  },
-  {
-    id: 'planta-tres-lagunas',
-    name: 'Estación de Recibo Tres Lagunas',
-    capacidad: '8.000 Toneladas',
-    equipamiento: 'Balanza pública para camiones, zaranda clasificadora y desvío férreo.',
-    ubicacion: 'Tres Lagunas · Adolfo Alsina',
-    contacto: '(02936) 430480',
-    detalles: 'Capacidad de recepción y consolidación de vagones para embarques marítimos.',
-  },
-];
 
 // Technical SEO & GEO: Schema.org FAQPage + Dataset JSON-LD
 const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://www.cooperativacarhue.com.ar';
@@ -72,14 +66,6 @@ const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    {
-      '@type': 'Question',
-      name: '¿Cómo se calcula el beneficio del Plan Canje Cereal frente a la venta tradicional?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Al abonar insumos (combustibles, semillas, fitosanitarios) con grano físico, la operación se rige por la modalidad de canje directo agropecuario. Esto exime al productor de sufrir la retención bancaria de impuesto al cheque, retenciones impositivas y comisiones de intermediación, logrando un ahorro efectivo de hasta un 10.5% en la liquidación total.',
-      },
-    },
     {
       '@type': 'Question',
       name: '¿Cuáles son los parámetros comerciales de humedad y zaranda para descarga en silos?',
@@ -103,7 +89,7 @@ const datasetSchema = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'Pizarra Diaria de Cotizaciones de Cereales y Oleaginosas · Carhué',
-  description: 'Cotizaciones de mercado disponible y futuro para trigo, maíz, soja, girasol, cebada y sorgo en terminales de Bahía Blanca, Rosario y Necochea provistas por la Cooperativa de Carhué.',
+  description: 'Cotizaciones de mercado disponible y futuro para trigo, maíz, soja, girasol, cebada y sorgo en Bahía Blanca provistas por la Cooperativa de Carhué.',
   url: `${siteUrl}/cereales`,
   creator: {
     '@type': 'Organization',
@@ -117,8 +103,8 @@ const structuredData = [faqSchema, datasetSchema];
 ---
 
 <BaseLayout
-  title="Pizarra de Cereales Hoy · Precios y Acopio en Carhué · Cooperativa Adolfo Alsina"
-  description="Pizarra diaria de cereales y cotizaciones para Bahía Blanca y Rosario. Servicios de acopio en 4 plantas de silos (70.000 Tn), canje cereal y logística portuaria."
+  title="Pizarra de Cereales Hoy · Precios Bahía Blanca · Cooperativa Adolfo Alsina"
+  description="Pizarra diaria de cereales y cotizaciones para Bahía Blanca. Entrega disponible, futuros y logística portuaria desde Carhué."
   breadcrumbs={[{ name: 'Cereales & Acopio', href: '/cereales' }]}
   structuredData={structuredData}
 >
@@ -137,15 +123,15 @@ const structuredData = [faqSchema, datasetSchema];
           <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
             Pizarra de Cereales & Servicios de Acopio
           </h1>
-          <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-            Precios de referencia para el productor agropecuario, simulador de canje directo, entrega disponible y logística hacia puertos de Bahía Blanca, Necochea y Rosario.
+            <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
+            Precios de referencia para el productor agropecuario, entrega disponible y logística hacia el puerto de Bahía Blanca.
           </p>
         </div>
         <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-xl border border-white/20 shrink-0 flex items-center gap-3">
           <img
             src="/assets/logos/bolsa-cereales-bahia-blanca.png"
             alt="Bolsa de Cereales y Productos de Bahía Blanca"
-            class="h-10 w-auto object-contain brightness-0 invert"
+            class="h-10 w-auto object-contain bg-brand-white rounded-lg px-2 py-1"
             width="120"
             height="40"
             loading="lazy"
@@ -153,7 +139,7 @@ const structuredData = [faqSchema, datasetSchema];
           />
           <div class="text-[11px] text-brand-pale leading-tight font-medium">
             <span class="block font-bold text-white uppercase">Cámara Arbitral</span>
-            Precios Cámara Bahía Blanca
+            Precios de Referencia
           </div>
         </div>
       </div>
@@ -164,56 +150,126 @@ const structuredData = [faqSchema, datasetSchema];
     
     <!-- Filtros de Pizarra Zero-JS (URL SearchParams) -->
     <section aria-labelledby="filtros-pizarra">
-      <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          
-          <!-- Filtro por Puerto -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider flex items-center gap-1.5 mr-1">
-              <Icon name="filter" class="w-3.5 h-3.5 text-brand-primary dark:text-brand-sky" />
-              <span>Puerto:</span>
+      <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 sm:p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-brand-border/80 dark:border-brand-dark-border">
+          <div class="flex items-center gap-2">
+            <Icon name="filter" class="w-4 h-4 text-brand-primary dark:text-brand-sky" />
+            <h2 id="filtros-pizarra" class="text-sm font-extrabold text-brand-deep dark:text-brand-white uppercase tracking-wider">
+              Filtrar Pizarra de Cotizaciones
+            </h2>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="text-brand-slate dark:text-brand-dark-muted font-medium">
+              Mostrando <strong class="text-brand-deep dark:text-brand-white">{filteredCereales.length}</strong> de {cereales.length} cotizaciones
             </span>
-            {puertos.map((p) => {
-              const isActive = currentPuerto === p;
-              const targetUrl = `/cereales?puerto=${encodeURIComponent(p)}&condicion=${encodeURIComponent(currentCondicion)}`;
-              return (
-                <a
-                  href={targetUrl}
-                  class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    isActive
-                      ? 'bg-brand-primary text-brand-white shadow-xs'
-                      : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
-                  }`}
-                >
-                  {p}
-                </a>
-              );
-            })}
+            {hasActiveFilters && (
+              <a
+                href="/cereales"
+                class="text-brand-primary dark:text-brand-sky font-bold hover:underline"
+              >
+                Limpiar filtros
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Filtro por Cereal / Grano -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
+              Cereal / Grano
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              {granos.map((g) => {
+                const isActive = currentGrano === g;
+                return (
+                  <a
+                    href={buildFilterUrl({ grano: g })}
+                    class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-brand-primary text-brand-white shadow-xs'
+                        : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
+                    }`}
+                  >
+                    {g}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- Filtro por Puerto / Plaza -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
+              Puerto / Plaza
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              {puertos.map((p) => {
+                const isActive = currentPuerto === p;
+                return (
+                  <a
+                    href={buildFilterUrl({ puerto: p })}
+                    class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-brand-primary text-brand-white shadow-xs'
+                        : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
+                    }`}
+                  >
+                    {p}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- Filtro por Moneda -->
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
+              Moneda
+            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              {monedas.map((m) => {
+                const isActive = currentMoneda === m;
+                const label = m === 'ARS' ? 'ARS ($ Pesos)' : m === 'USD' ? 'USD (Dólares)' : 'Todas';
+                return (
+                  <a
+                    href={buildFilterUrl({ moneda: m })}
+                    class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-brand-sky text-brand-deep font-extrabold shadow-xs'
+                        : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
+                    }`}
+                  >
+                    {label}
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           <!-- Filtro por Condición -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider mr-1">
-              Condición:
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
+              Condición Comercial
             </span>
-            {condiciones.map((c) => {
-              const isActive = currentCondicion === c;
-              const targetUrl = `/cereales?puerto=${encodeURIComponent(currentPuerto)}&condicion=${encodeURIComponent(c)}`;
-              return (
-                <a
-                  href={targetUrl}
-                  class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    isActive
-                      ? 'bg-brand-sky text-brand-deep font-extrabold shadow-xs'
-                      : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
-                  }`}
-                >
-                  {c}
-                </a>
-              );
-            })}
+            <div class="flex flex-wrap items-center gap-2">
+              {condiciones.map((c) => {
+                const isActive = currentCondicion === c;
+                return (
+                  <a
+                    href={buildFilterUrl({ condicion: c })}
+                    class={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-brand-sky text-brand-deep font-extrabold shadow-xs'
+                        : 'bg-brand-white dark:bg-brand-dark-elevated text-brand-slate dark:text-brand-dark-muted hover:text-brand-deep dark:hover:text-brand-white border border-brand-border dark:border-brand-dark-border'
+                    }`}
+                  >
+                    {c}
+                  </a>
+                );
+              })}
+            </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -231,7 +287,7 @@ const structuredData = [faqSchema, datasetSchema];
           </p>
         </div>
         <div class="text-xs bg-brand-wash dark:bg-brand-dark-surface px-3.5 py-1.5 rounded-lg border border-brand-border dark:border-brand-dark-border text-brand-slate dark:text-brand-dark-muted">
-          Filtrado: <strong class="text-brand-deep dark:text-brand-white">{currentPuerto} · {currentCondicion}</strong>
+          Filtrado: <strong class="text-brand-deep dark:text-brand-white">{currentPuerto} · {currentGrano} · {currentMoneda} · {currentCondicion}</strong>
         </div>
       </div>
 
@@ -259,7 +315,6 @@ const structuredData = [faqSchema, datasetSchema];
               <th scope="col" class="py-3.5 px-4 sm:px-6">Condición</th>
               <th scope="col" class="py-3.5 px-4 sm:px-6 text-right">Precio Pizarra</th>
               <th scope="col" class="py-3.5 px-4 sm:px-6 text-center">Variación</th>
-              <th scope="col" class="py-3.5 px-4 sm:px-6 text-center">Simular Canje</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-brand-border dark:divide-brand-dark-border bg-brand-white dark:bg-brand-dark-canvas">
@@ -309,23 +364,13 @@ const structuredData = [faqSchema, datasetSchema];
                       <span class="text-brand-slate dark:text-brand-dark-muted text-xs font-semibold">—</span>
                     )}
                   </td>
-                  <td class="py-4 px-4 sm:px-6 text-center">
-                    <a
-                      href={`/cereales?canje_cereal=${encodeURIComponent(c.crop)}&canje_toneladas=30#simulador-canje`}
-                      class="inline-flex items-center gap-1 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline"
-                      title={`Simular canje con ${c.crop}`}
-                    >
-                      <Icon name="calculator" class="w-3.5 h-3.5" />
-                      <span>Calcular</span>
-                    </a>
-                  </td>
                 </tr>
               );
             })}
 
             {disponibles.length === 0 && (
               <tr>
-                <td colspan="6" class="py-8 text-center text-xs text-brand-slate dark:text-brand-dark-muted">
+                <td colspan="5" class="py-8 text-center text-xs text-brand-slate dark:text-brand-dark-muted">
                   No hay cotizaciones verificadas para los filtros seleccionados. Consultá a la sección Cereales.
                   <a href="/cereales" class="text-brand-primary dark:text-brand-sky underline font-bold ml-2">Ver todas</a>
                 </td>
@@ -407,96 +452,6 @@ const structuredData = [faqSchema, datasetSchema];
       </a>
     </div>
 
-    <!-- SIMULADOR DE CANJE CEREAL 100% ZERO-JS -->
-    <CalculadoraCanje />
-
-    <!-- Infraestructura de Plantas y Silos con Modales Zero-JS -->
-    <section aria-labelledby="plantas-heading">
-      <div class="mb-8">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          INFRAESTRUCTURA DE RECEPCIÓN
-        </span>
-        <h2 id="plantas-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Nuestras 4 Plantas de Acopio
-        </h2>
-        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-          70.000 toneladas de capacidad estática, secado continuo, desvíos ferroviarios y caladores automáticos de última generación.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {plantas.map((p) => (
-          <div class="interactive-card group bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4 mb-4">
-                <div class="flex items-start gap-3">
-                  <div class="w-10 h-10 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated text-brand-primary dark:text-brand-sky flex items-center justify-center border border-brand-border dark:border-brand-dark-border shrink-0">
-                    <Icon name="silo" class="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 class="font-extrabold text-lg text-brand-deep dark:text-brand-white">{p.name}</h3>
-                    <span class="text-xs text-brand-slate dark:text-brand-dark-muted block mt-0.5">{p.ubicacion}</span>
-                  </div>
-                </div>
-                <span class="bg-brand-wash dark:bg-brand-dark-elevated text-brand-primary dark:text-brand-sky font-bold text-xs px-2.5 py-1 rounded border border-brand-border dark:border-brand-dark-border shrink-0">
-                  {p.capacidad}
-                </span>
-              </div>
-              <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
-                {p.equipamiento}
-              </p>
-            </div>
-
-            <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex items-center justify-between text-xs font-semibold">
-              <a
-                href={`#${p.id}`}
-                class="text-brand-primary dark:text-brand-sky font-bold hover:underline inline-flex items-center gap-1 group/link"
-              >
-                <span>Ficha Técnica de Descarga</span>
-                <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
-              </a>
-
-              <a
-                href={`tel:${p.contacto.replace(/[^0-9]/g, '')}`}
-                class="text-brand-slate dark:text-brand-dark-muted hover:text-brand-primary dark:hover:text-brand-sky inline-flex items-center gap-1 transition-colors"
-              >
-                <Icon name="phone" class="w-3.5 h-3.5" />
-                <span>{p.contacto}</span>
-              </a>
-            </div>
-
-            <!-- Modal Zero-JS para cada planta -->
-            <ModalZeroJS id={p.id} title={p.name} subtitle={p.ubicacion}>
-              <div class="space-y-4">
-                <div class="p-4 bg-brand-wash dark:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border">
-                  <h4 class="font-bold text-xs uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-1">
-                    Capacidad y Rendimiento
-                  </h4>
-                  <p class="text-sm font-extrabold text-brand-deep dark:text-brand-white">
-                    {p.capacidad} con secado continuo a 120 Tn/h
-                  </p>
-                </div>
-
-                <div>
-                  <h4 class="font-bold text-xs uppercase tracking-wider text-brand-deep dark:text-brand-white mb-2">
-                    Equipamiento & Calidad Comercial
-                  </h4>
-                  <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-                    {p.detalles}
-                  </p>
-                </div>
-
-                <div class="pt-3 border-t border-brand-border dark:border-brand-dark-border space-y-2 text-xs">
-                  <p><strong>Guardia y Turnos:</strong> {p.contacto}</p>
-                  <p><strong>Horario de Cosecha:</strong> Operatoria extendida 24 hs durante campañas de fina y gruesa.</p>
-                </div>
-              </div>
-            </ModalZeroJS>
-          </div>
-        ))}
-      </div>
-    </section>
-
     <!-- Acordeones FAQ de Operatoria de Granos (Paso 6 Zero-JS) -->
     <section aria-labelledby="faq-cereales">
       <div class="mb-6">
@@ -509,21 +464,15 @@ const structuredData = [faqSchema, datasetSchema];
       </div>
 
       <div class="space-y-3">
-        <Accordion title="¿Cómo se calcula el beneficio del Plan Canje Cereal frente a la venta tradicional?">
-          <p>
-            Al abonar insumos (combustibles, semillas, fitosanitarios) con grano físico, la operación se rige por la modalidad de canje directo agropecuario. Esto exime al productor de sufrir la retención bancaria de impuesto al cheque, retenciones impositivas y comisiones de intermediación, logrando un ahorro efectivo de hasta un 10.5% en la liquidación total.
-          </p>
-        </Accordion>
-
         <Accordion title="¿Cuáles son los parámetros comerciales de humedad y zaranda para descarga en silos?">
           <p>
-            Las plantas de Carhué y Ruta 33 reciben granos bajo los estándares de la Cámara Arbitral de Cereales de Bahía Blanca. Para trigo el estándar es 14% de humedad, maíz 14.5% y soja 13.5%. Los camiones que ingresen con humedad superior son derivados automáticamente a la secadora continua de alto rendimiento para su acondicionamiento.
+            Las plantas de Carhué, Erize, Arroyo Venado y Tres Lagunas reciben granos bajo los estándares de la Cámara Arbitral de Cereales de Bahía Blanca. Para trigo el estándar es 14% de humedad, maíz 14.5% y soja 13.5%. Los camiones que ingresen con humedad superior son derivados automáticamente a la secadora continua de alto rendimiento para su acondicionamiento.
           </p>
         </Accordion>
 
         <Accordion title="¿Cómo solicitar cupos directos de camión hacia terminales portuarias?">
           <p>
-            Nuestra Mesa de Granos coordina turnos directos hacia los puertos de Bahía Blanca y Necochea. El asociado puede solicitar los cupos de carga en chacra llamando al (02936) 430481 o comunicándose directamente con la administración de granos.
+            Nuestra Mesa de Granos coordina turnos directos hacia los puertos de Bahía Blanca y Necochea. El asociado puede solicitar los cupos de carga en chacra llamando al (02936) 430480 (Int. 109) o comunicándose directamente con la administración de granos.
           </p>
         </Accordion>
       </div>

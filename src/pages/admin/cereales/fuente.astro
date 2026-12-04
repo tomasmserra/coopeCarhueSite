@@ -35,7 +35,7 @@ if (Astro.request.method === 'POST') {
         if (!Number.isFinite(sourceDate.getTime()) || Date.now() - sourceDate.getTime() > 7 * 86400000) throw new Error('La pizarra tiene más de siete días. Consultá nuevamente la fuente.');
         const prices = proposal.prices as BcpPrice[];
         if (!Array.isArray(prices) || prices.length !== 12 || prices.some(p => !['Trigo Pan','Cebada','Maíz','Girasol','Soja','Sorgo'].includes(p.crop) || !['ARS','USD'].includes(p.currency) || (p.price !== null && (typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price <= 0 || p.price > 100000000)))) throw new Error('La propuesta está incompleta o contiene datos inválidos.');
-        await client.query('UPDATE cereales SET active = false, "updatedAt" = now() WHERE source = $1 AND "sourceUrl" = $2 AND active = true', [BCP_SOURCE, BCP_URL]);
+        await client.query('UPDATE cereales SET active = false, "updatedAt" = now() WHERE source = $1 AND active = true', [BCP_SOURCE]);
         for (const price of prices) {
           if (price.price === null) continue;
           await client.query('INSERT INTO cereales (id, crop, "pizarraPrice", currency, destination, condition, variation, date, active, source, "sourceUrl", "lastSyncAt", "isAutomated", "createdAt", "updatedAt") VALUES ($1,$2,$3,$4,$5,$6,0,$7,true,$8,$9,now(),false,now(),now())', [randomUUID(), price.crop, price.price, price.currency, 'Bahía Blanca', 'Disponible', sourceDate, BCP_SOURCE, BCP_URL]);

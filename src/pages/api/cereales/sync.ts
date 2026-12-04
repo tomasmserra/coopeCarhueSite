@@ -1,7 +1,19 @@
 import type { APIRoute } from 'astro';
+import { verifyAuth } from '@/lib/auth';
+import { executePizarraSync } from '@/lib/cereales/sync-service';
 
-// No se publica ninguna fuente hasta contar con una integración verificada.
-export const POST: APIRoute = async () => new Response(
-  JSON.stringify({ success: false, error: 'Sincronización deshabilitada: falta una fuente de cotizaciones verificada. Cargue los valores manualmente.' }),
-  { status: 503, headers: { 'Content-Type': 'application/json' } }
-);
+export const POST: APIRoute = async ({ request }) => {
+  const user = await verifyAuth(request);
+  if (!user) {
+    return new Response(JSON.stringify({ error: 'No autorizado' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  const result = await executePizarraSync('manual');
+  return new Response(JSON.stringify(result), {
+    status: result.success ? 200 : 502,
+    headers: { 'Content-Type': 'application/json' },
+  });
+};

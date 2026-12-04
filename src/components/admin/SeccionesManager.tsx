@@ -41,7 +41,6 @@ const SECTIONS_CATALOG = [
   { slug: 'combustibles', name: 'Combustibles PUMA', category: 'Producción Agropecuaria' },
   { slug: 'veterinaria', name: 'Veterinaria & Nutrición', category: 'Producción Agropecuaria' },
   { slug: 'repuestos', name: 'Repuestos Agrícolas', category: 'Comercio & Servicios' },
-  { slug: 'planta-silos', name: 'Planta de Silos', category: 'Producción Agropecuaria' },
   { slug: 'avalian', name: 'Avalian Cobertura Médica', category: 'Comercio & Servicios' },
   { slug: 'administracion', name: 'Administración & Finanzas', category: 'Comercio & Servicios' },
 ];

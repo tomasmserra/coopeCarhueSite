@@ -115,7 +115,7 @@ export default function AdminLayout({
                 Panel de Gestión Agropecuaria
               </span>
               <span className="text-[10px] text-brand-sky uppercase tracking-wider font-semibold">
-                Cooperativa de Carhué · Desde 1948
+                Cooperativa de Carhué · Desde 1946
               </span>
             </div>
           </a>

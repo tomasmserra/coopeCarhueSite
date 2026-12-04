@@ -55,7 +55,13 @@ interface StagedQuoteItem {
 
 interface PizarraConfigState {
   syncEnabled: boolean;
+  syncMode?: 'interval' | 'daily';
   syncIntervalHours: number;
+  syncIntervalMinutes?: number;
+  syncScheduleTime?: string;
+  syncWindowEnabled?: boolean;
+  syncWindowStart?: string;
+  syncWindowEnd?: string;
   autoPublish: boolean;
   selectedSources: string[];
   defaultDestination: string;
@@ -67,38 +73,38 @@ interface PizarraConfigState {
 }
 
 const COMMON_PRESETS = [
-  { crop: 'Trigo Pan', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
-  { crop: 'Cebada Cervecera', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
-  { crop: 'Soja', destination: 'Rosario', currency: 'ARS' as const, condition: 'Disponible' as const },
-  { crop: 'Maíz', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
+  { crop: 'Trigo Pan', destination: 'Bahía Blanca', currency: 'USD' as const, condition: 'Disponible' as const },
+  { crop: 'Cebada', destination: 'Bahía Blanca', currency: 'USD' as const, condition: 'Disponible' as const },
+  { crop: 'Maíz', destination: 'Bahía Blanca', currency: 'USD' as const, condition: 'Disponible' as const },
   { crop: 'Girasol', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
-  { crop: 'Trigo Pan', destination: 'Buenos Aires', currency: 'ARS' as const, condition: 'Disponible' as const },
+  { crop: 'Soja', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
+  { crop: 'Sorgo', destination: 'Bahía Blanca', currency: 'ARS' as const, condition: 'Disponible' as const },
 ];
+
+const MANAGED_SOURCES = new Set([
+  'BCP Bahía Blanca - Pizarra',
+  'CAC Rosario - Pizarra',
+  'BCP Quequén & Dársena - Pizarra',
+]);
 
 const AVAILABLE_SOURCES = [
   {
     id: 'CAC Bahía Blanca',
-    name: 'Cámara Arbitral de Bahía Blanca (BCP)',
-    description: 'Referente principal para Carhué y el sudoeste bonaerense. Especialista en Trigo Pan y Cebada.',
-    tag: 'Prioritaria Sur',
+    name: 'Bolsa de Cereales y Productos de Bahía Blanca (BCP)',
+    description: 'Fuente oficial de precios de cámara por día para Bahía Blanca (precios-camara.asp).',
+    tag: 'Bahía Blanca',
   },
   {
     id: 'BCR Rosario',
-    name: 'Cámara Arbitral de Rosario (BCR)',
-    description: 'Mercado de mayor liquidez nacional para Soja, Maíz y derivados industriales.',
-    tag: 'Up-River',
+    name: 'Cámara Arbitral de Cereales de Rosario (BCR)',
+    description: 'Pizarra oficial diaria de Rosario en ARS y USD (cac.bcr.com.ar).',
+    tag: 'Rosario',
   },
   {
-    id: 'CABC Buenos Aires',
-    name: 'Cámara Arbitral de Buenos Aires (BCBA)',
-    description: 'Precios oficiales para Puerto Buenos Aires, Dársena y Quequén / Necochea.',
-    tag: 'Dársena / Sur',
-  },
-  {
-    id: 'SIO-Granos',
-    name: 'SIO-Granos (Secretaría de Bioeconomía)',
-    description: 'Precios promedio ponderados de contratos declarados ante el Estado Nacional.',
-    tag: 'Oficial SAGyP',
+    id: 'Quequén / Dársena',
+    name: 'Quequén (Necochea) y Dársena (Buenos Aires)',
+    description: 'Precios diarios de cámara para Quequén y Dársena (precios-camara.asp).',
+    tag: 'Quequén / Dársena',
   },
 ];
 
@@ -112,10 +118,16 @@ export default function CerealesManager() {
 
   // Automation config state
   const [config, setConfig] = useState<PizarraConfigState>({
-    syncEnabled: true,
-    syncIntervalHours: 6,
+    syncEnabled: false,
+    syncMode: 'interval',
+    syncIntervalHours: 1,
+    syncIntervalMinutes: 60,
+    syncScheduleTime: '18:30',
+    syncWindowEnabled: false,
+    syncWindowStart: '09:00',
+    syncWindowEnd: '19:00',
     autoPublish: true,
-    selectedSources: ['CAC Bahía Blanca', 'BCR Rosario', 'CABC Buenos Aires'],
+    selectedSources: ['CAC Bahía Blanca'],
     defaultDestination: 'Bahía Blanca',
     lastSyncStatus: 'idle',
     lastSyncMessage: null,
@@ -210,10 +222,11 @@ export default function CerealesManager() {
     setSaving(true);
     setMessage(null);
     try {
+      const manualCereales = cereales.filter((c) => !c.source || !MANAGED_SOURCES.has(c.source));
       const res = await fetch('/api/cereales', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cereales),
+        body: JSON.stringify(manualCereales),
       });
 
       if (!res.ok) throw new Error('Error al guardar cambios en el servidor');
@@ -402,6 +415,16 @@ export default function CerealesManager() {
     }
   }, [config.lastSyncAt]);
 
+  const scheduleSummary = useMemo(() => {
+    if (!config.syncEnabled) return 'Manual';
+    if (config.syncMode === 'daily') return `Diaria ${config.syncScheduleTime || '18:30'} hs`;
+    const mins = config.syncIntervalMinutes || config.syncIntervalHours * 60 || 60;
+    const base = mins < 60 ? `c/${mins} min` : `c/${Math.round(mins / 60)}h`;
+    return config.syncWindowEnabled
+      ? `${base} (${config.syncWindowStart || '09:00'}-${config.syncWindowEnd || '19:00'})`
+      : `${base} (24 hs)`;
+  }, [config.syncEnabled, config.syncMode, config.syncScheduleTime, config.syncIntervalMinutes, config.syncIntervalHours, config.syncWindowEnabled, config.syncWindowStart, config.syncWindowEnd]);
+
   const stagedCount = config.stagedQuotes?.length || 0;
 
   return (
@@ -448,7 +471,7 @@ export default function CerealesManager() {
             </h1>
           </div>
           <p className="text-xs text-brand-slate">
-            Carga manual de valores verificados por la Cooperativa. La sincronización automática está deshabilitada.
+            Podés seleccionar las fuentes oficiales activas (Bahía Blanca, Rosario, Quequén / Dársena) y programar la actualización automática.
           </p>
         </div>
 
@@ -459,6 +482,23 @@ export default function CerealesManager() {
           >
             <Plus className="w-4 h-4 text-brand-primary" />
             <span>Nuevo Cereal</span>
+          </button>
+
+          <button
+            onClick={() => setShowConfigModal(true)}
+            className="bg-brand-wash hover:bg-brand-pale/50 text-brand-deep border border-brand-border px-3.5 py-2.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-2xs"
+          >
+            <Settings className="w-4 h-4 text-brand-primary" />
+            <span>Automatización ({scheduleSummary})</span>
+          </button>
+
+          <button
+            onClick={handleTriggerSync}
+            disabled={syncing}
+            className="bg-brand-sky/20 hover:bg-brand-sky/30 text-brand-deep border border-brand-sky/40 px-3.5 py-2.5 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`w-4 h-4 text-brand-primary ${syncing ? 'animate-spin' : ''}`} />
+            <span>{syncing ? 'Sincronizando...' : 'Sincronizar Pizarra'}</span>
           </button>
 
           <a href="/admin/cereales/fuente" className="bg-brand-primary text-brand-white px-3.5 py-2.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">Consultar Bolsa de Bahía Blanca</a>
@@ -479,7 +519,19 @@ export default function CerealesManager() {
         </div>
       </div>
 
-      <p className="bg-brand-wash border border-brand-border p-4 text-sm text-brand-ink">Consultá los precios de la Bolsa y revisalos antes de publicar. La actualización automática permanece deshabilitada.</p>
+      <div className="bg-brand-wash border border-brand-border p-4 rounded-xl text-xs text-brand-ink flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span>
+          <strong>Estado de automatización ({(config.selectedSources || ['CAC Bahía Blanca']).join(', ')}):</strong>{' '}
+          {config.syncEnabled
+            ? config.syncMode === 'daily'
+              ? `Activa · todos los días a las ${config.syncScheduleTime || '18:30'} hs (publicación automática).`
+              : `Activa · ${scheduleSummary} (publicación automática).`
+            : 'Desactivada (solo carga manual o revisión en Bolsa).'}
+        </span>
+        <span className="text-brand-slate">
+          Última actualización: <strong>{lastSyncFormatted}</strong>
+        </span>
+      </div>
 
       {/* Barra de Filtros y Búsqueda */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-brand-white p-4 rounded-xl border border-brand-border shadow-xs">
@@ -558,6 +610,7 @@ export default function CerealesManager() {
               <tbody className="divide-y divide-brand-border/60">
                 {filteredCereales.map((c) => {
                   const origIdx = c.originalIndex;
+                  const isBcpReadOnly = Boolean(c.source && MANAGED_SOURCES.has(c.source));
                   const isPositive = (c.variation ?? 0) > 0;
                   const isNegative = (c.variation ?? 0) < 0;
 
@@ -616,8 +669,9 @@ export default function CerealesManager() {
                             type="number"
                             step="any"
                             value={c.pizarraPrice}
+                            disabled={isBcpReadOnly}
                             onChange={(e) => handlePriceChange(origIdx, parseFloat(e.target.value) || 0)}
-                            className="w-32 px-2.5 py-1.5 border border-brand-border rounded-lg font-black text-sm text-right text-brand-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky transition-all"
+                            className="w-32 px-2.5 py-1.5 border border-brand-border rounded-lg font-black text-sm text-right text-brand-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky transition-all disabled:opacity-70 disabled:cursor-not-allowed"
                           />
                         </div>
                       </td>
@@ -628,8 +682,9 @@ export default function CerealesManager() {
                             type="number"
                             step="0.1"
                             value={c.variation ?? 0}
+                            disabled={isBcpReadOnly}
                             onChange={(e) => handleVariationChange(origIdx, parseFloat(e.target.value) || 0)}
-                            className="w-20 px-2 py-1.5 border border-brand-border rounded-lg font-bold text-xs text-center text-brand-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky transition-all"
+                            className="w-20 px-2 py-1.5 border border-brand-border rounded-lg font-bold text-xs text-center text-brand-ink bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky transition-all disabled:opacity-70 disabled:cursor-not-allowed"
                           />
                           <span
                             className={`text-[11px] font-extrabold px-1.5 py-0.5 rounded inline-flex items-center gap-0.5 ${
@@ -649,13 +704,23 @@ export default function CerealesManager() {
                       </td>
 
                       <td className="py-3 px-4 text-center">
-                        <button
-                          onClick={() => handleDelete(c._id || c.id)}
-                          className="text-rose-600 hover:text-rose-800 hover:bg-rose-50 p-1.5 rounded-md transition-colors cursor-pointer inline-flex items-center justify-center"
-                          title="Eliminar esta cotización de la pizarra"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        {isBcpReadOnly ? (
+                          <a
+                            href="/admin/cereales/fuente"
+                            className="text-[11px] font-bold text-brand-primary hover:underline"
+                            title="Gestionado desde Consultar Bolsa de Bahía Blanca"
+                          >
+                            Ver fuente
+                          </a>
+                        ) : (
+                          <button
+                            onClick={() => handleDelete(c._id || c.id)}
+                            className="text-rose-600 hover:text-rose-800 hover:bg-rose-50 p-1.5 rounded-md transition-colors cursor-pointer inline-flex items-center justify-center"
+                            title="Eliminar esta cotización de la pizarra"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        )}
                       </td>
                     </tr>
                   );
@@ -711,39 +776,118 @@ export default function CerealesManager() {
                 </label>
               </div>
 
-              {/* Frecuencia de Actualización */}
+              {/* Programación: Por Intervalo (min/hs) o Diario a Horario Fijo */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-brand-deep mb-1">
-                    Frecuencia de Actualización
+                    Tipo de Programación
                   </label>
                   <select
-                    value={config.syncIntervalHours}
-                    onChange={(e) => setConfig({ ...config, syncIntervalHours: Number(e.target.value) })}
+                    value={config.syncMode || 'interval'}
+                    onChange={(e) => setConfig({ ...config, syncMode: e.target.value as 'interval' | 'daily' })}
                     className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
                   >
-                    <option value={2}>Cada 2 Horas</option>
-                    <option value={4}>Cada 4 Horas</option>
-                    <option value={6}>Cada 6 Horas (Recomendado - Apertura y Cierre)</option>
-                    <option value={12}>Cada 12 Horas</option>
-                    <option value={24}>Una vez al día (Cierre de Rueda 18:00 hs)</option>
+                    <option value="interval">Cada cierto tiempo (minutos / horas)</option>
+                    <option value="daily">Todos los días a un horario fijo</option>
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-brand-deep mb-1">
-                    Modo de Publicación
-                  </label>
-                  <select
-                    value={config.autoPublish ? 'auto' : 'assisted'}
-                    onChange={(e) => setConfig({ ...config, autoPublish: e.target.value === 'auto' })}
-                    className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                  >
-                    <option value="auto">Auto-publicar inmediatamente</option>
-                    <option value="assisted">Modo Asistido (Requiere aprobación previa)</option>
-                  </select>
-                </div>
+                {(config.syncMode || 'interval') === 'interval' ? (
+                  <div>
+                    <label className="block text-xs font-bold text-brand-deep mb-1">
+                      Frecuencia de Actualización
+                    </label>
+                    <select
+                      value={config.syncIntervalMinutes || config.syncIntervalHours * 60 || 60}
+                      onChange={(e) => {
+                        const mins = Number(e.target.value);
+                        setConfig({
+                          ...config,
+                          syncIntervalMinutes: mins,
+                          syncIntervalHours: Math.max(1, Math.round(mins / 60)),
+                        });
+                      }}
+                      className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                    >
+                      <option value={5}>Cada 5 minutos</option>
+                      <option value={10}>Cada 10 minutos</option>
+                      <option value={15}>Cada 15 minutos</option>
+                      <option value={30}>Cada 30 minutos</option>
+                      <option value={60}>Cada 1 hora</option>
+                      <option value={120}>Cada 2 horas</option>
+                      <option value={240}>Cada 4 horas</option>
+                      <option value={360}>Cada 6 horas</option>
+                      <option value={720}>Cada 12 horas</option>
+                    </select>
+                  </div>
+                ) : (
+                  <div>
+                    <label className="block text-xs font-bold text-brand-deep mb-1">
+                      Horario Diario (Hora Argentina)
+                    </label>
+                    <input
+                      type="time"
+                      value={config.syncScheduleTime || '18:30'}
+                      onChange={(e) => setConfig({ ...config, syncScheduleTime: e.target.value })}
+                      className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                    />
+                  </div>
+                )}
               </div>
+
+              {/* Franja horaria para modo intervalo */}
+              {(config.syncMode || 'interval') === 'interval' && (
+                <div className="p-3.5 bg-slate-50 rounded-xl border border-brand-border space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <label className="text-xs font-bold text-brand-deep">
+                      Franja Horaria de Actualización (Arg)
+                    </label>
+                    <select
+                      value={config.syncWindowEnabled ? 'window' : 'always'}
+                      onChange={(e) => setConfig({ ...config, syncWindowEnabled: e.target.value === 'window' })}
+                      className="px-3 py-1.5 border border-brand-border rounded-lg text-xs bg-white font-bold focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                    >
+                      <option value="always">Siempre (24 hs)</option>
+                      <option value="window">Solo entre determinadas horas</option>
+                    </select>
+                  </div>
+
+                  {config.syncWindowEnabled && (
+                    <div className="grid grid-cols-2 gap-3 pt-1">
+                      <div>
+                        <label className="block text-[11px] font-bold text-brand-slate mb-1">
+                          Desde las
+                        </label>
+                        <input
+                          type="time"
+                          value={config.syncWindowStart || '09:00'}
+                          onChange={(e) => setConfig({ ...config, syncWindowStart: e.target.value })}
+                          className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-white font-bold focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-bold text-brand-slate mb-1">
+                          Hasta las
+                        </label>
+                        <input
+                          type="time"
+                          value={config.syncWindowEnd || '19:00'}
+                          onChange={(e) => setConfig({ ...config, syncWindowEnd: e.target.value })}
+                          className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-white font-bold focus:outline-none focus:ring-2 focus:ring-brand-sky"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <p className="text-[11px] text-brand-slate bg-brand-wash/70 px-3 py-2 rounded-lg border border-brand-border/70">
+                {(config.syncMode || 'interval') === 'daily'
+                  ? `Se consultará y publicará automáticamente una vez al día a partir de las ${config.syncScheduleTime || '18:30'} hs.`
+                  : config.syncWindowEnabled
+                  ? `Se consultará y publicará automáticamente según la frecuencia elegida, únicamente entre las ${config.syncWindowStart || '09:00'} y las ${config.syncWindowEnd || '19:00'} hs.`
+                  : 'Se consultará y publicará automáticamente las 24 hs cada vez que se cumpla el intervalo elegido.'}
+              </p>
 
               {/* Selección de Fuentes Disponibles */}
               <div>
@@ -784,15 +928,12 @@ export default function CerealesManager() {
                 </div>
               </div>
 
-              {/* Token para Cron Externo */}
+              {/* Resumen de ejecución */}
               <div className="p-3 bg-slate-50 rounded-xl border border-brand-border text-[11px] space-y-1">
-                <span className="font-bold text-brand-deep block">Integración con Tareas Cron Externas (Opcional):</span>
+                <span className="font-bold text-brand-deep block">Última ejecución registrada:</span>
                 <p className="text-brand-slate">
-                  Puede activar actualizaciones automáticas mediante un cronjob o servicio externo invocando:
+                  {config.lastSyncMessage || 'Sin ejecuciones previas.'} ({lastSyncFormatted})
                 </p>
-                <code className="block bg-white p-2 rounded border border-brand-border text-[10px] font-mono text-brand-ink select-all">
-                  Sincronización automática deshabilitada hasta validar una fuente real.
-                </code>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-brand-border">
@@ -923,10 +1064,6 @@ export default function CerealesManager() {
                   className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
                 >
                   <option value="Cámara Arbitral de Bahía Blanca">Cámara Arbitral de Bahía Blanca (CACBB)</option>
-                  <option value="Cámara Arbitral de Rosario">Cámara Arbitral de Rosario (BCR)</option>
-                  <option value="Cámara Arbitral de Buenos Aires">Cámara Arbitral de Buenos Aires (CABC)</option>
-                  <option value="SIO-Granos">SIO-Granos (Secretaría de Bioeconomía)</option>
-                  <option value="Matba Rofex">Matba Rofex (Mercado a Término)</option>
                   <option value="Mesa de Granos Coop. Carhué">Mesa de Granos Coop. Carhué (Manual)</option>
                 </select>
               </div>

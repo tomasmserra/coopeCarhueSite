@@ -201,9 +201,15 @@ CREATE INDEX IF NOT EXISTS idx_secciones_active ON secciones(active);
 CREATE TABLE IF NOT EXISTS pizarra_config (
     id VARCHAR(64) PRIMARY KEY,
     "syncEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
-    "syncIntervalHours" INTEGER NOT NULL DEFAULT 6,
-    "autoPublish" BOOLEAN NOT NULL DEFAULT FALSE,
-    "selectedSources" JSONB NOT NULL DEFAULT '["CAC Bahía Blanca", "BCR Rosario", "CABC Buenos Aires"]'::jsonb,
+    "syncMode" VARCHAR(20) NOT NULL DEFAULT 'interval',
+    "syncIntervalHours" INTEGER NOT NULL DEFAULT 1,
+    "syncIntervalMinutes" INTEGER NOT NULL DEFAULT 60,
+    "syncScheduleTime" VARCHAR(5) NOT NULL DEFAULT '18:30',
+    "syncWindowEnabled" BOOLEAN NOT NULL DEFAULT FALSE,
+    "syncWindowStart" VARCHAR(5) NOT NULL DEFAULT '09:00',
+    "syncWindowEnd" VARCHAR(5) NOT NULL DEFAULT '19:00',
+    "autoPublish" BOOLEAN NOT NULL DEFAULT TRUE,
+    "selectedSources" JSONB NOT NULL DEFAULT '["CAC Bahía Blanca"]'::jsonb,
     "defaultDestination" VARCHAR(100) NOT NULL DEFAULT 'Bahía Blanca',
     "lastSyncAt" TIMESTAMP WITH TIME ZONE,
     "lastSyncStatus" VARCHAR(30) NOT NULL DEFAULT 'idle' CHECK ("lastSyncStatus" IN ('idle', 'success', 'warning', 'error')),
@@ -214,8 +220,15 @@ CREATE TABLE IF NOT EXISTS pizarra_config (
     "updatedAt" TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO pizarra_config (id, "syncEnabled", "syncIntervalHours", "autoPublish", "lastSyncStatus", "lastSyncMessage")
-VALUES ('pizarra_settings', FALSE, 6, FALSE, 'idle', 'Carga manual')
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncScheduleTime" VARCHAR(5) NOT NULL DEFAULT '18:30';
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncIntervalMinutes" INTEGER NOT NULL DEFAULT 60;
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncMode" VARCHAR(20) NOT NULL DEFAULT 'interval';
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncWindowEnabled" BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncWindowStart" VARCHAR(5) NOT NULL DEFAULT '09:00';
+ALTER TABLE pizarra_config ADD COLUMN IF NOT EXISTS "syncWindowEnd" VARCHAR(5) NOT NULL DEFAULT '19:00';
+
+INSERT INTO pizarra_config (id, "syncEnabled", "syncMode", "syncIntervalHours", "syncIntervalMinutes", "syncScheduleTime", "autoPublish", "lastSyncStatus", "lastSyncMessage")
+VALUES ('pizarra_settings', FALSE, 'interval', 1, 60, '18:30', TRUE, 'idle', 'Carga manual')
 ON CONFLICT (id) DO NOTHING;
 
 

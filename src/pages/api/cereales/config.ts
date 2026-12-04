@@ -32,24 +32,47 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   try {
+    await getPizarraConfig();
     const body = await request.json();
-    if (body.syncEnabled || body.autoPublish) return new Response(JSON.stringify({ error: 'La sincronización automática no está disponible hasta validar una fuente real.' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
     const {
       syncEnabled,
-      syncIntervalHours,
-      autoPublish,
+      syncMode,
+      syncIntervalMinutes,
+      syncScheduleTime,
+      syncWindowEnabled,
+      syncWindowStart,
+      syncWindowEnd,
       selectedSources,
-      defaultDestination,
     } = body;
+
+    const validSourceIds = new Set(OFFICIAL_SOURCES.map((s) => s.id));
+    const filteredSources = Array.isArray(selectedSources)
+      ? selectedSources.filter((s) => typeof s === 'string' && validSourceIds.has(s))
+      : [];
+    const finalSources = filteredSources.length > 0 ? filteredSources : ['CAC Bahía Blanca'];
+
+    const mode = syncMode === 'daily' ? 'daily' : 'interval';
+    const intervalMinutes = Math.min(1440, Math.max(1, Number(syncIntervalMinutes) || 60));
+    const intervalHours = Math.max(1, Math.round(intervalMinutes / 60));
+    const timeRegex = /^([01]\d|2[0-3]):[0-5]\d$/;
+    const scheduleTime = typeof syncScheduleTime === 'string' && timeRegex.test(syncScheduleTime) ? syncScheduleTime : '18:30';
+    const windowStart = typeof syncWindowStart === 'string' && timeRegex.test(syncWindowStart) ? syncWindowStart : '09:00';
+    const windowEnd = typeof syncWindowEnd === 'string' && timeRegex.test(syncWindowEnd) ? syncWindowEnd : '19:00';
 
     const updated = await PizarraConfig.findByIdAndUpdate(
       'pizarra_settings',
       {
         syncEnabled: Boolean(syncEnabled),
-        syncIntervalHours: Number(syncIntervalHours) || 6,
-        autoPublish: Boolean(autoPublish),
-        selectedSources: Array.isArray(selectedSources) ? selectedSources : ['CAC Bahía Blanca', 'BCR Rosario'],
-        defaultDestination: defaultDestination || 'Bahía Blanca',
+        syncMode: mode,
+        syncIntervalMinutes: intervalMinutes,
+        syncIntervalHours: intervalHours,
+        syncScheduleTime: scheduleTime,
+        syncWindowEnabled: Boolean(syncWindowEnabled),
+        syncWindowStart: windowStart,
+        syncWindowEnd: windowEnd,
+        autoPublish: true,
+        selectedSources: finalSources,
+        defaultDestination: 'Bahía Blanca',
         updatedAt: new Date(),
       },
       { new: true }

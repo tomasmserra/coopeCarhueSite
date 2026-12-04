@@ -4,7 +4,13 @@ export interface IPizarraConfig {
   id?: string;
   _id?: string;
   syncEnabled: boolean;
+  syncMode?: 'interval' | 'daily';
   syncIntervalHours: number;
+  syncIntervalMinutes?: number;
+  syncScheduleTime?: string;
+  syncWindowEnabled?: boolean;
+  syncWindowStart?: string;
+  syncWindowEnd?: string;
   autoPublish: boolean;
   selectedSources: string[];
   defaultDestination: string;
