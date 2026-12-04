@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import Accordion from '@/components/public/Accordion.astro';
 import { getCerealesData, getBahiaPublicada } from '@/lib/data';
 
@@ -530,7 +531,7 @@ const structuredData = [faqSchema, datasetSchema];
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
-          <img
+          <ImageZoom
             src="/assets/secciones/silos/descarga-camion-planta.jpg"
             alt="Descarga de camión en planta de silos de la Cooperativa de Carhué"
             class="w-full h-48 object-cover"
@@ -546,7 +547,7 @@ const structuredData = [faqSchema, datasetSchema];
         </figure>
 
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
-          <img
+          <ImageZoom
             src="/assets/secciones/silos/extractoras-silobolsa.jpg"
             alt="Servicio de extractoras de cereal en silobolsa"
             class="w-full h-48 object-cover"
@@ -562,7 +563,7 @@ const structuredData = [faqSchema, datasetSchema];
         </figure>
 
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
-          <img
+          <ImageZoom
             src="/assets/secciones/silos/reciclado-silobolsas.jpg"
             alt="Programa de reciclado de silobolsas y sustentabilidad"
             class="w-full h-48 object-cover"
@@ -608,7 +609,7 @@ const structuredData = [faqSchema, datasetSchema];
     <!-- Promoción Especial F1 & Canje de Granos -->
     <div class="bg-gradient-to-r from-brand-deep via-brand-primary to-brand-deep text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="flex flex-col sm:flex-row items-center gap-6">
-        <img
+        <ImageZoom
           src="/assets/secciones/silos/canje-cereal-f1.jpg"
           alt="Promoción Gran Premio de F1 en Brasil con Plan Canje Cereal y Semillas ACA"
           class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-sky/40 shadow-md shrink-0"

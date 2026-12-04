@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  width?: number | string;
+  height?: number | string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'sync' | 'auto';
+  caption?: string;
+}
+
+const {
+  src,
+  alt,
+  class: imgClass = '',
+  width,
+  height,
+  loading = 'lazy',
+  decoding = 'async',
+  caption,
+} = Astro.props;
+
+const zoomId = `zoom-${crypto.randomUUID().slice(0, 8)}`;
+---
+
+<div class="relative">
+  <input
+    type="checkbox"
+    id={zoomId}
+    class="peer sr-only"
+    aria-label={`Ampliar imagen: ${alt}`}
+  />
+  <label for={zoomId} class="block cursor-zoom-in group/zoom relative">
+    <img
+      src={src}
+      alt={alt}
+      class={imgClass}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+    />
+    <span
+      class="pointer-events-none absolute bottom-2 right-2 bg-brand-deep/85 text-brand-white text-[10px] font-bold px-2 py-1 rounded-md opacity-0 group-hover/zoom:opacity-100 transition-opacity inline-flex items-center gap-1 shadow-sm"
+      aria-hidden="true"
+    >
+      <Icon name="search" class="w-3 h-3" />
+      <span>Ampliar</span>
+    </span>
+  </label>
+
+  <div
+    class="hidden peer-checked:flex fixed inset-0 z-50 items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-label={alt}
+  >
+    <label
+      for={zoomId}
+      class="absolute inset-0 cursor-zoom-out"
+      aria-label="Cerrar imagen ampliada"
+    ></label>
+    <div class="relative z-10 max-w-5xl max-h-[92vh] flex flex-col items-center gap-3">
+      <label
+        for={zoomId}
+        class="self-end cursor-pointer bg-brand-white text-brand-deep hover:bg-brand-pale font-extrabold text-xs uppercase tracking-wider px-3.5 py-2 rounded-lg shadow-lg inline-flex items-center gap-1.5 transition-colors"
+      >
+        <span>Cerrar</span>
+        <span aria-hidden="true">×</span>
+      </label>
+      <img
+        src={src}
+        alt={alt}
+        class="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-xl shadow-2xl border border-white/15 bg-brand-white"
+        loading="lazy"
+        decoding="async"
+      />
+      {(caption || alt) && (
+        <p class="text-xs sm:text-sm text-brand-white/95 text-center max-w-2xl bg-black/60 px-4 py-2 rounded-lg">
+          {caption || alt}
+        </p>
+      )}
+    </div>
+  </div>
+</div>

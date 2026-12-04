@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import Accordion from '@/components/public/Accordion.astro';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 
@@ -147,7 +148,7 @@ const faqInstitucional = [
       <div class="lg:col-span-5 space-y-4">
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/institucional/fundadores-sede-historica.png"
               alt="Fotografía histórica de los fundadores y primera sede social de la Cooperativa en Casa Candina"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -167,7 +168,7 @@ const faqInstitucional = [
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/institucional/acta-convocatoria-1946.jpg"
               alt="Facsímil del acta de convocatoria original a la asamblea del 26 de octubre de 1946 en la Sociedad Italiana"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -204,7 +205,7 @@ const faqInstitucional = [
       <!-- Fotografía Oficial del Consejo de Administración 2026 -->
       <figure class="mb-8 overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
         <div class="overflow-hidden aspect-21/9 bg-brand-wash dark:bg-brand-dark-bg">
-          <img
+          <ImageZoom
             src="/assets/institucional/consejo-administracion-2026.jpg"
             alt="Fotografía oficial del Consejo de Administración de la Cooperativa de Carhué · Período 2026"
             class="w-full h-full object-cover"

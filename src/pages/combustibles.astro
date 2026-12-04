@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('combustibles');
@@ -178,7 +179,7 @@ const ventajas = [
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/combustibles/combustibles-planta.jpg"
               alt="Planta distribuidora y tanques de almacenamiento de combustible PUMA en Carhué"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -201,7 +202,7 @@ const ventajas = [
 
         <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/combustibles/camion-reparto-campo.jpg"
               alt="Camión cisterna de la Cooperativa realizando entrega bonificada de combustible directamente en el campo"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { guardarConsulta } from '@/lib/consultas';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getRematesData } from '@/lib/data';
@@ -589,7 +590,7 @@ if (Astro.request.method === 'POST') {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/hacienda/remate-corrales-01.png"
               alt="Corrales de concentración y clasificación en el Predio Ferial Carhué"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -609,7 +610,7 @@ if (Astro.request.method === 'POST') {
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/hacienda/remate-tribuna-03.png"
               alt="Tribuna techada de compradores y remitentes en remate feria presencial"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -629,7 +630,7 @@ if (Astro.request.method === 'POST') {
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/hacienda/remate-pista-04.png"
               alt="Pista central de subastas y martillo en plena actividad en Carhué"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { guardarConsulta } from '@/lib/consultas';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
 import { getInsumosData } from '@/lib/data';
@@ -355,7 +356,7 @@ if (Astro.request.method === 'POST') {
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/insumos/deposito-insumos.jpg"
               alt="Depósito central de insumos agrícolas y fertilizantes en Carhué"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -375,7 +376,7 @@ if (Astro.request.method === 'POST') {
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/insumos/fitosanitarios-stock.jpg"
               alt="Almacén de fitosanitarios y agroquímicos fiscalizados en depósito cooperativo"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -395,7 +396,7 @@ if (Astro.request.method === 'POST') {
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/insumos/siembras-conjuntas.jpg"
               alt="Convenio de siembras conjuntas y asesoramiento agronómico en lote"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -415,7 +416,7 @@ if (Astro.request.method === 'POST') {
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
-            <img
+            <ImageZoom
               src="/assets/secciones/insumos/tractor-asesoramiento.png"
               alt="Ingenieros agrónomos de la Cooperativa brindando asistencia técnica y monitoreo a campo"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
