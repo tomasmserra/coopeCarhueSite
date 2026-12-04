@@ -266,7 +266,7 @@ const faqInstitucional = [
             <!-- Galería de Consejos Anteriores -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
-                <img
+                <ImageZoom
                   src="/assets/institucional/consejo-administracion-2022.png"
                   alt="Consejo de Administración Período 2022"
                   class="w-full h-36 object-cover"
@@ -281,7 +281,7 @@ const faqInstitucional = [
               </figure>
 
               <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
-                <img
+                <ImageZoom
                   src="/assets/institucional/consejo-administracion-2021.jpg"
                   alt="Consejo de Administración Período 2021"
                   class="w-full h-36 object-cover"
@@ -296,7 +296,7 @@ const faqInstitucional = [
               </figure>
 
               <figure class="overflow-hidden rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
-                <img
+                <ImageZoom
                   src="/assets/institucional/consejo-administracion-2020.png"
                   alt="Consejo de Administración Período 2020"
                   class="w-full h-36 object-cover"
@@ -335,42 +335,78 @@ const faqInstitucional = [
       </div>
     </section>
 
-    <!-- Grupo de Damas y Juventud Agraria -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-8" aria-label="Grupos sociales y formativos">
-      
-      <!-- Grupo de Damas -->
-      <div id="damas" class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+    <!-- Grupo de Damas Cooperativistas (Sección Completa) -->
+    <section id="damas" aria-labelledby="damas-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-10 shadow-xs space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
             PARTICIPACIÓN SOCIAL · DESDE SEPTIEMBRE DE 1989
           </span>
-          <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3 tracking-tight">
+          <h2 id="damas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
             Grupo de Damas Cooperativistas
-          </h3>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
             Iniciado en septiembre de 1989 por iniciativa de mujeres rurales vinculadas al quehacer agropecuario e invitadas por el Consejo de Administración. Tras intercambios con el grupo Hogar Rural de Puán, formalizó su primera comisión el 14 de diciembre de 1989 presidida por Lía S. de Baratcabal. Actualmente presidido por Hilda B. de Rodriguez, impulsa cursos de capacitación familiar, salud comunitaria y apoyo solidario permanente.
           </p>
-          <ul class="space-y-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold mb-6">
+
+          <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold pt-1">
             <li class="flex items-center gap-2">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Acciones solidarias y colaboración en balances anuales</span>
+              <span>Acciones solidarias</span>
             </li>
             <li class="flex items-center gap-2">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Talleres de capacitación y prevención en salud</span>
+              <span>Talleres y salud</span>
             </li>
             <li class="flex items-center gap-2">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Integración en redes de mujeres cooperativistas</span>
+              <span>Redes cooperativistas</span>
             </li>
           </ul>
 
-          <!-- Video Histórico Grupo de Damas -->
-          <div class="mb-5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-2">
+          <!-- Comisión Vigente Completa -->
+          <div class="bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-5 space-y-4">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
+              Comisión Vigente · Integrantes
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-brand-slate dark:text-brand-dark-muted">
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Presidenta:</strong> Hilda B. de Rodriguez</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidenta:</strong> Graciela C. de Vercellino</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Mónica B. de Montenegro</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora G. de Tirolo</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Olga A. de Hiriart</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Elida M. de Blengio</p>
+            </div>
+            <div class="pt-2 border-t border-brand-border/60 dark:border-brand-dark-border/60 text-xs text-brand-slate dark:text-brand-dark-muted space-y-2">
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Manuela A. de Sewald · Carmen D. de Moscardi · Julia U. de Neubauer · Alicia P. de Gérez</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text">Colaboradoras:</strong> Marcela R. de Kriger · Alicia N. de Rolandi · Elsa N. de Inchauspe · Cecilia K. de Vitagliano · Maria del Carmen K. de Roth · Estefanía Roth · Stella G. de Barreiro · Florinda G. de Roth · Zulma K. de Inchauspe · Dora C. de Bauser · Ester G. de Gardes · Patricia C. de Baratcabal</p>
+            </div>
+          </div>
+
+          <!-- Primera Comisión Histórica (14/12/1989) -->
+          <details class="group/damas bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-4 text-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-bold text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
+              <span>Ver Primera Comisión Histórica (14/12/1989)</span>
+              <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/damas:rotate-180 text-brand-primary dark:text-brand-sky" />
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-brand-slate dark:text-brand-dark-muted">
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Presidente:</strong> Lía S. de Baratcabal</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidente:</strong> Mónica Borzi de Montenegro</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Hilda Bauser de Rodriguez</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora Garcia de Tirolo</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Ester Paladino de Borzi</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Olga Penna</li>
+              <li class="sm:col-span-2"><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Alicia Neubauer de Rolandi, Paqui Guereño, Agustina Guereño</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-brand-wash dark:bg-brand-dark-bg/60 p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block">
               Video Histórico · Grupo de Damas
             </span>
-            <div class="aspect-video w-full overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+            <div class="aspect-video w-full overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-bg">
               <iframe
                 src="https://www.youtube.com/embed/Y18fXXQVcbk?rel=0"
                 title="Grupo de Damas - Video histórico"
@@ -382,117 +418,104 @@ const faqInstitucional = [
             </div>
           </div>
 
-          <!-- Primera Comisión Histórica (14/12/1989) -->
-          <details class="group/damas mb-4 bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-3.5 text-xs">
-            <summary class="flex items-center justify-between cursor-pointer font-bold text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
-              <span>Primera Comisión Histórica (14/12/1989)</span>
-              <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/damas:rotate-180 text-brand-primary dark:text-brand-sky" />
-            </summary>
-            <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border space-y-1 text-brand-slate dark:text-brand-dark-muted">
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Presidente:</strong> Lía S. de Baratcabal</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidente:</strong> Mónica Borzi de Montenegro</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Hilda Bauser de Rodriguez</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora Garcia de Tirolo</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Ester Paladino de Borzi</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Olga Penna</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Alicia Neubauer de Rolandi, Paqui Guereño, Agustina Guereño</li>
-            </ul>
-          </details>
-        </div>
-        <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border">
-          <a
-            href="/contacto"
-            class="text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"
-          >
-            <span>Sumarse al Grupo de Damas</span>
-            <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </a>
+          <div class="pt-1">
+            <a
+              href="/contacto"
+              class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+            >
+              <span>Sumarse al Grupo de Damas</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Juventud Agraria -->
-      <div id="juventud" class="interactive-card group bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-8 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+    <!-- Juventud Agraria Cooperativista "Siempre Adelante" (Sección Completa) -->
+    <section id="juventud" aria-labelledby="juventud-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-10 shadow-xs space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
             NUEVAS GENERACIONES · FUNDADA EL 2 DE ABRIL DE 1951
           </span>
-          <h3 class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-3 tracking-tight">
-            Juventud Agraria Cooperativista
-          </h3>
+          <h2 id="juventud-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
+            Juventud Agraria Cooperativista “Siempre Adelante”
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Convocada el 2 de abril de 1951 con la presencia del Consejo Central de Juventudes de A.C.A. (Dora Erripa y Pablo Olleta) y bautizada “Siempre Adelante” por moción de Nélida Borrego, constituyó su primera comisión el 7 de abril eligiendo como primer presidente a Antonio Cricco y asesor al gerente José Antonio Ferzola.
+          </p>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
+            Inauguró en 1952 la Biblioteca “Juan José Echave”, impulsó El Hogar Agrícola y la Escuela Cooperativa Móvil (1965), y se reactivó en 1986 por iniciativa de Oscar Rodríguez. En 2012 participó del Encuentro Nacional de Juventudes en La Falda, Córdoba (Andrés Kriger, Agustín Stieb y Estefanía Roth).
+          </p>
 
-          <!-- Foto destacada Juventud -->
-          <div class="mb-4 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg aspect-16/9">
-            <img
+          <details class="group/juv bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-4 text-xs">
+            <summary class="flex items-center justify-between cursor-pointer font-bold text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
+              <span>Representantes en el Consejo Central de Juventudes</span>
+              <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/juv:rotate-180 text-brand-primary dark:text-brand-sky" />
+            </summary>
+            <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border space-y-1 text-brand-slate dark:text-brand-dark-muted">
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Antonio Cricco:</strong> Vocal Suplente (1954 a 1956)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Alberto Rantucho:</strong> Vocal Suplente (1973 a 1975) y Síndico Suplente (1978 a 1979)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Oscar Rodriguez:</strong> Vocal Suplente (1979 a 1981) y Síndico Suplente (1981 a 1982)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Néstor Castaldi:</strong> Vocal Suplente (1988 a 1989)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text">Gabriel Barreiro:</strong> Vocal Suplente (1992 a 1994)</li>
+            </ul>
+          </details>
+
+          <div class="pt-1">
+            <a
+              href="/contacto"
+              class="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
+            >
+              <span>Participar en Juventud Agraria</span>
+              <Icon name="arrow-right" class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3">
+          <div class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-wash dark:bg-brand-dark-bg">
+            <ImageZoom
               src="/assets/juventud/encuentro-nacional-juventudes.png"
               alt="Encuentro Nacional de Juventudes de la Asociación de Cooperativas Argentinas"
-              class="w-full h-full object-cover"
+              class="w-full h-56 object-cover"
               width="600"
               height="338"
               loading="lazy"
               decoding="async"
             />
           </div>
-
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
-            Fundada el 2 de abril de 1951, constituyendo su primera comisión el 7 de abril con la presencia del Consejo Central de Juventudes de A.C.A. y eligiendo como primer presidente a Antonio Cricco. Tras décadas de labor cultural, bibliotecas rurales y cursos contables, se reactivó formalmente en 1986 por iniciativa de Oscar Rodríguez. Hoy es el semillero de formación dirigencial para los jóvenes del distrito.
-          </p>
-          <ul class="space-y-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold mb-6">
-            <li class="flex items-center gap-2">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Formación dirigencial junto a A.C.A. Jóvenes</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Campañas solidarias para el Hospital San Martín y Garrahan</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span>Participación en Plenarios y Encuentros Nacionales</span>
-            </li>
-          </ul>
-
-          <!-- Mini Galería Reuniones de Juventud -->
-          <div class="grid grid-cols-3 gap-2 mb-6">
-            <img
+          <div class="grid grid-cols-3 gap-2">
+            <ImageZoom
               src="/assets/juventud/juventud-reunion-01.jpg"
               alt="Reunión de la Juventud Agraria en la sede cooperativa"
-              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              class="w-full h-24 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
               width="150"
-              height="80"
+              height="96"
               loading="lazy"
               decoding="async"
             />
-            <img
+            <ImageZoom
               src="/assets/juventud/juventud-reunion-02.jpg"
               alt="Taller de capacitación y debate de jóvenes cooperativistas"
-              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              class="w-full h-24 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
               width="150"
-              height="80"
+              height="96"
               loading="lazy"
               decoding="async"
             />
-            <img
+            <ImageZoom
               src="/assets/juventud/juventud-reunion-03.jpg"
               alt="Actividades comunitarias de la Juventud Agraria de Carhué"
-              class="w-full h-20 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
+              class="w-full h-24 object-cover rounded-lg border border-brand-border dark:border-brand-dark-border"
               width="150"
-              height="80"
+              height="96"
               loading="lazy"
               decoding="async"
             />
           </div>
         </div>
-        <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border">
-          <a
-            href="/contacto"
-            class="text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"
-          >
-            <span>Participar en Juventud Agraria</span>
-            <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </a>
-        </div>
       </div>
-
     </section>
 
     <!-- Sección de Balances y Memorias Institucionales -->
