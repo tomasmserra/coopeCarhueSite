@@ -3,6 +3,7 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('avalian');
@@ -10,32 +11,32 @@ const seccion = await getSeccionData('avalian');
 const pilares = [
   {
     title: 'Más de 45 Años Cuidando la Salud',
-    desc: 'Empresa de medicina prepaga de origen solidario, comprometida con brindar cobertura médica de primer nivel en cada rincón de la Argentina.',
+    desc: 'Empresa de medicina prepaga comprometida con el bienestar y la salud, brindando cobertura médica de primer nivel en cada rincón del país.',
     icon: 'heart',
   },
   {
     title: 'Parte del Grupo Asociativo ACA',
-    desc: 'Integrada por la Asociación de Cooperativas Argentinas (A.C.A.), el Grupo Asegurador La Segunda, Coovaeco Turismo y Fundación Nodos.',
+    desc: 'Integrada por la Asociación de Cooperativas Argentinas (ACA), el Grupo Asegurador La Segunda, Coovaeco Turismo y Fundación Nodos.',
     icon: 'shield',
   },
   {
-    title: 'Cartilla Médica & Centros de Alta Complejidad',
-    desc: 'Convenios directos con las principales clínicas, sanatorios y centros de diagnóstico del país, garantizando atención sin demoras.',
+    title: 'Valores Cooperativos',
+    desc: 'Nuestro origen cooperativo nos define: los asociados, antes que asociados, son personas que merecen un trato integral, dedicado, personal y de calidad.',
     icon: 'check',
   },
   {
-    title: 'Telemedicina & Gestión Digital 24/7',
-    desc: 'Consultas médicas online desde el teléfono o computadora, credencial digital en el celular y autorizaciones ágiles por aplicación móvil.',
+    title: 'La Salud por Delante',
+    desc: 'Comprendemos que su salud está por delante de cualquier circunstancia. Protegerlos y acompañarlos siempre es nuestra razón de ser.',
     icon: 'user',
   },
   {
-    title: 'Amplia Red de Farmacias Adheridas',
-    desc: 'Descuentos preferenciales en medicamentos recetados en farmacias de Carhué, la región y en todo el territorio nacional.',
+    title: 'Calidez y Eficiencia en el Servicio',
+    desc: 'El sentido de pertenencia y la convicción diaria de quienes forman parte de Avalian motivan la eficiencia de nuestro servicio y la calidez en la atención.',
     icon: 'check',
   },
   {
     title: 'Atención Personalizada en Nuestra Sede',
-    desc: 'Asesoramiento presencial y directo en la Cooperativa para altas de planes individuales, familiares y corporativos para empresas del agro.',
+    desc: 'Estamos evolucionando para estar más cerca: asesoramiento presencial y directo en San Martín Nº 1000, Carhué.',
     icon: 'user',
   },
 ];
@@ -93,7 +94,7 @@ const pilares = [
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
           FOLLETO Y PROMOCIÓN VIGENTE
         </span>
-        <img
+        <ImageZoom
           src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
@@ -153,7 +154,7 @@ const pilares = [
     <section aria-labelledby="cobertura-avalian-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
-          <img
+          <ImageZoom
             src="/assets/secciones/avalian/avalian-cobertura.jpg"
             alt="Cobertura médica integral y medicina prepaga Avalian en la Cooperativa de Carhué"
             class="w-full h-auto object-cover rounded-xl"
@@ -169,28 +170,28 @@ const pilares = [
             SALUD Y BIENESTAR FAMILIAR
           </span>
           <h2 id="cobertura-avalian-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Planes de Cobertura Médica con Valores Cooperativos
+            Cobertura Médica de Primer Nivel en Todo el País
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Planes pensados para cada etapa de la vida: individuales, grupos familiares y corporativos para empresas agropecuarias. Atención médica personalizada, amplia cartilla de profesionales y la tranquilidad del grupo solidario más importante del país.
+            Acompañarte siempre y en todo momento. Nuestro sentido de pertenencia y convicción diaria motivan la eficiencia del servicio y la calidez en la atención, evolucionando para estar más cerca y cuidarnos para lo que viene.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Internación al 100% en sanatorios y centros de alta complejidad sin copagos ocultos.</span>
+              <span>Más de 45 años brindando cobertura médica en cada rincón del país.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Consultas médicas virtuales por videollamada las 24 hs a través de la App Avalian.</span>
+              <span>Respaldo de ACA, La Segunda, Coovaeco Turismo y Fundación Nodos.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Descuentos del 40% al 70% en farmacias adheridas de Carhué y cobertura nacional.</span>
+              <span>Trato integral, dedicado, personal y de calidad para cada asociado.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Planes corporativos con deducción directa en cuenta corriente para productores socios.</span>
+              <span>Atención presencial en San Martín Nº 1000, Carhué (Int. 112).</span>
             </div>
           </div>
         </div>
@@ -213,15 +214,21 @@ const pilares = [
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
+          <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
             <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Asesores Oficiales</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Carlos Enrique Sagasti / Gisela Bagnasco'}</span>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Carlos Enrique Sagasti:</strong> <a href="mailto:cagla@lasegunda.com.ar" class="underline">cagla@lasegunda.com.ar</a>
+            </div>
+            <div class="text-brand-slate dark:text-brand-dark-muted">
+              <strong class="text-brand-deep dark:text-brand-white">Gisela Bagnasco:</strong> <a href="mailto:seguros-acasaludcoop@invertel.com.ar" class="underline">seguros-acasaludcoop@invertel.com.ar</a>
+            </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos & Dirección</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '112'}</span>
             {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Celular: {seccion.whatsapp}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">San Martín Nº 1000, Carhué</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
