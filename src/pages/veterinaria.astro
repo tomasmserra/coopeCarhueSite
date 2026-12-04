@@ -3,39 +3,40 @@ export const prerender = true;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
+import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
 
 const seccion = await getSeccionData('veterinaria');
 
 const servicios = [
   {
-    title: 'Sanidad & Biológicos para Grandes Animales',
-    desc: 'Vacunas antiaftosa, carbunclo bacteridiano, enfermedades reproductivas, complejo respiratorio bovino, queratoconjuntivitis y clostridiales.',
+    title: 'Vacunas & Antiparasitarios',
+    desc: 'Línea de vacunas y antiparasitarios para el cuidado sanitario de bovinos, equinos y porcinos.',
     icon: 'veterinary',
   },
   {
-    title: 'Antiparasitarios & Terapéuticos Específicos',
-    desc: 'Ivermectinas, doramectinas, antiparasitarios orales e inyectables, antibióticos de amplio espectro, antiinflamatorios y cicatrizantes.',
+    title: 'Antibióticos & Terapéuticos',
+    desc: 'Antibióticos y productos veterinarios para prevención y tratamiento en rodeos.',
     icon: 'check',
   },
   {
-    title: 'Minerales, Vitaminas & Nutrición para Feed-Lot',
-    desc: 'Cobre, zinc, selenio inyectable, núcleos vitamínicos-minerales, sales con monensina, premezclas para corral y bloques de lamido.',
+    title: 'Minerales & Vitaminas',
+    desc: 'Suplementos minerales y vitamínicos orientados a mejorar el estado y rendimiento animal.',
     icon: 'shield',
   },
   {
-    title: 'Reparto de Alimentos Balanceados a Campo',
-    desc: 'Distribución programada de alimentos balanceados para terneros, recría y vacas lecheras con logística directa hasta el establecimiento.',
+    title: 'Productos para Feed-Lot',
+    desc: 'Insumos y soluciones específicas para establecimientos de engorde a corral y suplementación.',
     icon: 'cattle',
   },
   {
-    title: 'Línea Completa para Pequeños Animales & Mascotas',
-    desc: 'Alimentos balanceados premium, pipetas antipulgas y garrapatas, antiparasitarios internos, collares, champúes y accesorios para caninos y felinos.',
+    title: 'Pequeños Animales & Accesorios',
+    desc: 'Amplia línea de productos, alimentos y accesorios para pequeños animales y mascotas.',
     icon: 'heart',
   },
   {
-    title: 'Asesoramiento Clínico & Sanitario Matriculado',
-    desc: 'Acompañamiento personalizado en manga para diseño de calendarios sanitarios anuales y diagnóstico de mermas reproductivas.',
+    title: 'Asesoramiento del Médico Veterinario',
+    desc: 'Atención profesional y orientación técnica en sanidad y manejo del rodeo.',
     icon: 'user',
   },
 ];
@@ -43,7 +44,7 @@ const servicios = [
 
 <BaseLayout
   title="Veterinaria & Sanidad Animal · Cooperativa de Carhué"
-  description="Asesoramiento profesional por Médico Veterinario, fármacos para bovinos, equinos y porcinos, nutrición a corral, reparto de balanceados y línea de mascotas."
+  description="Asesoramiento del Médico Veterinario y productos para bovinos, equinos y porcinos (vacunas, antiparasitarios, antibióticos, minerales, vitaminas y feed-lot), además de pequeños animales."
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Veterinaria & Sanidad', href: '/veterinaria' },
@@ -63,7 +64,7 @@ const servicios = [
         Veterinaria & Sanidad Animal
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Comprometidos con el bienestar y la productividad del rodeo: asesoramiento técnico veterinario profesional, medicamentos biológicos y soluciones para la ganadería de cría, invernada y feed-lot.
+        Además del asesoramiento del Médico Veterinario, comercializamos productos para bovinos, equinos y porcinos, junto a una amplia línea de productos y accesorios para pequeños animales.
       </p>
     </div>
   </div>
@@ -112,7 +113,7 @@ const servicios = [
           Asesoramiento Veterinario Especializado
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Protegé el índice de preñez y la ganancia diaria de peso vivo de tus terneros con planes sanitarios rigurosos y productos de laboratorios líderes con respaldo oficial.
+          Comercializamos vacunas, antiparasitarios, antibióticos, minerales, vitaminas y productos para feed-lot con el acompañamiento profesional de nuestro Médico Veterinario.
         </p>
       </div>
       <a
@@ -153,7 +154,7 @@ const servicios = [
     <section aria-labelledby="plan-sanitario-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
-          <img
+          <ImageZoom
             src="/assets/secciones/veterinaria/sanidad-animal-bovinos.png"
             alt="Manejo Sanitario de Rodeos Bovinos y Prevención Clínica en Carhué"
             class="w-full h-auto object-cover rounded-xl"
@@ -166,31 +167,31 @@ const servicios = [
 
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            MANEJO SANITARIO PREVENTIVO
+            CALENDARIO DE REFERENCIA
           </span>
           <h2 id="plan-sanitario-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Planes Sanitarios a Medida de Cada Rodeo
+            Manejo Sanitario por Categoría
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Nuestro servicio veterinario diseña calendarios de inmunización y control parasitario adaptados a la receptividad forrajera de cada establecimiento de Adolfo Alsina, minimizando pérdidas perinatales y asegurando altas tasas de destete.
+            Cuadro orientativo de manejo sanitario anual para rodeos bovinos (vacas, toros, vaquillonas, terneros y novillos), disponible para consultar junto al asesoramiento de nuestra sección Veterinaria.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Control serológico de brucelosis y raspaje de toros (Tricomoniasis y Campylobacteriosis).</span>
+              <span>Productos para bovinos, equinos y porcinos.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Plan de vacunación anticlostridial, carbunclo y respiratoria en terneros de destete.</span>
+              <span>Vacunas, antiparasitarios, antibióticos, minerales y vitaminas.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Monitoreo coprológico (HPG) para dosificación racional de antiparasitarios.</span>
+              <span>Línea específica de productos para feed-lot.</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Recetas oficiales y archivo de trazabilidad exigido por SENASA.</span>
+              <span>Productos y accesorios para pequeños animales.</span>
             </div>
           </div>
         </div>
@@ -208,7 +209,7 @@ const servicios = [
             Atención Profesional de la Sección Veterinaria
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Consulte por recetas agronómicas y veterinarias oficiales, certificados sanitarios para traslados y cotizaciones de fármacos en cuenta corriente.
+            Comunicate con nuestra sección Veterinaria para consultar disponibilidad de productos y asesoramiento profesional.
           </p>
         </div>
 
