@@ -12,3 +12,14 @@ test('el permiso individual solo autoriza la sección asignada', () => {
 test('el permiso anterior de secciones conserva acceso a las secciones reconocidas', () => {
   for (const s of SECCIONES_EDITABLES) assert.equal(puedeEditarSeccion(['secciones'], s.slug), true);
 });
+
+import { puedeEditarCatalogo } from '../src/lib/secciones-permisos';
+
+test('el permiso anterior de catálogo no habilita otros contenidos de Insumos', () => {
+  assert.equal(puedeEditarCatalogo(['insumos']), true);
+  assert.equal(puedeEditarSeccion(['insumos'], 'insumos'), false);
+  assert.equal(puedeEditarCatalogo(['seccion:insumos']), true);
+  assert.equal(puedeEditarCatalogo(['secciones']), true);
+  assert.equal(puedeEditarCatalogo(['seccion:ferreteria']), false);
+  assert.equal(puedeEditarCatalogo([]), false);
+});

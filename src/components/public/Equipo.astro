@@ -1,0 +1,24 @@
+---
+import { integrantesDe } from '@/lib/integrantes';
+
+interface Props {
+  item: Record<string, string>;
+  tarjeta?: boolean;
+}
+const { item, tarjeta } = Astro.props;
+const personas = integrantesDe(item.integrantes);
+---
+<div class:list={['min-w-0 [overflow-wrap:anywhere]', tarjeta && 'p-6 rounded-xl bg-brand-wash dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border']}>
+  {tarjeta && <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">{item.section}</h3>}
+  <div data-integrantes class="divide-y divide-brand-border/60 dark:divide-brand-dark-border">
+    {personas.map(p => (
+      <div class="py-3 space-y-1 text-xs text-brand-slate dark:text-brand-dark-muted">
+        <strong class="block text-sm text-brand-deep dark:text-brand-white">{p.nombre}</strong>
+        <p>{p.cargo}</p>
+        <a class="block w-fit font-semibold hover:underline" href={`tel:${p.telefono.replace(/[^+0-9]/g, '')}`}>{p.telefono}</a>
+        {p.email && <a class="block w-fit text-brand-primary dark:text-brand-sky underline" href={`mailto:${p.email}`}>{p.email}</a>}
+      </div>
+    ))}
+  </div>
+  {tarjeta && <p class="text-xs text-brand-slate dark:text-brand-dark-muted">{item.address} · {item.tel}</p>}
+</div>

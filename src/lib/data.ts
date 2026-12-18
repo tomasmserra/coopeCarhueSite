@@ -1,3 +1,4 @@
+import { cotizacionesUnicas } from './cereales/pizarra';
 import connectDB, { query } from '@/lib/db';
 import type { BcpPrice } from '@/lib/cereales/bahia-fuente';
 import Cereal from '@/models/Cereal';
@@ -19,7 +20,7 @@ export async function getCerealesData() {
       console.warn('[Data] Advertencia al chequear sincronización de cereales:', e.message)
     );
     const items = await Cereal.find({ active: true, isAutomated: false }).sort({ condition: 1, crop: 1 }).lean();
-    if (items && items.length > 0) return items;
+    if (items && items.length > 0) return cotizacionesUnicas(items);
   } catch (err) {
     console.warn('[Data] Error al consultar Cereales:', err);
   }
@@ -111,10 +112,10 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     schedule: 'Lunes a Viernes de 08:00 a 12:00 y 15:00 a 19:00 hs. Sábados de 08:00 a 12:30 hs.',
     phone: '(02936) 430480',
     internal: '116',
-    whatsapp: '02936-15418127 / Pedidos: 02923-693970',
+    whatsapp: '2923-418127',
     email: 'autoservicio.coopcarhue@gmail.com',
     address: 'San Martín 1000, Carhué',
-    contactPerson: 'Valeria Ricolds',
+    contactPerson: 'Dylan Penna',
     promotions: [
       'Cuota Simple en 3 y 6 cuotas fijas',
       '10% de reintegro diario con la app AL2 de La Segunda Seguros',
@@ -139,10 +140,10 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     schedule: 'Lunes a Viernes de 08:00 a 12:00 y 15:00 a 19:00 hs. Sábados de 08:00 a 12:00 hs.',
     phone: '(02936) 430480',
     internal: '114',
-    whatsapp: '02923-15423214',
-    email: 'compras.coopcarhue@gmail.com',
+    whatsapp: '2923-420232',
+    email: 'gestion.compras.coopcarhue@gmail.com',
     address: 'San Martín 1000, Carhué',
-    contactPerson: 'Héctor Pérez / Ezequiel Pérez',
+    contactPerson: 'Ezequiel Pérez',
     promotions: [
       'Cuota Simple en 3 y 6 cuotas fijas',
       'Condiciones especiales en compras por bulto cerrado',
@@ -167,10 +168,10 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     schedule: 'Lunes a Viernes de 08:00 a 12:00 y 14:00 a 18:00 hs. Sábados de 08:00 a 12:00 hs.',
     phone: '(02936) 430480',
     internal: '114',
-    whatsapp: '02923-15420232',
-    email: 'compras.coopcarhue@gmail.com',
+    whatsapp: '2923-642515',
+    email: 'corralon.coopcarhue@gmail.com',
     address: 'San Martín 1000, Carhué',
-    contactPerson: 'Héctor Pérez / Ezequiel Pérez',
+    contactPerson: 'Luciano Arraras',
     promotions: [
       'Entrega programada en campo y condiciones de pago a cosecha',
       'Financiación directa con cuenta corriente cooperativa',
@@ -195,10 +196,10 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     schedule: 'Lunes a Viernes de 08:00 a 12:00 y 14:00 a 18:00 hs. Despachos y guardias en época de cosecha.',
     phone: '(02936) 430480',
     internal: '',
-    whatsapp: '02923-461786',
-    email: '',
+    whatsapp: '2923-567988',
+    email: 'florlopez.coop@gmail.com',
     address: 'San Martín 1000, Carhué',
-    contactPerson: 'Servicio de Entrega Capilar a Campo',
+    contactPerson: 'Florencia López',
     promotions: [
       'Plan Canje Cereal disponible para gasoil y lubricantes',
       'Precios preferenciales por volumen para asociados',
@@ -308,7 +309,7 @@ export const FALLBACK_SECCIONES: ISeccion[] = [
     whatsapp: '+54 9 2923 560414',
     email: 'contacto@cooperativacarhue.com.ar',
     address: 'San Martín 1000, Carhué',
-    contactPerson: 'Cra. Mariana Pronsati / Cr. Mauro Schmidt',
+    contactPerson: 'Mariana Pronsati / Mauro Schmidt',
     promotions: [
       'Consulta de estado de cuenta 24/7 vía Bot GENO de WhatsApp',
       'Cobranzas de impuestos y servicios por Provincia NET',

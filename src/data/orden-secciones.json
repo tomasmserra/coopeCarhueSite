@@ -1,0 +1,142 @@
+{
+  "insumos": [
+    "portada",
+    "canje",
+    "agronomia",
+    "buscador",
+    "catalogo",
+    "galeria",
+    "consulta",
+    "contactos"
+  ],
+  "inicio": [
+    "portada",
+    "precios",
+    "noticias",
+    "remate",
+    "secciones",
+    "comunidad"
+  ],
+  "institucional": [
+    "portada",
+    "historia",
+    "consejo",
+    "damas",
+    "juventud",
+    "balances",
+    "principios",
+    "preguntas"
+  ],
+  "contacto": [
+    "portada",
+    "destacado",
+    "formulario",
+    "horarios",
+    "directorio",
+    "preguntas",
+    "ubicacion"
+  ],
+  "noticias": [
+    "portada",
+    "categorias",
+    "noticias"
+  ],
+  "cereales": [
+    "portada",
+    "bahia",
+    "filtros",
+    "pizarra",
+    "futuros",
+    "silos",
+    "destacado",
+    "preguntas"
+  ],
+  "hacienda": [
+    "portada",
+    "calendario",
+    "proximos",
+    "modalidades",
+    "anteriores",
+    "predio",
+    "contactos"
+  ],
+  "seguros": [
+    "portada",
+    "beneficios",
+    "destacado",
+    "respaldo",
+    "coberturas",
+    "formulario",
+    "agencia",
+    "contactos"
+  ],
+  "administracion": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "departamentos",
+    "servicios"
+  ],
+  "autoservicio": [
+    "portada",
+    "aviso",
+    "folleto",
+    "promociones",
+    "sectores",
+    "galeria",
+    "contactos"
+  ],
+  "corralon": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "contactos"
+  ],
+  "ferreteria": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "contactos"
+  ],
+  "avalian": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "cobertura",
+    "contactos"
+  ],
+  "repuestos": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "neumaticos",
+    "contactos"
+  ],
+  "veterinaria": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "plan",
+    "contactos"
+  ],
+  "combustibles": [
+    "portada",
+    "aviso",
+    "folleto",
+    "destacado",
+    "servicios",
+    "planta",
+    "contactos"
+  ]
+}

@@ -1,0 +1,13 @@
+.articulo { overflow-wrap:anywhere; line-height:1.65; }
+.articulo > * + * { margin-top:1em }
+.articulo p:empty { min-height:1.5em }
+.articulo h2,.articulo h3 { font-weight:800; line-height:1.25; margin-top:1.25em }
+.articulo h2 { font-size:1.65em }
+.articulo h3 { font-size:1.3em }
+.articulo ul,.articulo ol { padding-left:1.6em; list-style:disc }
+.articulo ol { list-style:decimal }
+.articulo blockquote { border-left:4px solid #29abe2; padding-left:1rem; font-style:italic }
+.articulo a { text-decoration:underline; text-decoration-color:#29abe2; text-underline-offset:3px }
+.articulo img { display:block; margin:1.5em auto; max-width:100%; height:auto; border-radius:.6rem }
+.articulo pre { white-space:pre-wrap }
+.articulo .ProseMirror-selectednode { outline:3px solid #29abe2 }

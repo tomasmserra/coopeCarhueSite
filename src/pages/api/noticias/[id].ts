@@ -1,3 +1,4 @@
+import { validarArticulo } from '@/lib/articulo';
 import type { APIRoute } from 'astro';
 import connectDB from '@/lib/db';
 import Noticia from '@/models/Noticia';
@@ -54,6 +55,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     const id = params.id;
     if (!id) return new Response("Identificador requerido", { status: 400 });
     const body = await request.json();
+    if (body.content !== undefined) validarArticulo(body.content);
 
     const updated = await Noticia.findByIdAndUpdate(id, body, {
       new: true,

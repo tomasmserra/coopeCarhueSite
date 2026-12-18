@@ -4,7 +4,6 @@ import {
   Wheat,
   Beef,
   Newspaper,
-  Sprout,
   Menu,
   X,
   LogOut,
@@ -19,7 +18,7 @@ import {
 
 interface AdminLayoutProps {
   children: React.ReactNode;
-  activeTab: 'dashboard' | 'cereales' | 'remates' | 'noticias' | 'insumos' | 'secciones' | 'usuarios' | 'roles' | 'consultas';
+  activeTab: 'dashboard' | 'cereales' | 'remates' | 'noticias' | 'secciones' | 'usuarios' | 'roles' | 'consultas';
   userName?: string;
   userRole?: string;
 }
@@ -41,7 +40,9 @@ export default function AdminLayout({
     }
   };
 
-  const navGroups = [
+  const navGroups: Array<{ group: string; items: {
+    id: string; label: string; href: string; Icon: typeof Store; badge: string | null; roles?: string[];
+  }[] }> = [
     {
       group: 'Panel Principal',
       items: [
@@ -53,14 +54,13 @@ export default function AdminLayout({
       items: [
         { id: 'cereales', label: 'Pizarra de Cereales', href: '/backoffice/cereales', Icon: Wheat, badge: 'Diario' },
         { id: 'remates', label: 'Hacienda & Remates', href: '/backoffice/remates', Icon: Beef, badge: 'Feria' },
-        { id: 'insumos', label: 'Insumos & Semillas', href: '/backoffice/insumos', Icon: Sprout, badge: null },
       ],
     },
     {
       group: 'Comunicación & Portal',
       items: [
         { id: 'noticias', label: 'Noticias & Comunicados', href: '/backoffice/noticias', Icon: Newspaper, badge: null },
-        { id: 'secciones', label: 'Secciones & Sucursales', href: '/backoffice/secciones', Icon: Store, badge: 'Horarios' },
+        { id: 'secciones', label: 'Secciones y sucursales', href: '/backoffice/secciones', Icon: Store, badge: null },
         { id: 'consultas', label: 'Consultas recibidas', href: '/backoffice/consultas', Icon: Headphones, badge: null, roles: ['admin', 'superadmin'] },
       ],
     },

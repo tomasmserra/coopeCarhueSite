@@ -1,15 +1,13 @@
+import defaults from '@/data/secciones-bloques.json';
+import { integrantesDe } from './integrantes';
 import { query } from './db';
 
-export type ContactoInsumos = { nombre: string; telefono: string; email: string };
+export type ContactoInsumos = { nombre: string; cargo: string; telefono: string; email: string };
 export type TarjetaInsumos = { titulo: string; descripcion: string; imagen: string; alt: string };
 export type ContenidoInsumos = { contactos: ContactoInsumos[]; tarjetas: TarjetaInsumos[] };
 
 export const contenidoInicial: ContenidoInsumos = {
-  contactos: [
-    { nombre: 'Ing. Lucas Martínez', telefono: '2923-15649019', email: 'agrolucasmartinez@gmail.com' },
-    { nombre: 'Ing. Florencia López', telefono: '2923-461786', email: 'agronomia.coopcarhue@gmail.com' },
-    { nombre: 'Ing. Sebastián Rovein', telefono: '2923-462385', email: 'sebaroveincoop@gmail.com' },
-  ],
+  contactos: integrantesDe(defaults.contacto.directorio.find(item => item.codigo === 'agronomia')?.integrantes),
   tarjetas: [
     { titulo: 'Depósito Central de Insumos', descripcion: 'Almacenamiento categorizado para entrega inmediata de semillas y fertilizantes a granel o embolsados.', imagen: '/assets/secciones/insumos/deposito-insumos.jpg', alt: 'Depósito central de insumos agrícolas y fertilizantes en Carhué' },
     { titulo: 'Fitosanitarios Fiscalizados', descripcion: 'Herbicidas, fungicidas e insecticidas de laboratorios líderes con trazabilidad oficial de SENASA.', imagen: '/assets/secciones/insumos/fitosanitarios-stock.jpg', alt: 'Almacén de fitosanitarios y agroquímicos fiscalizados en depósito cooperativo' },
@@ -32,7 +30,7 @@ export function validarContenido(value: unknown): ContenidoInsumos {
     contactos: v.contactos.map((c: any) => {
       const nombre = campo(c, 'nombre', 150), telefono = campo(c, 'telefono', 40), email = campo(c, 'email', 150);
       if (!/^[+\d()\s.-]+$/.test(telefono) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Revisá el teléfono o correo del contacto');
-      return { nombre, telefono, email };
+      return { nombre, cargo: c.cargo === undefined ? '' : campo(c, 'cargo', 150, false), telefono, email };
     }),
     tarjetas: v.tarjetas.map((t: any) => {
       const titulo = campo(t, 'titulo', 150), descripcion = campo(t, 'descripcion', 1000), imagen = campo(t, 'imagen', 500), alt = campo(t, 'alt', 200);

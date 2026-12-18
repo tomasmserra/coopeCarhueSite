@@ -1,4 +1,8 @@
 ---
+import Equipo from '@/components/public/Equipo.astro';
+import { equiposDe } from '@/lib/equipos';
+const equipos = await equiposDe(["gerencia", "administracion", "finanzas", "cuentas", "caja"]);
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -23,27 +27,27 @@ const serviciosSocio = bloques.serviciosSocio;
     { name: 'Administración', href: '/administracion' },
   ]}
 >
+  <PaginaVisual slug="administracion" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
+        <a data-edit="enlaces:0" href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"><span data-edit="textos:0">{bloques.textos[0]?.texto ?? "Inicio"}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
+        <span><span data-edit="textos:1">{bloques.textos[1]?.texto ?? "Secciones"}</span></span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Administración Central"}</span>
+        <span class="text-brand-pale" aria-current="page"><span data-edit="textos:2">{bloques.textos[2]?.texto ?? "Administración Central"}</span></span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        {bloques.textos[3]?.texto ?? "Administración Central & Atención al Socio"}
+        <span data-edit="textos:3">{bloques.textos[3]?.texto ?? "Administración Central & Atención al Socio"}</span>
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        {bloques.textos[4]?.texto ?? "El sostén operativo y financiero de la entidad: coordinación contable, control documental, distribución equitativa de recursos y servicio personalizado para los asociados."}
+        <span data-edit="textos:4">{bloques.textos[4]?.texto ?? "El sostén operativo y financiero de la entidad: coordinación contable, control documental, distribución equitativa de recursos y servicio personalizado para los asociados."}</span>
       </p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="aviso">
     {seccion.urgentNoticeActive && seccion.urgentNotice && (
       <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
         <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
@@ -51,41 +55,41 @@ const serviciosSocio = bloques.serviciosSocio;
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
+            <span data-edit="textos:5">{bloques.textos[5]?.texto ?? "Aviso de la Sección"}</span>
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
-            {seccion.urgentNotice}
+            <span data-edit="datos:urgentNotice">{seccion.urgentNotice}</span>
           </p>
         </div>
       </div>
     )}
-
-    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="folleto">
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          {bloques.textos[6]?.texto ?? "FOLLETO Y COMUNICADO VIGENTE"}
+          <span data-edit="textos:6">{bloques.textos[6]?.texto ?? "FOLLETO Y COMUNICADO VIGENTE"}</span>
         </span>
         <img
-          src={seccion.bannerUrl}
+          data-edit="datos:bannerUrl" src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
           loading="lazy"
         />
       </div>
     )}
-
-    <!-- Horario Corrido Destacado -->
+    </Fragment>
+    <Fragment slot="destacado">
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[7]?.texto ?? "RÉGIMEN HORARIO VIGENTE"}
+          <span data-edit="textos:7">{bloques.textos[7]?.texto ?? "RÉGIMEN HORARIO VIGENTE"}</span>
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          {seccion.schedule}
+          <span data-edit="datos:schedule">{seccion.schedule}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          {bloques.textos[8]?.texto ?? "Para mayor comodidad del productor en sus viajes al pueblo, la sede central atiende en horario corrido durante la semana."}
+          <span data-edit="textos:8">{bloques.textos[8]?.texto ?? "Para mayor comodidad del productor en sus viajes al pueblo, la sede central atiende en horario corrido durante la semana."}</span>
         </p>
       </div>
       <a
@@ -93,64 +97,65 @@ const serviciosSocio = bloques.serviciosSocio;
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>{bloques.textos[9]?.texto ?? "Conmutador"} {seccion.phone}</span>
+        <span><span data-edit="textos:9">{bloques.textos[9]?.texto ?? "Conmutador"}</span> <span data-edit="datos:phone">{seccion.phone}</span></span>
       </a>
     </div>
-
-    <!-- Departamentos Administrativos -->
+    </Fragment>
+    <Fragment slot="departamentos">
     <section aria-labelledby="departamentos-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[10]?.texto ?? "EQUIPO DE GESTIÓN"}
+          <span data-edit="textos:10">{bloques.textos[10]?.texto ?? "EQUIPO DE GESTIÓN"}</span>
         </span>
         <h2 id="departamentos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[11]?.texto ?? "Departamentos y Responsables de Área"}
+          <span data-edit="textos:11">{bloques.textos[11]?.texto ?? "Departamentos y Responsables de Área"}</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {areas.map((a) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors flex flex-col justify-between">
+      <div data-list="areas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {areas.map((a, index) => (
+          <div data-edit={`areas:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors flex flex-col justify-between">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-                {a.internal}
+                <span data-field="internal">{a.internal}</span>
               </span>
               <h3 class="font-extrabold text-lg text-brand-deep dark:text-brand-white mb-1">
-                {a.title}
+                <span data-field="title">{a.title}</span>
               </h3>
-              <strong class="text-xs text-brand-slate dark:text-brand-dark-muted block mb-3 font-semibold">
-                {a.contact}
+              {equipos.filter(item => item.codigo === a.codigo || (a.codigo === "gerencia" && item.codigo === "administracion")).map(item => <Equipo item={item} />)}
+              <strong data-optional="contact" style={a.contact ? undefined : "display:none"} class="text-xs text-brand-slate dark:text-brand-dark-muted block mb-3 font-semibold">
+                <span data-field="contact">{a.contact}</span>
               </strong>
               <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
-                {a.desc}
+                <span data-field="desc">{a.desc}</span>
               </p>
             </div>
 
-            <div class="pt-3 border-t border-brand-border/60 dark:border-brand-dark-border/60">
+            <div data-optional="email" style={a.email ? undefined : "display:none"} class="pt-3 border-t border-brand-border/60 dark:border-brand-dark-border/60">
               <a
                 href={`mailto:${a.email}`}
                 class="text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline inline-flex items-center gap-1.5"
               >
                 <Icon name="mail" class="w-3.5 h-3.5 shrink-0" />
-                <span class="truncate">{a.email}</span>
+                <span class="truncate"><span data-field="email">{a.email}</span></span>
               </a>
             </div>
           </div>
         ))}
       </div>
     </section>
-
-    <!-- Servicios al Socio y Convenios de Pago -->
+    </Fragment>
+    <Fragment slot="servicios">
     <section aria-labelledby="servicios-socio-heading" class="space-y-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[12]?.texto ?? "FACILIDADES Y TRÁMITES"}
+          <span data-edit="textos:12">{bloques.textos[12]?.texto ?? "FACILIDADES Y TRÁMITES"}</span>
         </span>
         <h2 id="servicios-socio-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[13]?.texto ?? "Servicios Administrativos para Socios y Vecinos"}
+          <span data-edit="textos:13">{bloques.textos[13]?.texto ?? "Servicios Administrativos para Socios y Vecinos"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          {bloques.textos[14]?.texto ?? "Acercate a la sede de San Martín 1000 para abonar tus servicios comunitarios o activar tus herramientas digitales de consulta de cuenta."}
+          <span data-edit="textos:14">{bloques.textos[14]?.texto ?? "Acercate a la sede de San Martín 1000 para abonar tus servicios comunitarios o activar tus herramientas digitales de consulta de cuenta."}</span>
         </p>
       </div>
 
@@ -159,7 +164,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src={bloques.imagenes[0]?.src || "/assets/secciones/administracion/provincia-net.png"}
+              data-edit="imagenes:0" src={bloques.imagenes[0]?.src || "/assets/secciones/administracion/provincia-net.png"}
               alt={bloques.imagenes[0]?.alt ?? "Logo oficial de Provincia NET Pagos en la Cooperativa de Carhué"}
               class="h-12 w-auto object-contain"
               width="140"
@@ -170,10 +175,10 @@ const serviciosSocio = bloques.serviciosSocio;
           </div>
           <div class="space-y-1">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              {bloques.textos[15]?.texto ?? "Boca de Cobro Provincia NET Pagos"}
+              <span data-edit="textos:15">{bloques.textos[15]?.texto ?? "Boca de Cobro Provincia NET Pagos"}</span>
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {bloques.textos[16]?.texto ?? "Pagá tus impuestos provinciales (ARBA), tasas municipales de Adolfo Alsina, facturas de servicios y tarjetas con débito o efectivo."}
+              <span data-edit="textos:16">{bloques.textos[16]?.texto ?? "Pagá tus impuestos provinciales (ARBA), tasas municipales de Adolfo Alsina, facturas de servicios y tarjetas con débito o efectivo."}</span>
             </p>
           </div>
         </div>
@@ -181,7 +186,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src={bloques.imagenes[1]?.src || "/assets/secciones/administracion/clerysa-pagos.png"}
+              data-edit="imagenes:1" src={bloques.imagenes[1]?.src || "/assets/secciones/administracion/clerysa-pagos.png"}
               alt={bloques.imagenes[1]?.alt ?? "Logo oficial de CLERYSA Cooperativa de Electricidad y Servicios Anexos"}
               class="h-12 w-auto object-contain"
               width="140"
@@ -192,10 +197,10 @@ const serviciosSocio = bloques.serviciosSocio;
           </div>
           <div class="space-y-1">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              {bloques.textos[17]?.texto ?? "Cobro de Facturas CLERYSA"}
+              <span data-edit="textos:17">{bloques.textos[17]?.texto ?? "Cobro de Facturas CLERYSA"}</span>
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {bloques.textos[18]?.texto ?? "Ventanilla habilitada para abonar tus servicios cooperativos de electricidad urbana/rural y telecomunicaciones de Carhué."}
+              <span data-edit="textos:18">{bloques.textos[18]?.texto ?? "Ventanilla habilitada para abonar tus servicios cooperativos de electricidad urbana/rural y telecomunicaciones de Carhué."}</span>
             </p>
           </div>
         </div>
@@ -206,7 +211,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src={bloques.imagenes[2]?.src || "/assets/secciones/administracion/geno-whatsapp-flyer.jpg"}
+              data-edit="imagenes:2" src={bloques.imagenes[2]?.src || "/assets/secciones/administracion/geno-whatsapp-flyer.jpg"}
               alt={bloques.imagenes[2]?.alt ?? "BOT GENO: Asistente virtual por WhatsApp para socios de la Cooperativa"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -216,9 +221,9 @@ const serviciosSocio = bloques.serviciosSocio;
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[19]?.texto ?? "BOT GENO en WhatsApp"}</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:19">{bloques.textos[19]?.texto ?? "BOT GENO en WhatsApp"}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              {bloques.textos[20]?.texto ?? "Consultá comprobantes, saldo de cuenta corriente y cereales al instante por WhatsApp al 2923-560414."}
+              <span data-edit="textos:20">{bloques.textos[20]?.texto ?? "Consultá comprobantes, saldo de cuenta corriente y cereales al instante por WhatsApp al 2923-560414."}</span>
             </span>
           </figcaption>
         </figure>
@@ -226,7 +231,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src={bloques.imagenes[3]?.src || "/assets/secciones/administracion/resumen-digital.jpg"}
+              data-edit="imagenes:3" src={bloques.imagenes[3]?.src || "/assets/secciones/administracion/resumen-digital.jpg"}
               alt={bloques.imagenes[3]?.alt ?? "Adherite al Resumen Digital por correo electrónico"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -236,9 +241,9 @@ const serviciosSocio = bloques.serviciosSocio;
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[21]?.texto ?? "Resumen Digital por Email"}</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:21">{bloques.textos[21]?.texto ?? "Resumen Digital por Email"}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              {bloques.textos[22]?.texto ?? "Recibí tus liquidaciones, facturas y estados de cuenta en formato digital para mayor agilidad y sustentabilidad."}
+              <span data-edit="textos:22">{bloques.textos[22]?.texto ?? "Recibí tus liquidaciones, facturas y estados de cuenta en formato digital para mayor agilidad y sustentabilidad."}</span>
             </span>
           </figcaption>
         </figure>
@@ -246,7 +251,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src={bloques.imagenes[4]?.src || "/assets/secciones/administracion/cartas-de-porte.jpg"}
+              data-edit="imagenes:4" src={bloques.imagenes[4]?.src || "/assets/secciones/administracion/cartas-de-porte.jpg"}
               alt={bloques.imagenes[4]?.alt ?? "Confección y asesoramiento en Cartas de Porte Electrónicas ante AFIP"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -256,9 +261,9 @@ const serviciosSocio = bloques.serviciosSocio;
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Cartas de Porte Electrónicas"}</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:23">{bloques.textos[23]?.texto ?? "Cartas de Porte Electrónicas"}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              {bloques.textos[24]?.texto ?? "Mesa de ayuda para la emisión del CTG de AFIP, verificación de cupos y traslados seguros de cereal a planta."}
+              <span data-edit="textos:24">{bloques.textos[24]?.texto ?? "Mesa de ayuda para la emisión del CTG de AFIP, verificación de cupos y traslados seguros de cereal a planta."}</span>
             </span>
           </figcaption>
         </figure>
@@ -266,7 +271,7 @@ const serviciosSocio = bloques.serviciosSocio;
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src={bloques.imagenes[5]?.src || "/assets/secciones/administracion/base-datos-actualizacion.jpg"}
+              data-edit="imagenes:5" src={bloques.imagenes[5]?.src || "/assets/secciones/administracion/base-datos-actualizacion.jpg"}
               alt={bloques.imagenes[5]?.alt ?? "Campaña de actualización de datos de socios y productores"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -276,14 +281,22 @@ const serviciosSocio = bloques.serviciosSocio;
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[25]?.texto ?? "Actualización de Datos"}</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:25">{bloques.textos[25]?.texto ?? "Actualización de Datos"}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              {bloques.textos[26]?.texto ?? "Mantené al día tu teléfono, CUIT y correo para no perder avisos comerciales ni convocatorias a asamblea."}
+              <span data-edit="textos:26">{bloques.textos[26]?.texto ?? "Mantené al día tu teléfono, CUIT y correo para no perder avisos comerciales ni convocatorias a asamblea."}</span>
             </span>
           </figcaption>
         </figure>
       </div>
+      <div data-list="serviciosSocio" class="grid grid-cols-1 md:grid-cols-2 gap-6 empty:hidden">
+        {serviciosSocio.map((servicio, index) => (
+          <div data-edit={`serviciosSocio:${index}`} class="rounded-xl border border-brand-border p-6">
+            <h3 data-field="title" class="font-bold text-brand-deep dark:text-brand-white">{servicio.title}</h3>
+            <p data-field="desc" class="mt-2 text-sm text-brand-slate dark:text-brand-dark-muted">{servicio.desc}</p>
+          </div>
+        ))}
+      </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

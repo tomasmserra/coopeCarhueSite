@@ -1,15 +1,20 @@
 ---
+import { equiposDe } from '@/lib/equipos';
+import { integrantesDe } from '@/lib/integrantes';
+import { obtenerContenido, contenidoInicial } from '@/lib/insumos-contenido';
+const [hacienda] = await equiposDe(['hacienda']);
+const insumos = await obtenerContenido().catch(() => contenidoInicial);
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 const bloques = await obtenerBloquesSeccion('inicio');
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/public/Hero.astro';
 import PizarraTicker from '@/components/public/PizarraTicker.astro';
 import Icon from '@/components/public/Icon.astro';
-import { getCerealesData, getRematesData, getNoticiasData, getBahiaPublicada } from '@/lib/data';
+import { getCerealesData, getRematesData, getNoticiasData } from '@/lib/data';
 
 // Server-side data fetching (Zero-JS compilation on client)
 const cereales = await getCerealesData();
-const bahia = await getBahiaPublicada();
 const remates = await getRematesData();
 const noticias = await getNoticiasData(3);
 
@@ -71,17 +76,14 @@ const websiteSchema = {
   ogImage={bloques.metadatos[0].src}
   structuredData={websiteSchema}
 >
-  <!-- Hero Institucional (Optimizado para LCP) -->
-  <Hero />
-
-  <!-- Ticker de Cotizaciones de Cereales (Sin CLS) -->
+  <PaginaVisual slug="inicio" orden={bloques.orden}>
+    <Fragment slot="portada">
+  <Hero botonesPanel={bloques.botonesPanel} textos={bloques.textos} fondo={bloques.fondo[0]} diapositivas={bloques.diapositivas} />
+    </Fragment>
+    <Fragment slot="precios">
   <PizarraTicker items={cereales} />
-  {bahia && <section class="bg-brand-white dark:bg-brand-dark-canvas border-b border-brand-border py-6 px-4 sm:px-8" aria-label="Detalle de pizarra Bahía Blanca">
-    <div class="max-w-7xl mx-auto"><p class="text-sm text-brand-ink dark:text-brand-dark-text mb-4"><strong>Bahía Blanca · Precio de Cámara</strong> — fecha {bahia.source_date.split('-').reverse().join('/')} · <a class="underline" href="https://www.bcp.org.ar/" target="_blank" rel="noopener noreferrer">Fuente: Bolsa de Bahía Blanca</a>{Date.now() - new Date(`${bahia.source_date}T12:00:00-03:00`).getTime() > 3 * 86400000 ? ' · Dato anterior: verificá la fecha antes de operar' : ''}</p>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">{['Trigo Pan','Cebada','Maíz','Girasol','Soja','Sorgo'].map(crop => <div class="border border-brand-border rounded p-3"><strong class="text-brand-deep dark:text-brand-dark-text">{crop}</strong>{(['ARS','USD'] as const).map(currency => { const price = bahia.prices.find(p => p.crop === crop && p.currency === currency); return <p class="text-xs text-brand-ink dark:text-brand-dark-text mt-1">{currency}: {price?.price == null ? 'Sin cotización' : `${price.price.toLocaleString('es-AR')} / tn`}</p>; })}</div>)}</div></div>
-  </section>}
-
-  <!-- Noticias & Comunicados Institucionales (Ubicadas inmediatamente debajo del Hero) -->
+    </Fragment>
+    <Fragment slot="noticias">
   <section class="bg-brand-wash/60 dark:bg-brand-dark-canvas/50 border-b border-brand-border dark:border-brand-dark-border py-12 sm:py-16 transition-colors" aria-labelledby="noticias-heading">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -90,9 +92,7 @@ const websiteSchema = {
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
             ACTUALIDAD & COMUNICADOS
           </span>
-          <h2 id="noticias-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            Novedades de la Cooperativa
-          </h2>
+          <h2 id="noticias-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:8">{bloques.textos[8].texto}</span></h2>
         </div>
         <a
           href="/noticias"
@@ -152,8 +152,8 @@ const websiteSchema = {
 
     </div>
   </section>
-
-  <!-- Sección Próximo Remate Feria Destacado -->
+    </Fragment>
+    <Fragment slot="remate">
   {proximoRemate && (
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="remate-heading">
       <div class="bg-gradient-to-r from-brand-deep via-brand-deep to-brand-primary text-brand-white rounded-xl p-6 sm:p-10 shadow-lg relative overflow-hidden border border-brand-primary dark:border-brand-dark-border">
@@ -240,21 +240,17 @@ const websiteSchema = {
       </div>
     </section>
   )}
-
-  <!-- Grilla de Secciones Operativas (Bento Grid Style) con Soporte Dark Mode -->
+    </Fragment>
+    <Fragment slot="secciones">
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16" aria-labelledby="secciones-heading">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 pb-4 border-b border-brand-border dark:border-brand-dark-border">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           COBERTURA INTEGRAL
         </span>
-        <h2 id="secciones-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Una cooperativa, todas las soluciones.
-        </h2>
+        <h2 id="secciones-heading" class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:9">{bloques.textos[9].texto}</span></h2>
       </div>
-      <p class="text-sm text-brand-slate dark:text-brand-dark-muted max-w-md">
-        Encontrá cada área de la cooperativa, sus servicios especializados y el contacto directo con nuestros responsables.
-      </p>
+      <p class="text-sm text-brand-slate dark:text-brand-dark-muted max-w-md"><span data-edit="textos:10">{bloques.textos[10].texto}</span></p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -282,8 +278,8 @@ const websiteSchema = {
       ))}
     </div>
   </section>
-
-  <!-- Compromiso Social y Comunidad (Damas y Juventud) -->
+    </Fragment>
+    <Fragment slot="comunidad">
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" aria-labelledby="comunidad-heading">
     <div class="bg-brand-primary dark:bg-brand-dark-surface text-brand-white rounded-xl p-8 sm:p-12 relative overflow-hidden shadow-lg border border-brand-primary dark:border-brand-dark-border">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -291,12 +287,8 @@ const websiteSchema = {
           <span class="text-brand-pale dark:text-brand-sky text-xs font-bold uppercase tracking-widest block mb-2">
             PARTICIPACIÓN Y COMUNIDAD
           </span>
-          <h2 id="comunidad-heading" class="text-3xl sm:text-4xl font-extrabold leading-tight mb-4 tracking-tight">
-            Una historia que seguimos construyendo juntos.
-          </h2>
-          <p class="text-brand-pale/90 dark:text-brand-dark-muted text-sm sm:text-base leading-relaxed mb-6">
-            La Cooperativa es también encuentro cívico, desarrollo humano, capacitación para las nuevas generaciones y compromiso con Carhué. Conocé la labor de nuestros grupos activos.
-          </p>
+          <h2 id="comunidad-heading" class="text-3xl sm:text-4xl font-extrabold leading-tight mb-4 tracking-tight"><span data-edit="textos:11">{bloques.textos[11].texto}</span></h2>
+          <p class="text-brand-pale/90 dark:text-brand-dark-muted text-sm sm:text-base leading-relaxed mb-6"><span data-edit="textos:12">{bloques.textos[12].texto}</span></p>
           <div class="flex flex-wrap gap-4 text-xs font-bold">
             <a
               href="/institucional#damas"
@@ -327,28 +319,30 @@ const websiteSchema = {
             <span>Información de Contacto Rápido</span>
           </h3>
           <p class="text-brand-pale/90 dark:text-brand-dark-muted leading-relaxed">
-            Nuestras oficinas centrales se encuentran en <strong>San Martín 1000, Carhué</strong>. Atendemos de lunes a viernes en horario comercial continuo.
+            Nuestras oficinas centrales se encuentran en <strong><span data-edit="textos:13">{bloques.textos[13].texto}</span></strong>. Atendemos de lunes a viernes en horario comercial continuo.
           </p>
           <div class="pt-2 border-t border-brand-white/15 dark:border-brand-dark-border grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-brand-pale dark:text-brand-dark-text">
             <div class="flex items-center gap-2">
               <Icon name="wheat" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span><strong>Mesa de Granos:</strong> (02936) 430480 Int. 109</span>
+              <span><strong><span data-edit="textos:14">{bloques.textos[14].texto}</span></strong> (02936) 430480 Int. 109</span>
             </div>
             <div class="flex items-center gap-2">
               <Icon name="cattle" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span><strong>Hacienda:</strong> (02923) 15506230</span>
+              <span><strong><span data-edit="textos:15">{bloques.textos[15].texto}</span></strong> {integrantesDe(hacienda?.integrantes)[0]?.telefono || '(02936) 430480'}</span>
             </div>
             <div class="flex items-center gap-2">
               <Icon name="sprout" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span><strong>Insumos:</strong> (02923) 15649019</span>
+              <span><strong><span data-edit="textos:16">{bloques.textos[16].texto}</span></strong> {insumos.contactos[0]?.telefono || '(02936) 430480'}</span>
             </div>
             <div class="flex items-center gap-2">
               <Icon name="shield" class="w-4 h-4 text-brand-sky shrink-0" />
-              <span><strong>Seguros:</strong> (02936) 430480 Int. 112</span>
+              <span><strong><span data-edit="textos:17">{bloques.textos[17].texto}</span></strong> (02936) 430480 Int. 112</span>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

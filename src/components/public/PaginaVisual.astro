@@ -1,0 +1,35 @@
+---
+import { estilos, type Pieza } from '@/lib/orden-secciones';
+import { verifyAuth, isAdminOrSuperAdmin } from '@/lib/auth';
+import { puedeEditarSeccion } from '@/lib/secciones-permisos';
+import Role from '@/models/Role';
+interface Props { slug: string; orden: Pieza[] }
+const { slug, orden } = Astro.props;
+let preview = false;
+if (Astro.url.searchParams.get('vistaEditor') === '1') {
+  Astro.response.headers.set('Cache-Control', 'private, no-store');
+  Astro.response.headers.set('X-Robots-Tag', 'noindex');
+  const user = await verifyAuth(Astro.request);
+  if (user) preview = isAdminOrSuperAdmin(user) || puedeEditarSeccion((await Role.findOne({name:user.role}))?.permissions || [], slug);
+}
+// Solo los slots de la plantilla se interpretan como HTML. Astro escapa los campos editables.
+const piezas = await Promise.all(orden.filter(item => preview || !item.quitado).map(async item => ({
+  item, html: item.tipo === 'original' ? await Astro.slots.render(item.id) : ''
+})));
+---
+<div data-pagina={slug}>
+  {piezas.map(({item,html}) => (
+    <div data-pieza={item.id} data-original={item.tipo === 'original' ? '' : undefined}
+      hidden={item.tipo === 'original' && !html.trim()}
+      class={item.tipo === 'original' && (item.id === 'portada' || slug === 'inicio') ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'}>
+      {item.tipo === 'original' ? <Fragment set:html={html}/> :
+        <div class={item.tipo === 'tarjeta' ? estilos.tarjeta : item.tipo === 'aviso' ? estilos.aviso : ''}>
+          {item.src && <img src={item.src} alt={item.alt} loading="lazy" class={estilos.foto}/>}
+          {item.tipo === 'boton' ? <a href={item.destino} class={estilos.boton}>{item.title}</a> :
+            item.title && <h2 class={estilos.titulo}>{item.title}</h2>}
+          {item.texto && <p class={estilos.texto}>{item.texto}</p>}
+        </div>
+      }
+    </div>
+  ))}
+</div>

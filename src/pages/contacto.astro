@@ -1,6 +1,10 @@
 ---
+import Equipo from '@/components/public/Equipo.astro';
+import { directorioPublico } from '@/lib/equipos';
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 const bloques = await obtenerBloquesSeccion('contacto');
+const directorio = await directorioPublico(bloques.directorio);
 const mensajes = bloques.mensajes[0];
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
@@ -8,34 +12,9 @@ import ImageZoom from '@/components/public/ImageZoom.astro';
 import { guardarConsulta } from '@/lib/consultas';
 import Accordion from '@/components/public/Accordion.astro';
 
-const directory = [
-  { section: 'Conmutador Central / Mesa de Entradas', tel: '(02936) 430480', cel: '', email: 'contacto@cooperativacarhue.com.ar', address: 'San Martín 1000', contact: 'Mesa de Entradas' },
-  { section: 'Gerencia General & Subgerencia', tel: '(02936) 430480 Int. 106 / 105', cel: '02923-15645320 / 15423076', email: 'gerencia.coopcarhue@gmail.com / subgerencia.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Cra. Mariana Pronsati / Cr. Mauro Schmidt' },
-  { section: 'Finanzas & Tesorería', tel: '(02936) 430480 Int. 103', cel: '02923-15651605', email: 'finanzas.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Nestor Schiel' },
-  { section: 'Cuentas Corrientes & Contaduría', tel: '(02936) 430480 Int. 111', cel: '', email: 'cuentascorrientes.coopcarhue@gmail.com / contador.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Rosana Fino / Cr. Benjamin Rudy' },
-  { section: 'Caja & Proveedores', tel: '(02936) 430480 Int. 101', cel: '02923-15658665', email: 'proveedores.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Carlos Rodríguez / Carolina Prost' },
-  { section: 'Cereales, Fijaciones & Acopio', tel: '(02936) 430480 Int. 109', cel: '02923-15568743 / 15560971', email: 'acopio.coopcarhue@gmail.com / cereales.coopcarhue@gmail.com / losa.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Pablo Detzel / Edgardo Losa / Daniel Gomez / Valeria Guillot' },
-  { section: 'Hacienda & Remates Feria', tel: '(02936) 430480', cel: '02923-15506230', email: '', address: 'San Martín 1000', contact: 'Med. Vet. Fernando López' },
-  { section: 'Insumos Agropecuarios & Semillas', tel: '(02936) 430480', cel: '02923-15649019 / 461786 / 462385', email: 'agronomia.coopcarhue@gmail.com / agrolucasmartinez@gmail.com / sebaroveincoop@gmail.com', address: 'San Martín 1000', contact: 'Ing. Lucas Martínez / Ing. Florencia López / Ing. Sebastián Rovein' },
-  { section: 'Combustibles & Lubricantes PUMA', tel: '(02936) 430480', cel: '02923-461786', email: '', address: 'San Martín 1000', contact: 'Servicio de Entrega a Campo' },
-  { section: 'Ferretería & Herramientas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214 / 15420232', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Corralón, Alambrados & Molinería', tel: '(02936) 430480 Int. 114', cel: '02923-15420232 / 15423214', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Repuestos & Filtros Agrícolas', tel: '(02936) 430480 Int. 114', cel: '02923-15423214 / 15420232', email: 'compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Héctor Pérez / Ezequiel Pérez' },
-  { section: 'Autoservicio & Panadería Propia', tel: '(02936) 430480 Int. 116', cel: '02936-15418127 / Pedidos WhatsApp: 02923-693970', email: 'autoservicio.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Valeria Ricolds' },
-  { section: 'Seguros La Segunda & El Progreso', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'cagla@lasegunda.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
-  { section: 'Avalian Medicina Prepaga', tel: '(02936) 430480 Int. 112', cel: '02923-15431031', email: 'seguros-acasaludcoop@invertel.com.ar', address: 'San Martín 1000', contact: 'Carlos Enrique Sagasti / Gisela Bagnasco' },
-  { section: 'Veterinaria & Sanidad Animal', tel: '(02936) 430480 Int. 133', cel: '02923-484248', email: 'braianvete@gmail.com', address: 'San Martín 1000', contact: 'Med. Vet. Braian Alcetegaray' },
-  { section: 'Planta Silos Carhué & Despacho Camiones', tel: '(02936) 432673', cel: '02923-15568743 / 15423080 / 15461787', email: 'planta.silos.coopcarhue@gmail.com / camiones.coopcarhue@gmail.com', address: '27 de Marzo Nº 742', contact: 'Pablo Detzel / Jorge Paladino / Guillermo Sequeira' },
-  { section: 'Estaciones de Recibo (Erize, Arroyo Venado, Tres Lagunas)', tel: '(02936) 430480', cel: '02923-423073 (Arroyo Venado)', email: 'acopio.coopcarhue@gmail.com', address: 'Erize · Arroyo Venado · Tres Lagunas', contact: 'Nelson Gonzalez (Arroyo Venado)' },
-  { section: 'Recursos Humanos / Búsquedas Laborales', tel: '(02936) 430480', cel: '', email: 'busquedasrrhh.coopcarhue@gmail.com', address: 'San Martín 1000', contact: 'Envío de CV y Postulaciones' },
-];
 
-const schedules = [
-  { area: 'Administración Central', days: 'Lunes a Viernes', hours: '08:00 a 17:00 hs (Horario corrido)', note: 'Sábados cerrado' },
-  { area: 'Autoservicio & Panadería', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 15:00 a 19:00 hs', note: 'Sábados de 08:00 a 12:30 hs' },
-  { area: 'Ferretería y Seguros', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 15:00 a 19:00 hs', note: 'Sábados de 08:00 a 12:00 hs' },
-  { area: 'Corralón y Planta de Silos', days: 'Lunes a Viernes', hours: '08:00 a 12:00 y 14:00 a 18:00 hs', note: 'Sábados de 08:00 a 12:00 hs' },
-];
+
+
 
 // Server-side action para Formulario de Contacto General Zero-JS
 import { mensajeConfirmacion } from '@/lib/mensajes-formulario';
@@ -100,6 +79,8 @@ const faqSchema = {
   breadcrumbs={[{ name: 'Contacto & Sedes', href: '/contacto' }]}
   structuredData={faqSchema}
 >
+  <PaginaVisual slug="contacto" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
@@ -109,18 +90,12 @@ const faqSchema = {
         <span aria-hidden="true">/</span>
         <span class="text-brand-pale" aria-current="page">Contacto & Sedes</span>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Canales de Contacto & Directorio Telefónico
-      </h1>
-      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Comunicate de forma directa con cada uno de los responsables de sección y plantas operativas de la Cooperativa.
-      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight"><span data-edit="textos:0">{bloques.textos[0].texto}</span></h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed"><span data-edit="textos:1">{bloques.textos[1].texto}</span></p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Tarjeta Destacada WhatsApp GENO -->
+    </Fragment>
+    <Fragment slot="destacado">
     <div class="bg-gradient-to-r from-emerald-800 to-brand-deep text-white p-6 sm:p-8 rounded-2xl shadow-md flex flex-col lg:flex-row items-center justify-between gap-6 border border-emerald-700/40">
       <div class="flex flex-col sm:flex-row items-center gap-5">
         <ImageZoom
@@ -136,9 +111,7 @@ const faqSchema = {
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">
             CANAL DE ATENCIÓN DIGITAL OFICIAL
           </span>
-          <h2 class="text-2xl font-extrabold text-white">
-            Conocé a GENO: El Bot Oficial de la Cooperativa
-          </h2>
+          <h2 class="text-2xl font-extrabold text-white"><span data-edit="textos:2">{bloques.textos[2].texto}</span></h2>
           <p class="text-xs sm:text-sm text-emerald-100 max-w-xl mt-1 leading-relaxed">
             Agendá el <strong>2923-560414</strong> para consultar saldos, facturación, cartas de porte y pizarras de cereales. Para habilitar tu cuenta corriente asociada, comunicate al soporte al <strong>2923-543807</strong>.
           </p>
@@ -154,8 +127,8 @@ const faqSchema = {
         <Icon name="arrow-up-right" class="w-4 h-4 text-brand-deep group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
       </a>
     </div>
-
-    <!-- FORMULARIO DE MENSAJE DIRECTO (Server-Side Action Zero-JS) -->
+    </Fragment>
+    <Fragment slot="formulario">
     <section id="mensaje-directo" aria-labelledby="form-contacto-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
       <div class="max-w-3xl mx-auto space-y-6">
         
@@ -163,12 +136,8 @@ const faqSchema = {
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
             MESA DE ENTRADAS DIGITAL
           </span>
-          <h2 id="form-contacto-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Envianos tu Consulta o Mensaje
-          </h2>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
-            Dirigí tu mensaje a la administración, gerencia o área técnica. Tu consulta será respondida en horario comercial por el responsable correspondiente.
-          </p>
+          <h2 id="form-contacto-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight"><span data-edit="textos:3">{bloques.textos[3].texto}</span></h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto"><span data-edit="textos:4">{bloques.textos[4].texto}</span></p>
         </div>
 
         {formFeedback && (
@@ -188,15 +157,13 @@ const faqSchema = {
         <form method="POST" action="#mensaje-directo" class="space-y-4">
           <!-- Honeypot Anti-Spam Zero-JS -->
           <div class="sr-only" aria-hidden="true">
-            <label for="empresa_verificacion">No completar este campo:</label>
+            <label for="empresa_verificacion"><span data-edit="textos:5">{bloques.textos[5].texto}</span></label>
             <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Nombre y Apellido *
-              </label>
+              <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5"><span data-edit="textos:6">{bloques.textos[6].texto}</span></label>
               <input
                 type="text"
                 id="nombre"
@@ -208,9 +175,7 @@ const faqSchema = {
             </div>
 
             <div>
-              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Teléfono de Contacto *
-              </label>
+              <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5"><span data-edit="textos:7">{bloques.textos[7].texto}</span></label>
               <input
                 type="tel"
                 id="telefono"
@@ -224,9 +189,7 @@ const faqSchema = {
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Correo Electrónico (Opcional)
-              </label>
+              <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5"><span data-edit="textos:8">{bloques.textos[8].texto}</span></label>
               <input
                 type="email"
                 id="email"
@@ -237,28 +200,20 @@ const faqSchema = {
             </div>
 
             <div>
-              <label for="area" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                Área Destino del Mensaje
-              </label>
+              <label for="area" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5"><span data-edit="textos:9">{bloques.textos[9].texto}</span></label>
               <select
                 id="area"
                 name="area"
                 class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
               >
-                <option value="Administración & Cuentas Corrientes">Administración & Cuentas Corrientes</option>
-                <option value="Mesa de Granos & Cereales">Mesa de Granos & Cereales</option>
-                <option value="Sección Hacienda & Remates">Sección Hacienda & Remates</option>
-                <option value="Insumos Agropecuarios & Combustibles">Insumos Agropecuarios & Combustibles</option>
-                <option value="Seguros La Segunda">Seguros La Segunda</option>
+                {directorio.map(item => <option value={item.section}>{item.section}</option>)}
                 <option value="Consejo de Administración / Presidencia">Consejo de Administración / Presidencia</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-              Mensaje o Consulta *
-            </label>
+            <label for="mensaje" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5"><span data-edit="textos:10">{bloques.textos[10].texto}</span></label>
             <textarea
               id="mensaje"
               name="mensaje"
@@ -282,111 +237,84 @@ const faqSchema = {
 
       </div>
     </section>
-
-    <!-- Horarios Oficiales de Atención (Aprobados a partir del 17 de Marzo de 2026) -->
+    </Fragment>
+    <Fragment slot="horarios">
     <section aria-labelledby="horarios-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-4 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-white dark:bg-brand-dark-bg">
-          <ImageZoom
-            src="/assets/institucional/horarios-oficiales-2026.jpg"
-            alt="Comunicado oficial de nuevos horarios de atención en la Cooperativa de Carhué"
-            class="w-full h-auto object-cover rounded-xl"
-            width="400"
-            height="500"
-            loading="lazy"
-            decoding="async"
-          />
+      <div class="space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
+            <span data-edit="textos:22">{bloques.textos[22].texto}</span>
+          </span>
+          <h2 id="horarios-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight"><span data-edit="textos:11">{bloques.textos[11].texto}</span></h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1"><span data-edit="textos:12">{bloques.textos[12].texto}</span></p>
         </div>
 
-        <div class="lg:col-span-8 space-y-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-              RÉGIMEN COMERCIAL VIGENTE
-            </span>
-            <h2 id="horarios-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-              Nuevos Horarios de Atención Oficiales
-            </h2>
-            <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-              Disposición horaria diferenciada por unidad de negocio para una mejor atención al productor y vecino.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {schedules.map((s) => (
-              <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
-                <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 pb-1 border-b border-brand-border dark:border-brand-dark-border">
-                  {s.area}
-                </h3>
-                <span class="text-xs text-brand-primary dark:text-brand-sky font-bold block mb-1">{s.days}</span>
-                <p class="text-xs text-brand-ink dark:text-brand-dark-text font-semibold mb-2">{s.hours}</p>
-                <span class="text-[11px] text-brand-slate dark:text-brand-dark-muted font-medium bg-brand-wash dark:bg-brand-dark-surface px-2 py-0.5 rounded border border-brand-border/60 dark:border-brand-dark-border/60">
-                  {s.note}
-                </span>
-              </div>
-            ))}
-          </div>
+        <div data-list="horarios" class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
+          {bloques.horarios.map((s, index) => (
+            <div data-edit={`horarios:${index}`} class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+              <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 pb-1 border-b border-brand-border dark:border-brand-dark-border">
+                <span data-field="area">{s.area}</span>
+              </h3>
+              <span class="text-xs text-brand-primary dark:text-brand-sky font-bold block mb-1"><span data-field="days">{s.days}</span></span>
+              <p class="text-xs text-brand-ink dark:text-brand-dark-text font-semibold mb-2"><span data-field="hours">{s.hours}</span></p>
+              <span data-optional="note" style={s.note ? undefined : "display:none"} class="text-[11px] text-brand-slate dark:text-brand-dark-muted font-medium bg-brand-wash dark:bg-brand-dark-surface px-2 py-0.5 rounded border border-brand-border/60 dark:border-brand-dark-border/60">
+                <span data-field="note">{s.note}</span>
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-
-    <!-- Directorio Completo -->
+    </Fragment>
+    <Fragment slot="directorio">
     <section aria-labelledby="directorio-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          CENTRAL TELEFÓNICA (02936) 430480
+          <span data-edit="textos:23">{bloques.textos[23].texto}</span>
         </span>
-        <h2 id="directorio-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Directorio Completo de Secciones & Responsables
-        </h2>
-        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-          Contactate de forma directa con cada departamento operativo mediante su número de interno o línea móvil corporativa.
-        </p>
+        <h2 id="directorio-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight"><span data-edit="textos:13">{bloques.textos[13].texto}</span></h2>
+        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1"><span data-edit="textos:14">{bloques.textos[14].texto}</span></p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {directory.map((item) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky transition-colors">
+      <div data-list="directorio" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {directorio.map((item, index) => (
+          <div data-edit={`directorio:${index}`} class="min-w-0 [overflow-wrap:anywhere] bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky transition-colors">
             <div>
               <div class="mb-3.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
                 <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-                  {item.section}
+                  <span data-field="section">{item.section}</span>
                 </h3>
-                {item.contact && (
-                  <span class="text-[11px] text-brand-primary dark:text-brand-sky font-semibold block mt-0.5">
-                    Responsable: {item.contact}
+                <span data-optional="contact" style={item.contact ? undefined : "display:none"} class="text-[11px] text-brand-primary dark:text-brand-sky font-semibold block mt-0.5">
+                    Responsable: <span data-field="contact">{item.contact}</span>
                   </span>
-                )}
               </div>
 
+              <Equipo item={item} />
               <div class="space-y-2.5 text-xs text-brand-slate dark:text-brand-dark-muted">
                 <div class="flex items-center gap-2">
                   <Icon name="phone" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
                   <span class="font-semibold text-brand-ink dark:text-brand-white">
-                    {item.tel}
+                    <span data-field="tel">{item.tel}</span>
                   </span>
                 </div>
 
-                {item.cel && (
-                  <div class="flex items-center gap-2">
+                <div data-optional="cel" style={item.cel ? undefined : "display:none"} class="flex items-center gap-2">
                     <Icon name="chat" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <span class="text-brand-ink dark:text-brand-white font-medium">
-                      Cel: {item.cel}
+                      Cel: <span data-field="cel">{item.cel}</span>
                     </span>
                   </div>
-                )}
 
-                {item.email && (
-                  <div class="flex items-center gap-2">
+                <div data-optional="email" style={item.email ? undefined : "display:none"} class="flex items-center gap-2">
                     <Icon name="mail" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
                     <a href={`mailto:${item.email.split('/')[0].trim()}`} class="text-brand-ink dark:text-brand-white hover:text-brand-primary dark:hover:text-brand-sky focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded truncate">
-                      {item.email}
+                      <span data-field="email">{item.email}</span>
                     </a>
                   </div>
-                )}
 
                 <div class="flex items-center gap-2">
                   <Icon name="pin" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-                  <span>{item.address.includes('Erize') ? item.address : `${item.address} · Carhué`}</span>
+                  <span data-field="address">{item.address}{!/Erize|Espartillar/.test(item.address) && ' · Carhué'}</span>
                 </div>
               </div>
             </div>
@@ -399,60 +327,48 @@ const faqSchema = {
                 <span>Llamar Central</span>
                 <Icon name="phone" class="w-3.5 h-3.5" />
               </a>
-              {item.email && (
-                <a
+              <a data-optional="email" style={item.email ? undefined : "display:none"}
                   href={`mailto:${item.email.split('/')[0].trim()}`}
                   class="font-bold text-brand-slate dark:text-brand-dark-muted hover:text-brand-primary dark:hover:text-brand-sky inline-flex items-center gap-1"
                 >
                   <span>Enviar Correo</span>
                   <Icon name="arrow-right" class="w-3.5 h-3.5" />
                 </a>
-              )}
             </div>
           </div>
         ))}
       </div>
     </section>
-
-    <!-- Acordeones FAQ de Atención (Paso 6 Zero-JS) -->
+    </Fragment>
+    <Fragment slot="preguntas">
     <section aria-labelledby="faq-contacto">
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           PREGUNTAS FRECUENTES
         </span>
-        <h2 id="faq-contacto" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Información Útil para el Asociado
-        </h2>
+        <h2 id="faq-contacto" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight"><span data-edit="textos:15">{bloques.textos[15].texto}</span></h2>
       </div>
 
       <div class="space-y-3">
         <Accordion title="¿Cómo solicitar la apertura o consulta de Cuenta Corriente societaria?">
-          <p>
-            Los productores interesados pueden acercarse a la Mesa de Entradas en San Martín 1000 con CUIT y DNI, o consultar su estado contable a través del conmutador (02936) 430480. También se encuentra habilitado el Portal de Socios web para consulta remota las 24 hs.
-          </p>
+          <p><span data-edit="textos:16">{bloques.textos[16].texto}</span></p>
         </Accordion>
 
         <Accordion title="¿Dónde se retiran las órdenes de compra para Ferretería, Corralón y Autoservicio?">
-          <p>
-            Las compras se realizan de forma directa en cada una de las sucursales centrales de San Martín 1000 identificándose como asociado habilitado, imputándose en cuenta corriente o abonándose con descuentos especiales.
-          </p>
+          <p><span data-edit="textos:17">{bloques.textos[17].texto}</span></p>
         </Accordion>
       </div>
     </section>
-
-    <!-- Mapa / Dirección Central -->
+    </Fragment>
+    <Fragment slot="ubicacion">
     <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 rounded-xl border border-brand-border dark:border-brand-dark-border" aria-labelledby="sede-heading">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
             SEDE CENTRAL
           </span>
-          <h3 id="sede-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white mb-3 tracking-tight">
-            Edificio Central y Casa Matriz
-          </h3>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4">
-            San Martín 1000 esquina 25 de Mayo, Carhué (CP 6430), Partido de Adolfo Alsina, Provincia de Buenos Aires, Argentina.
-          </p>
+          <h3 id="sede-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white mb-3 tracking-tight"><span data-edit="textos:18">{bloques.textos[18].texto}</span></h3>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-4"><span data-edit="textos:19">{bloques.textos[19].texto}</span></p>
           <div class="space-y-2 text-xs text-brand-deep dark:text-brand-white font-semibold">
             <div class="flex items-center gap-2">
               <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
@@ -478,14 +394,14 @@ const faqSchema = {
             loading="lazy"
             decoding="async"
           />
-          <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">Cooperativa Agrícola Ganadera</h4>
-          <p class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">Ltda. de Adolfo Alsina · Carhué</p>
+          <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white"><span data-edit="textos:20">{bloques.textos[20].texto}</span></h4>
+          <p class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium"><span data-edit="textos:21">{bloques.textos[21].texto}</span></p>
           <span class="inline-block mt-3 text-[11px] font-bold text-brand-primary dark:text-brand-sky uppercase tracking-wider bg-brand-wash dark:bg-brand-dark-elevated px-3 py-1 rounded border border-brand-border dark:border-brand-dark-border">
             Sólida, Cercana y Regional
           </span>
         </div>
       </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

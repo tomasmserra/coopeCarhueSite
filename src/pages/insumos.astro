@@ -1,4 +1,5 @@
 ---
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 const bloques = await obtenerBloquesSeccion('insumos');
 const mensajes = bloques.mensajes[0];
@@ -75,62 +76,62 @@ if (Astro.request.method === 'POST') {
   ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Insumos Agropecuarios', href: '/insumos' }]}
 >
+  <PaginaVisual slug="insumos" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
+        <a data-edit="enlaces:0" href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"><span data-edit="textos:0">{bloques.textos[0]?.texto ?? "Inicio"}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
+        <span><span data-edit="textos:1">{bloques.textos[1]?.texto ?? "Secciones"}</span></span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Insumos Agropecuarios"}</span>
+        <span class="text-brand-pale" aria-current="page"><span data-edit="textos:2">{bloques.textos[2]?.texto ?? "Insumos Agropecuarios"}</span></span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        {bloques.textos[3]?.texto ?? "Insumos Agrícolas, Semillas & Combustibles"}
+        <span data-edit="textos:3">{bloques.textos[3]?.texto ?? "Insumos Agrícolas, Semillas & Combustibles"}</span>
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        {bloques.textos[4]?.texto ?? "Soluciones integrales para cada etapa productiva del cultivo y la ganadería. Asesoramiento agronómico a campo, marcas líderes y convenios de canje cereal."}
+        <span data-edit="textos:4">{bloques.textos[4]?.texto ?? "Soluciones integrales para cada etapa productiva del cultivo y la ganadería. Asesoramiento agronómico a campo, marcas líderes y convenios de canje cereal."}</span>
       </p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Destacado Plan Canje Cereal -->
+    </Fragment>
+    <Fragment slot="canje">
     <div class="bg-brand-wash dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div class="space-y-2">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky flex items-center gap-1.5">
           <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky" />
-          <span>{bloques.textos[5]?.texto ?? "BENEFICIO EXCLUSIVO ASOCIADOS"}</span>
+          <span><span data-edit="textos:5">{bloques.textos[5]?.texto ?? "BENEFICIO EXCLUSIVO ASOCIADOS"}</span></span>
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[6]?.texto ?? "Comprá tus insumos con Plan Canje Cereal"}
+          <span data-edit="textos:6">{bloques.textos[6]?.texto ?? "Comprá tus insumos con Plan Canje Cereal"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl leading-relaxed">
-          {bloques.textos[7]?.texto ?? "Financiá tus semillas, fertilizantes y agroquímicos mediante Plan Canje Cereal con asesoramiento técnico personalizado de nuestro equipo de agronomía."}
+          <span data-edit="textos:7">{bloques.textos[7]?.texto ?? "Financiá tus semillas, fertilizantes y agroquímicos mediante Plan Canje Cereal con asesoramiento técnico personalizado de nuestro equipo de agronomía."}</span>
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
         <a
-          href={bloques.enlaces[1]?.destino ?? "#solicitar-cotizacion"}
+          data-edit="enlaces:1" href={bloques.enlaces[1]?.destino ?? "#solicitar-cotizacion"}
           class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap inline-flex items-center gap-2 shadow-xs"
         >
-          <span>{bloques.textos[8]?.texto ?? "Cotizar Insumos"}</span>
+          <span><span data-edit="textos:8">{bloques.textos[8]?.texto ?? "Cotizar Insumos"}</span></span>
           <Icon name="arrow-right" class="w-4 h-4 text-brand-pale" />
         </a>
       </div>
     </div>
-
-    <!-- Líneas de Insumos & Agronomía (Contenido Oficial) -->
+    </Fragment>
+    <Fragment slot="agronomia">
     <section aria-labelledby="agronomia-heading" class="space-y-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[9]?.texto ?? "SECCIÓN AGRONOMÍA"}
+          <span data-edit="textos:9">{bloques.textos[9]?.texto ?? "SECCIÓN AGRONOMÍA"}</span>
         </span>
         <h2 id="agronomia-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[10]?.texto ?? "Paleta Completa de Insumos para el Productor"}
+          <span data-edit="textos:10">{bloques.textos[10]?.texto ?? "Paleta Completa de Insumos para el Productor"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-2 max-w-3xl leading-relaxed">
-          {bloques.textos[11]?.texto ?? "Mediante una atención personalizada, ponemos al alcance insumos e información de las últimas tecnologías aplicadas a la producción de la zona. Gracias a nuestro vínculo comercial con laboratorios de agroquímicos, semilleros y distribuidores de fertilizantes, ofrecemos soluciones acordes a las necesidades de nuestra área de influencia."}
+          <span data-edit="textos:11">{bloques.textos[11]?.texto ?? "Mediante una atención personalizada, ponemos al alcance insumos e información de las últimas tecnologías aplicadas a la producción de la zona. Gracias a nuestro vínculo comercial con laboratorios de agroquímicos, semilleros y distribuidores de fertilizantes, ofrecemos soluciones acordes a las necesidades de nuestra área de influencia."}</span>
         </p>
       </div>
 
@@ -138,38 +139,37 @@ if (Astro.request.method === 'POST') {
         <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="sprout" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>{bloques.textos[12]?.texto ?? "Agroquímicos"}</span>
+            <span><span data-edit="textos:12">{bloques.textos[12]?.texto ?? "Agroquímicos"}</span></span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            {bloques.textos[13]?.texto ?? "Amplio stock de toda la línea de glifosatos y herbicidas para el control de malezas latifoliadas tanto en barbechos como en cultivos de gramíneas de invierno y verano."}
+            <span data-edit="textos:13">{bloques.textos[13]?.texto ?? "Amplio stock de toda la línea de glifosatos y herbicidas para el control de malezas latifoliadas tanto en barbechos como en cultivos de gramíneas de invierno y verano."}</span>
           </p>
         </div>
 
         <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>{bloques.textos[14]?.texto ?? "Fertilizantes"}</span>
+            <span><span data-edit="textos:14">{bloques.textos[14]?.texto ?? "Fertilizantes"}</span></span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            {bloques.textos[15]?.texto ?? "Toda la línea de fertilizantes fosforados, nitrogenados y mezclas físicas y químicas para responder a la demanda en siembra directa y alcanzar los rendimientos potenciales de la zona, con servicio de distribución al campo."}
+            <span data-edit="textos:15">{bloques.textos[15]?.texto ?? "Toda la línea de fertilizantes fosforados, nitrogenados y mezclas físicas y químicas para responder a la demanda en siembra directa y alcanzar los rendimientos potenciales de la zona, con servicio de distribución al campo."}</span>
           </p>
         </div>
 
         <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>{bloques.textos[16]?.texto ?? "Semillas y Semillero Propio"}</span>
+            <span><span data-edit="textos:16">{bloques.textos[16]?.texto ?? "Semillas y Semillero Propio"}</span></span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            {bloques.textos[17]?.texto ?? "Semilla de primera multiplicación en trigo producida por nuestro semillero. Además disponemos de cebada, verdeos de invierno, pasturas consociadas y cultivos de verano (girasol, sorgos graníferos y forrajeros) de marcas líderes."}
+            <span data-edit="textos:17">{bloques.textos[17]?.texto ?? "Semilla de primera multiplicación en trigo producida por nuestro semillero. Además disponemos de cebada, verdeos de invierno, pasturas consociadas y cultivos de verano (girasol, sorgos graníferos y forrajeros) de marcas líderes."}</span>
           </p>
         </div>
       </div>
     </section>
-
+    </Fragment>
+    <Fragment slot="buscador">
     {insumos.length > 0 && (
-    <>
-    <!-- Buscador y Filtro por Categoría Zero-JS -->
     <section aria-labelledby="buscador-insumos">
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-2xs space-y-4">
         
@@ -193,7 +193,7 @@ if (Astro.request.method === 'POST') {
             type="submit"
             class="bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3 rounded-xl transition-colors shrink-0 shadow-xs inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>{bloques.textos[18]?.texto ?? "Buscar"}</span>
+            <span><span data-edit="textos:18">{bloques.textos[18]?.texto ?? "Buscar"}</span></span>
             <Icon name="arrow-right" class="w-3.5 h-3.5" />
           </button>
 
@@ -202,7 +202,7 @@ if (Astro.request.method === 'POST') {
               href={`/insumos?rubro=${encodeURIComponent(selectedCat)}`}
               class="px-4 py-3 text-xs font-bold text-brand-slate dark:text-brand-dark-muted hover:underline flex items-center justify-center"
             >
-              {bloques.textos[19]?.texto ?? "Borrar filtro"}
+              <span data-edit="textos:19">{bloques.textos[19]?.texto ?? "Borrar filtro"}</span>
             </a>
           )}
         </form>
@@ -210,7 +210,7 @@ if (Astro.request.method === 'POST') {
         <!-- Pestañas de Rubro Zero-JS -->
         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-brand-border/60 dark:border-brand-dark-border/60">
           <span class="text-xs font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider mr-2">
-            {bloques.textos[20]?.texto ?? "Rubros:"}
+            <span data-edit="textos:20">{bloques.textos[20]?.texto ?? "Rubros:"}</span>
           </span>
           {categories.map((cat) => {
             const isActive = selectedCat === cat;
@@ -232,16 +232,18 @@ if (Astro.request.method === 'POST') {
 
       </div>
     </section>
-
-    <!-- Catálogo de Insumos -->
+    )}
+    </Fragment>
+    <Fragment slot="catalogo">
+    {insumos.length > 0 && (
     <section aria-labelledby="catalogo-heading">
       <div class="flex items-center justify-between mb-6 pb-2 border-b border-brand-border dark:border-brand-dark-border">
         <div>
           <h2 id="catalogo-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            {bloques.textos[21]?.texto ?? "Catálogo Disponible ("}{filteredInsumos.length})
+            <span data-edit="textos:21">{bloques.textos[21]?.texto ?? "Catálogo Disponible ("}</span>{filteredInsumos.length})
           </h2>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
-            {bloques.textos[22]?.texto ?? "Líneas oficiales y convenios con garantía de origen."}
+            <span data-edit="textos:22">{bloques.textos[22]?.texto ?? "Líneas oficiales y convenios con garantía de origen."}</span>
           </p>
         </div>
       </div>
@@ -250,7 +252,7 @@ if (Astro.request.method === 'POST') {
         {filteredInsumos.map((item, idx) => {
           const modalId = `modal-insumo-${idx}`;
           return (
-            <div class="interactive-card bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
+            <div data-edit={`catalogo:${item._id || item.id}`} class="interactive-card bg-brand-white dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border p-6 shadow-xs flex flex-col justify-between hover:border-brand-sky hover:-translate-y-1 hover:shadow-md transition-all duration-200">
               <div>
                 <div class="flex justify-between items-start gap-2 mb-2">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-elevated px-2.5 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">
@@ -258,7 +260,7 @@ if (Astro.request.method === 'POST') {
                   </span>
                   {item.featured && (
                     <span class="text-[10px] font-bold text-amber-800 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 px-2 py-0.5 rounded">
-                      {bloques.textos[23]?.texto ?? "Destacado"}
+                      <span data-edit="textos:23">{bloques.textos[23]?.texto ?? "Destacado"}</span>
                     </span>
                   )}
                 </div>
@@ -285,14 +287,14 @@ if (Astro.request.method === 'POST') {
                   class="text-brand-primary dark:text-brand-sky font-bold hover:underline inline-flex items-center gap-1 group/link"
                 >
                   <Icon name="info" class="w-3.5 h-3.5" />
-                  <span>{bloques.textos[24]?.texto ?? "Ficha Técnica"}</span>
+                  <span><span data-edit="textos:24">{bloques.textos[24]?.texto ?? "Ficha Técnica"}</span></span>
                 </a>
 
                 <a
-                  href={bloques.enlaces[2]?.destino ?? "#solicitar-cotizacion"}
+                  data-edit="enlaces:2" href={bloques.enlaces[2]?.destino ?? "#solicitar-cotizacion"}
                   class="btn-press bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-primary hover:text-white dark:hover:bg-brand-sky dark:hover:text-brand-deep text-brand-deep dark:text-brand-dark-text font-bold px-3 py-1.5 rounded-lg transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-1 group"
                 >
-                  <span>{bloques.textos[25]?.texto ?? "Consultar"}</span>
+                  <span><span data-edit="textos:25">{bloques.textos[25]?.texto ?? "Consultar"}</span></span>
                   <Icon name="arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </a>
               </div>
@@ -302,7 +304,7 @@ if (Astro.request.method === 'POST') {
                 <div class="space-y-4">
                   <div class="p-4 bg-brand-wash dark:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border">
                     <h4 class="font-bold text-xs uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-1">
-                      {bloques.textos[26]?.texto ?? "Descripción del Insumo"}
+                      <span data-edit="textos:26">{bloques.textos[26]?.texto ?? "Descripción del Insumo"}</span>
                     </h4>
                     <p class="text-xs leading-relaxed text-brand-ink dark:text-brand-dark-text">
                       {item.description}
@@ -310,18 +312,18 @@ if (Astro.request.method === 'POST') {
                   </div>
 
                   <div class="space-y-2 text-xs">
-                    <p><strong>{bloques.textos[27]?.texto ?? "Rubro Técnico:"}</strong> {item.category}</p>
-                    <p><strong>{bloques.textos[28]?.texto ?? "Responsable Técnico:"}</strong> {item.contactPerson || 'Ingeniería Agronómica Cooperativa Carhué'}</p>
-                    <p><strong>{bloques.textos[29]?.texto ?? "Condiciones de Adquisición:"}</strong> {bloques.textos[30]?.texto ?? "Disponible con pago contado, cuenta corriente o Plan Canje Cereal con bonificación impositiva."}</p>
+                    <p><strong><span data-edit="textos:27">{bloques.textos[27]?.texto ?? "Rubro Técnico:"}</span></strong> {item.category}</p>
+                    <p><strong><span data-edit="textos:28">{bloques.textos[28]?.texto ?? "Responsable Técnico:"}</span></strong> {item.contactPerson || 'Ingeniería Agronómica Cooperativa Carhué'}</p>
+                    <p><strong><span data-edit="textos:29">{bloques.textos[29]?.texto ?? "Condiciones de Adquisición:"}</span></strong> <span data-edit="textos:30">{bloques.textos[30]?.texto ?? "Disponible con pago contado, cuenta corriente o Plan Canje Cereal con bonificación impositiva."}</span></p>
                   </div>
 
                   <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex justify-end">
                     <a
-                      href={bloques.enlaces[3]?.destino ?? "tel:02936430480"}
+                      data-edit="enlaces:3" href={bloques.enlaces[3]?.destino ?? "tel:02936430480"}
                       class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg font-bold text-xs"
                     >
                       <Icon name="phone" class="w-3.5 h-3.5" />
-                      <span>{bloques.textos[31]?.texto ?? "Llamar al Conmutador: (02936) 430480"}</span>
+                      <span><span data-edit="textos:31">{bloques.textos[31]?.texto ?? "Llamar al Conmutador: (02936) 430480"}</span></span>
                     </a>
                   </div>
                 </div>
@@ -334,60 +336,59 @@ if (Astro.request.method === 'POST') {
         {filteredInsumos.length === 0 && (
           <div class="col-span-full py-12 text-center bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border">
             <p class="text-sm font-semibold text-brand-slate dark:text-brand-dark-muted">
-              {bloques.textos[32]?.texto ?? "No se encontraron insumos bajo los criterios seleccionados."}
+              <span data-edit="textos:32">{bloques.textos[32]?.texto ?? "No se encontraron insumos bajo los criterios seleccionados."}</span>
             </p>
-            <a href={bloques.enlaces[4]?.destino ?? "/insumos"} class="text-brand-primary dark:text-brand-sky font-bold text-xs underline mt-2 inline-block">
-              {bloques.textos[33]?.texto ?? "Ver catálogo completo"}
+            <a data-edit="enlaces:4" href={bloques.enlaces[4]?.destino ?? "/insumos"} class="text-brand-primary dark:text-brand-sky font-bold text-xs underline mt-2 inline-block">
+              <span data-edit="textos:33">{bloques.textos[33]?.texto ?? "Ver catálogo completo"}</span>
             </a>
           </div>
         )}
       </div>
     </section>
-    </>
     )}
-
-    <!-- Galería de Depósitos, Stock e Ingeniería Agronómica -->
+    </Fragment>
+    <Fragment slot="galeria">
     <section aria-labelledby="galeria-insumos-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[34]?.texto ?? "CAPACIDAD Y PRESENCIA EN LOTE"}
+          <span data-edit="textos:34">{bloques.textos[34]?.texto ?? "CAPACIDAD Y PRESENCIA EN LOTE"}</span>
         </span>
         <h2 id="galeria-insumos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[35]?.texto ?? "Nuestros Depósitos & Acompañamiento Técnico a Campo"}
+          <span data-edit="textos:35">{bloques.textos[35]?.texto ?? "Nuestros Depósitos & Acompañamiento Técnico a Campo"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          {bloques.textos[36]?.texto ?? "Infraestructura de almacenamiento para semillas, fertilizantes y agroquímicos, logística de entrega al campo y acompañamiento agronómico en cada campaña."}
+          <span data-edit="textos:36">{bloques.textos[36]?.texto ?? "Infraestructura de almacenamiento para semillas, fertilizantes y agroquímicos, logística de entrega al campo y acompañamiento agronómico en cada campaña."}</span>
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {contenido.tarjetas.map((tarjeta) => (
-          <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
+      <div data-list="tarjetas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {contenido.tarjetas.map((tarjeta, index) => (
+          <figure data-edit={`tarjetas:${index}`} class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
             <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
               <ImageZoom src={tarjeta.imagen} alt={tarjeta.alt} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" width="400" height="300" loading="lazy" decoding="async" />
             </div>
             <figcaption class="p-4 text-xs">
-              <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{tarjeta.titulo}</strong>
-              <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">{tarjeta.descripcion}</span>
+              <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-field="titulo">{tarjeta.titulo}</span></strong>
+              <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]"><span data-field="descripcion">{tarjeta.descripcion}</span></span>
             </figcaption>
           </figure>
         ))}
       </div>
     </section>
-
-    <!-- FORMULARIO DE CONSULTA & COTIZACIÓN (Server-Side Action Zero-JS) -->
+    </Fragment>
+    <Fragment slot="consulta">
     <section id="solicitar-cotizacion" aria-labelledby="formulario-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-12 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm">
       <div class="max-w-3xl mx-auto space-y-6">
         
         <div class="text-center space-y-2">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            {bloques.textos[37]?.texto ?? "ATENCIÓN PERSONALIZADA A CAMPO"}
+            <span data-edit="textos:37">{bloques.textos[37]?.texto ?? "ATENCIÓN PERSONALIZADA A CAMPO"}</span>
           </span>
           <h2 id="formulario-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            {bloques.textos[38]?.texto ?? "Solicitar Cotización de Insumos o Combustible"}
+            <span data-edit="textos:38">{bloques.textos[38]?.texto ?? "Solicitar Cotización de Insumos o Combustible"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
-            {bloques.textos[39]?.texto ?? "Completá este formulario y el equipo de ingenieros agrónomos de la Cooperativa te enviará una propuesta técnica con opciones de financiamiento y canje cereal."}
+            <span data-edit="textos:39">{bloques.textos[39]?.texto ?? "Completá este formulario y el equipo de ingenieros agrónomos de la Cooperativa te enviará una propuesta técnica con opciones de financiamiento y canje cereal."}</span>
           </p>
         </div>
 
@@ -408,14 +409,14 @@ if (Astro.request.method === 'POST') {
         <form method="POST" action="#solicitar-cotizacion" class="space-y-4">
           <!-- Campo Honeypot Anti-Spam Zero-JS (invisible para humanos, cazador de bots) -->
           <div class="sr-only" aria-hidden="true">
-            <label for="empresa_verificacion">{bloques.textos[40]?.texto ?? "No completar este campo:"}</label>
+            <label for="empresa_verificacion"><span data-edit="textos:40">{bloques.textos[40]?.texto ?? "No completar este campo:"}</span></label>
             <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="nombre" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                {bloques.textos[41]?.texto ?? "Nombre y Apellido / Razón Social *"}
+                <span data-edit="textos:41">{bloques.textos[41]?.texto ?? "Nombre y Apellido / Razón Social *"}</span>
               </label>
               <input
                 type="text"
@@ -429,7 +430,7 @@ if (Astro.request.method === 'POST') {
 
             <div>
               <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                {bloques.textos[42]?.texto ?? "Teléfono de Contacto (con código de área) *"}
+                <span data-edit="textos:42">{bloques.textos[42]?.texto ?? "Teléfono de Contacto (con código de área) *"}</span>
               </label>
               <input
                 type="tel"
@@ -445,24 +446,24 @@ if (Astro.request.method === 'POST') {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="insumo_interes" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                {bloques.textos[43]?.texto ?? "Línea o Insumo Requerido"}
+                <span data-edit="textos:43">{bloques.textos[43]?.texto ?? "Línea o Insumo Requerido"}</span>
               </label>
               <select
                 id="insumo_interes"
                 name="insumo_interes"
                 class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
               >
-                <option value="Semillas de Siembra">{bloques.textos[44]?.texto ?? "Semillas de Siembra (Maíz, Soja, Girasol, Trigo)"}</option>
-                <option value="Fertilizantes (Urea, MAP, DAP)">{bloques.textos[45]?.texto ?? "Fertilizantes (Urea, MAP, DAP)"}</option>
-                <option value="Fitosanitarios">{bloques.textos[46]?.texto ?? "Fitosanitarios & Coadyuvantes"}</option>
-                <option value="Combustibles PUMA Energy a Campo">{bloques.textos[47]?.texto ?? "Combustibles PUMA Energy (Gasoil Agro a Chacra)"}</option>
-                <option value="Nutrición Animal y Sales">{bloques.textos[48]?.texto ?? "Nutrición Animal, Balanceados y Sales"}</option>
+                <option value="Semillas de Siembra" data-edit="textos:44">{bloques.textos[44]?.texto ?? "Semillas de Siembra (Maíz, Soja, Girasol, Trigo)"}</option>
+                <option value="Fertilizantes (Urea, MAP, DAP)" data-edit="textos:45">{bloques.textos[45]?.texto ?? "Fertilizantes (Urea, MAP, DAP)"}</option>
+                <option value="Fitosanitarios" data-edit="textos:46">{bloques.textos[46]?.texto ?? "Fitosanitarios & Coadyuvantes"}</option>
+                <option value="Combustibles PUMA Energy a Campo" data-edit="textos:47">{bloques.textos[47]?.texto ?? "Combustibles PUMA Energy (Gasoil Agro a Chacra)"}</option>
+                <option value="Nutrición Animal y Sales" data-edit="textos:48">{bloques.textos[48]?.texto ?? "Nutrición Animal, Balanceados y Sales"}</option>
               </select>
             </div>
 
             <div>
               <label for="hectareas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                {bloques.textos[49]?.texto ?? "Superficie Estimada (Hectáreas)"}
+                <span data-edit="textos:49">{bloques.textos[49]?.texto ?? "Superficie Estimada (Hectáreas)"}</span>
               </label>
               <input
                 type="text"
@@ -479,7 +480,7 @@ if (Astro.request.method === 'POST') {
               type="submit"
               class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
             >
-              <span>{bloques.textos[50]?.texto ?? "Enviar Solicitud al Equipo"}</span>
+              <span><span data-edit="textos:50">{bloques.textos[50]?.texto ?? "Enviar Solicitud al Equipo"}</span></span>
               <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
             </button>
           </div>
@@ -487,31 +488,32 @@ if (Astro.request.method === 'POST') {
 
       </div>
     </section>
-
-    <!-- Contactos Directos Equipo de Agronomía -->
+    </Fragment>
+    <Fragment slot="contactos">
     <section aria-labelledby="contacto-insumos-heading" class="space-y-6">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[51]?.texto ?? "EQUIPO TÉCNICO DE AGRONOMÍA · SAN MARTÍN 1000"}
+          <span data-edit="textos:51">{bloques.textos[51]?.texto ?? "EQUIPO DE AGRONOMÍA · SAN MARTÍN 1000"}</span>
         </span>
         <h2 id="contacto-insumos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[52]?.texto ?? "Contacto Directo Sección Insumos"}
+          <span data-edit="textos:52">{bloques.textos[52]?.texto ?? "Contacto Directo Sección Insumos"}</span>
         </h2>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-1">
-          {bloques.textos[53]?.texto ?? "Comunicate directamente con nuestros ingenieros agrónomos o a través del conmutador central (02936) 430480."}
+          <span data-edit="textos:53">{bloques.textos[53]?.texto ?? "Comunicate con el equipo de Agronomía o llamá al conmutador central (02936) 430480."}</span>
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {contenido.contactos.map((contacto) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-2">
-            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">{contacto.nombre}</h3>
-            <p class="text-xs text-brand-slate dark:text-brand-dark-muted">{bloques.textos[54]?.texto ?? "Cel:"} <a href={`tel:${contacto.telefono.replace(/[^+0-9]/g, '')}`} class="font-semibold text-brand-ink dark:text-brand-white hover:underline">{contacto.telefono}</a></p>
-            <p class="text-xs"><a href={`mailto:${contacto.email}`} class="text-brand-primary dark:text-brand-sky underline font-medium">{contacto.email}</a></p>
+      <div data-list="contactos" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {contenido.contactos.map((contacto, index) => (
+          <div data-edit={`contactos:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-2">
+            <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white"><span data-field="nombre">{contacto.nombre}</span></h3>
+            <p class="text-xs" data-field="cargo">{contacto.cargo}</p>
+            <p class="text-xs text-brand-slate dark:text-brand-dark-muted"><span data-edit="textos:54">{bloques.textos[54]?.texto ?? "Cel:"}</span> <a href={`tel:${contacto.telefono.replace(/[^+0-9]/g, '')}`} class="font-semibold text-brand-ink dark:text-brand-white hover:underline"><span data-field="telefono">{contacto.telefono}</span></a></p>
+            <p class="text-xs break-all"><a href={`mailto:${contacto.email}`} class="text-brand-primary dark:text-brand-sky underline font-medium"><span data-field="email">{contacto.email}</span></a></p>
           </div>
         ))}
       </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

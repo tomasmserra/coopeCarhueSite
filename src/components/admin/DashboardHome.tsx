@@ -237,7 +237,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/backoffice/insumos"
+            href="/backoffice/secciones?seccion=insumos"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Gestionar Insumos</span>
@@ -417,7 +417,7 @@ export default function DashboardHome() {
           </a>
 
           <a
-            href="/backoffice/noticias"
+            href="/backoffice/noticias/nueva"
             className="p-4 rounded-xl border border-brand-border bg-slate-50/50 hover:bg-brand-wash hover:border-brand-sky/60 transition-all flex items-start gap-3.5 group"
           >
             <div className="w-10 h-10 rounded-lg bg-brand-primary text-brand-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-brand-deep transition-colors">

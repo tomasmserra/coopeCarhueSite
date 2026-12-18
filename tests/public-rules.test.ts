@@ -87,6 +87,8 @@ describe('AGENTS.md compliance & site integrity', () => {
     const layout = fs.readFileSync(path.join(ROOT, 'src', 'layouts', 'BaseLayout.astro'), 'utf-8');
     const hero = fs.readFileSync(path.join(ROOT, 'src', 'components', 'public', 'Hero.astro'), 'utf-8');
     assert.ok(layout.includes("foundingDate: '1946-11-14'"));
-    assert.ok(hero.includes('1946'));
+    const defaults = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/secciones-bloques.json'), 'utf-8'));
+    assert.ok(hero.includes('textos[0].texto'));
+    assert.match(defaults.inicio.textos[0].texto, /1946/);
   });
 });

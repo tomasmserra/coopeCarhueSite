@@ -1,49 +1,79 @@
 ---
-import BrandWave from './BrandWave.astro';
+import { botonesDe, filas, variablesSlide, variablesPanel, estiloBotonPanel } from '@/lib/portada';
+interface Props { botonesPanel: Record<string,string>[]; textos: Record<string,string>[]; fondo: Record<string,string>; diapositivas: Record<string,string>[] }
+const { textos, fondo, diapositivas } = Astro.props;
+const total = diapositivas.length;
+function atributosBoton(i: number) {
+  const estilo = estiloBotonPanel(fondo, Astro.props.botonesPanel[i]);
+  return { 'data-edit': 'botonesPanel:' + i, 'data-personalizado': estilo.personalizado || undefined, style: estilo.variables };
+}
 import Icon from './Icon.astro';
+
+// Alternar entre dos animaciones reinicia los cinco segundos al usar las flechas,
+// incluso si el ciclo automático ya pasó por la diapositiva elegida.
+const banks = ['a', 'b'];
+// Evita que el redondeo del porcentaje deje dos imágenes visibles al pausar en el límite.
+const frames = `{ 0% { visibility:visible } ${100 / total}%, 100% { visibility:hidden } }`;
+const rotation = banks.map(bank => `@keyframes portada-${bank} ${frames}`).join('\n') +
+  diapositivas.map((_, i) => `
+    [data-carrusel]:has(> input[data-index="${i}"]:checked) { --inicio: ${i} }
+    [data-carrusel] > input[data-index="${i}"]:checked ~ article[data-slide="${i}"] { visibility:visible }
+  `).join('\n');
 ---
 
 <section class="relative bg-brand-deep text-brand-white overflow-hidden" aria-label="Presentación institucional">
+  <h1 class="sr-only" data-edit="textos:0">{textos[0].texto}</h1>
   <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[500px]">
-    
-    <!-- Columna Izquierda: Mensaje Central -->
-    <div class="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 py-16 lg:py-20 z-10">
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-brand-white mb-6">
-        <span class="block text-brand-pale text-xs sm:text-sm font-bold tracking-widest uppercase mb-4">
-          Cooperativa Agrícola Ganadera de Carhué · Desde 1946
-        </span>
-        El campo nos une.<br />
-        <span class="text-brand-sky">La cooperación</span> nos mueve.
-      </h1>
-      <p class="text-base sm:text-lg text-brand-pale/95 max-w-xl leading-relaxed mb-8">
-        Estamos cerca de quienes producen, trabajan y hacen crecer nuestra comunidad. Servicios integrales en cereales, hacienda, insumos y seguros en Adolfo Alsina.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-4">
-        <a
-          href="/cereales"
-          class="btn-press inline-flex items-center gap-2 bg-brand-white text-brand-primary hover:bg-brand-pale font-bold text-sm px-6 py-3.5 rounded transition-all duration-150 shadow-md hover:shadow-lg hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-        >
-          <span>Pizarra de Granos</span>
-          <Icon name="arrow-right" class="w-4 h-4 text-brand-primary group-hover:translate-x-1 transition-transform" />
-        </a>
-        <a
-          href="/hacienda"
-          class="btn-press inline-flex items-center gap-2 border border-brand-sky text-brand-white hover:bg-brand-sky/20 font-bold text-sm px-6 py-3.5 rounded transition-all duration-150 hover:-translate-y-0.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
-        >
-          <span>Próximos Remates</span>
-          <Icon name="arrow-right" class="w-4 h-4 text-brand-sky group-hover:translate-x-1 transition-transform" />
-        </a>
-      </div>
+    {total > 1 && <style is:inline set:html={rotation} />}
+    <div data-carrusel data-edit="diapositivas:0" class="relative lg:col-span-7 grid bg-brand-deep" role="region" aria-label="Destacados" aria-roledescription="carrusel" style={{'--total':total}}>
+      {total > 1 && <>
+        <input type="checkbox" class="sr-only" id="pausa-portada" aria-label="Pausar rotación de destacados" />
+        <label for="pausa-portada" class="absolute z-10 right-6 bottom-8 cursor-pointer rounded-full border border-brand-white/50 p-3">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="pausar" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+            <path class="reanudar" d="M3 1l11 7-11 7z"/>
+          </svg>
+        </label>
+        {banks.map(bank => diapositivas.map((slide,i) => (
+          <input class="sr-only" type="radio" name="portada" data-bank={bank} data-index={i}
+            id={`portada-${bank}-${i}`} checked={bank==='a' && i===0}
+            aria-label={slide.title || slide.alt || 'Diapositiva '+(i+1)} />
+        )))}
+      </>}
+      {diapositivas.map((slide,i) => (
+          <article data-slide={i} style={{'--indice':i, ...variablesSlide(slide)}} class="relative isolate flex flex-col justify-end min-h-[360px] px-6 sm:px-10 pt-10 pb-8 gap-5">
+            <img src={slide.src} alt={slide.alt} style={{opacity: Number(slide.opacidad) / 100}} class="absolute inset-0 -z-20 w-full h-full object-cover" />
+            <div class="absolute inset-0 -z-10 bg-gradient-to-t from-brand-deep via-brand-deep/40 to-transparent"></div>
+            <div class="grid flex-1 grid-rows-[1fr_auto_1fr] gap-3">
+              {filas.map(fila => (
+                <div data-fila={fila} class="flex flex-col gap-5 last:justify-end">
+                  {slide.posTexto.startsWith(fila) &&
+                    <h2 data-pos={slide.posTexto} class="font-extrabold tracking-tight break-words">{slide.title}</h2>}
+                  {slide.posBotones.startsWith(fila) &&
+                    <div data-botones data-pos={slide.posBotones} class="flex flex-wrap gap-3">
+                      {botonesDe(slide.botones).map(b => (
+                        <a href={b.destino} target={/^https?:/i.test(b.destino) ? '_blank' : undefined} rel="noopener noreferrer">{b.texto}</a>
+                      ))}
+                    </div>}
+                </div>
+              ))}
+            </div>
+            {total > 1 && <div data-controles class="flex items-center gap-3">
+              {banks.map(bank => <label data-to={bank} for={`portada-${bank}-${(i+total-1)%total}`} aria-label="Anterior">‹</label>)}
+              <span class="text-sm font-bold tabular-nums">{i+1} / {total}</span>
+              {banks.map(bank => <label data-to={bank} for={`portada-${bank}-${(i+1)%total}`} aria-label="Siguiente">›</label>)}
+            </div>}
+          </article>
+      ))}
     </div>
 
     <!-- Columna Derecha: Tarjeta Institucional de Identidad -->
-    <div class="lg:col-span-5 bg-gradient-to-br from-brand-wash to-brand-pale/60 dark:from-brand-dark-surface dark:to-brand-dark-elevated text-brand-deep dark:text-brand-dark-text relative flex flex-col justify-center p-8 sm:p-12 overflow-hidden border-t lg:border-t-0 lg:border-l border-brand-sky/30 dark:border-brand-dark-border">
-      
-      <!-- Fondo decorativo con ondas -->
+    <div data-panel-derecho style={variablesPanel(fondo)} data-edit="fondo:0" class="lg:col-span-5 bg-gradient-to-br from-brand-wash to-brand-pale/60 dark:from-brand-dark-surface dark:to-brand-dark-elevated text-brand-deep dark:text-brand-dark-text relative flex flex-col justify-center p-8 sm:p-12 overflow-hidden border-t lg:border-t-0 lg:border-l border-brand-sky/30 dark:border-brand-dark-border">
+
+      <img data-fondo src={fondo.src || undefined} hidden={!fondo.src} alt="" style={{opacity: Number(fondo.opacidad) / 100}} class="absolute inset-0 w-full h-full object-cover" />
       <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-brand-sky/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-md mx-auto lg:mx-0">
+      <div class="relative z-10 min-w-0 w-full max-w-md mx-auto lg:mx-0">
         <div class="flex items-center gap-3 mb-6">
           <img
             src="/assets/brand/logo-coop-color.png"
@@ -57,43 +87,43 @@ import Icon from './Icon.astro';
           />
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block">
-              ADOLFO ALSINA · BS. AS.
+              <span data-edit="textos:18">{textos[18].texto}</span>
             </span>
             <span class="text-xs text-brand-slate dark:text-brand-dark-muted font-semibold">
-              Fundada en 1946 · Asociada a A.C.A.
+              <span data-edit="textos:19">{textos[19].texto}</span>
             </span>
           </div>
         </div>
 
         <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-deep dark:text-brand-dark-text leading-tight mb-3">
-          Juntos,<br />más cerca.
+          <span data-edit="textos:20">{textos[20].texto}</span><br /><span data-edit="textos:21">{textos[21].texto}</span>
         </h2>
         <div class="w-16 h-1.5 bg-brand-sky rounded-full mb-4" aria-hidden="true"></div>
 
         <p class="text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6">
-          Asesoramiento agronómico, acopio y comercialización con solidez financiera, transparencia y atención personalizada.
+          <span data-edit="textos:22">{textos[22].texto}</span>
         </p>
 
-        <div class="grid grid-cols-3 gap-2.5 text-xs font-bold text-brand-deep">
+        <div data-servicios class="grid grid-cols-1 min-[410px]:grid-cols-3 gap-2.5 text-xs font-bold text-brand-deep">
           <a
-            href="/insumos"
+            {...atributosBoton(0)} href="/insumos"
             class="group flex items-center justify-between p-2.5 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
           >
-            <span>Insumos</span>
+            <span><span data-edit="textos:23">{textos[23].texto}</span></span>
             <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform shrink-0" />
           </a>
           <a
-            href="/seguros"
+            {...atributosBoton(1)} href="/seguros"
             class="group flex items-center justify-between p-2.5 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
           >
-            <span>Seguros</span>
+            <span><span data-edit="textos:24">{textos[24].texto}</span></span>
             <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform shrink-0" />
           </a>
           <a
-            href="/contacto"
+            {...atributosBoton(2)} href="/contacto"
             class="group flex items-center justify-between p-2.5 bg-brand-white dark:bg-brand-dark-surface rounded border border-brand-border dark:border-brand-dark-border dark:text-brand-dark-text hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
           >
-            <span>Sucursales</span>
+            <span><span data-edit="textos:25">{textos[25].texto}</span></span>
             <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 transition-transform shrink-0" />
           </a>
         </div>
@@ -101,34 +131,34 @@ import Icon from './Icon.astro';
         <!-- Accesos para Socios & Cuentas -->
         <div class="mt-4 pt-4 border-t border-brand-border/70 dark:border-brand-dark-border">
           <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-2.5">
-            Gestión de Socios & Portales
+            <span data-edit="textos:26">{textos[26].texto}</span>
           </span>
-          <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+          <div data-portales class="grid grid-cols-2 gap-2.5 text-xs font-bold">
             <a
-              href="https://portal.cooperativacarhue.com.ar"
+              {...atributosBoton(3)} href="https://portal.cooperativacarhue.com.ar"
               target="_blank"
               rel="noopener noreferrer"
               class="group flex items-center justify-between p-3 bg-brand-primary text-brand-white rounded hover:bg-brand-deep dark:bg-brand-sky dark:text-brand-deep dark:hover:bg-brand-white hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
             >
-              <span>Portal Socios</span>
+              <span><span data-edit="textos:27">{textos[27].texto}</span></span>
               <Icon name="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </a>
             <a
-              href="https://www.agrocanje.com.ar/"
+              {...atributosBoton(4)} href="https://www.agrocanje.com.ar/"
               target="_blank"
               rel="noopener noreferrer"
               class="group flex items-center justify-between p-3 bg-brand-white dark:bg-brand-dark-surface text-brand-deep dark:text-brand-dark-text rounded border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
             >
-              <span>Agrocanje</span>
+              <span><span data-edit="textos:28">{textos[28].texto}</span></span>
               <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </a>
             <a
-              href="/administracion"
+              {...atributosBoton(5)} href="/administracion"
               class="col-span-2 group flex items-center justify-between p-3 bg-brand-white dark:bg-brand-dark-surface text-brand-deep dark:text-brand-dark-text rounded border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
             >
               <span class="inline-flex items-center gap-2">
                 <Icon name="calculator" class="w-3.5 h-3.5 text-brand-sky shrink-0" />
-                <span>Administración</span>
+                <span><span data-edit="textos:29">{textos[29].texto}</span></span>
               </span>
               <Icon name="arrow-up-right" class="w-3.5 h-3.5 text-brand-sky group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
             </a>
@@ -137,9 +167,60 @@ import Icon from './Icon.astro';
       </div>
 
     </div>
-
   </div>
-
-  <!-- Onda divisoria inferior -->
-  <BrandWave variant="bottom" className="text-brand-wash dark:text-brand-dark-canvas" />
 </section>
+
+<style is:global>
+  [data-panel-derecho] { overflow-wrap:anywhere }
+  [data-panel-derecho] h2 { font-size:calc(1.875rem * var(--tam-titulo)); line-height:1.15 }
+  @media (min-width:640px) { [data-panel-derecho] h2 { font-size:calc(2.25rem * var(--tam-titulo)) } }
+  [data-panel-derecho] h2 span { color:var(--tono-titulo,inherit) }
+  [data-panel-derecho] :is(p,span) > span[data-edit]:not(a *) { font-size:max(11px,var(--tam-textos)); color:var(--tono-textos,inherit) }
+  [data-panel-derecho] [data-servicios] { grid-template-columns:repeat(auto-fit,minmax(min(100%,6.4rem),1fr)) }
+  [data-panel-derecho] a {
+    font-size:max(11px,calc(.75rem * var(--tam-botones)));
+    padding:calc(.625rem * var(--tam-botones));
+    gap:.25em; min-width:0; align-self:center;
+  }
+  [data-panel-derecho] [data-portales] a { padding:calc(.75rem * var(--tam-botones)) }
+  [data-panel-derecho] a[data-personalizado] { background:var(--panel-fondo); color:var(--panel-texto) }
+  [data-panel-derecho] a[data-personalizado] svg { color:inherit }
+  [data-carrusel] > article { grid-area:1 / 1; min-width:0 }
+  [data-carrusel] > input[type=radio] ~ article { visibility:hidden }
+  [data-bank="a"]:checked ~ article [data-to="a"],
+  [data-bank="b"]:checked ~ article [data-to="b"],
+  #pausa-portada:not(:checked) + label .reanudar,
+  #pausa-portada:checked + label .pausar { display:none }
+  #pausa-portada:focus-visible + label,
+  [data-carrusel]:has([data-bank]:focus-visible) { outline:3px solid white; outline-offset:-4px }
+  @media (prefers-reduced-motion:reduce) {
+    #pausa-portada, #pausa-portada + label { display:none }
+  }
+  [data-carrusel] [data-pos$="-centro"] { text-align:center; justify-content:center }
+  [data-carrusel] [data-pos$="-derecha"] { text-align:right; justify-content:flex-end }
+  [data-carrusel] h2 {
+    --base:1.875rem;
+    font-size:calc(var(--base) * var(--escala-titulo));
+    line-height:1.1;
+    color:var(--color-titulo);
+    overflow-wrap:anywhere;
+    text-shadow:0 2px 8px rgb(0 0 0 / 55%);
+  }
+  @media (min-width:640px) { [data-carrusel] h2 { --base:2.25rem } }
+  @media (min-width:1280px) { [data-carrusel] h2 { --base:3rem } }
+  [data-carrusel] :is(h2,[data-botones]):empty { display:none }
+  [data-botones] a { display:flex; align-items:center; gap:1.1em; padding:.83em 1.1em; min-height:44px; max-width:100%; background:var(--fondo-botones); color:var(--color-botones); font-size:max(.8125rem, calc(.9rem * var(--escala-botones))); font-weight:700; border-radius:.35rem; overflow-wrap:anywhere }
+  [data-botones] a::after { content:"→" }
+  [data-botones] a:is(:hover,:focus-visible) { text-decoration:underline; outline:2px solid currentColor; outline-offset:-4px }
+  [data-controles] label { cursor:pointer; display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff80; border-radius:50%; font-size:1.6rem; line-height:1 }
+  [data-controles] label:hover { background:#ffffff30 }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-bank]:checked ~ article {
+      animation: portada-a calc(var(--total) * 5s) step-end infinite;
+      animation-delay:calc((var(--indice) - var(--inicio, 0) - var(--total)) * 5s - 1ms);
+    }
+    [data-bank="b"]:checked ~ article { animation-name:portada-b }
+    #pausa-portada:checked ~ article,
+    [data-carrusel]:has(article a:focus-visible) > article { animation-play-state:paused }
+  }
+</style>

@@ -54,7 +54,7 @@ const AVAILABLE_MODULES = [
   },
   {
     id: 'insumos',
-    label: 'Insumos Agropecuarios',
+    label: 'Solo catálogo de Insumos',
     description: 'Catálogo agronómico de semillas, fertilizantes y fitosanitarios.',
     Icon: Sprout,
   },

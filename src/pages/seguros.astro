@@ -1,4 +1,5 @@
 ---
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 const bloques = await obtenerBloquesSeccion('seguros');
 const mensajes = bloques.mensajes[0];
@@ -47,35 +48,35 @@ if (Astro.request.method === 'POST') {
   ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Seguros La Segunda', href: '/seguros' }]}
 >
+  <PaginaVisual slug="seguros" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
+        <a data-edit="enlaces:0" href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"><span data-edit="textos:0">{bloques.textos[0]?.texto ?? "Inicio"}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
+        <span><span data-edit="textos:1">{bloques.textos[1]?.texto ?? "Secciones"}</span></span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Seguros La Segunda"}</span>
+        <span class="text-brand-pale" aria-current="page"><span data-edit="textos:2">{bloques.textos[2]?.texto ?? "Seguros La Segunda"}</span></span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        {bloques.textos[3]?.texto ?? "Seguros & Protección Integral para el Campo"}
+        <span data-edit="textos:3">{bloques.textos[3]?.texto ?? "Seguros & Protección Integral para el Campo"}</span>
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        {bloques.textos[4]?.texto ?? "Donde nuestros asociados confían sus bienes más preciados, con la solvencia del Grupo Asegurador La Segunda y las coberturas automotor de El Progreso Seguros S.A."}
+        <span data-edit="textos:4">{bloques.textos[4]?.texto ?? "Donde nuestros asociados confían sus bienes más preciados, con la solvencia del Grupo Asegurador La Segunda y las coberturas automotor de El Progreso Seguros S.A."}</span>
       </p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Beneficios clave con soporte Dark Mode -->
+    </Fragment>
+    <Fragment slot="beneficios">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="interactive-card bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
         <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
           <Icon name="wheat" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
         </div>
-        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">{bloques.textos[5]?.texto ?? "Pago a Cosecha"}</h3>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1"><span data-edit="textos:5">{bloques.textos[5]?.texto ?? "Pago a Cosecha"}</span></h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[6]?.texto ?? "Coberturas agrícolas y ganaderas junto a la más amplia gama de seguros del Grupo Asegurador La Segunda."}
+          <span data-edit="textos:6">{bloques.textos[6]?.texto ?? "Coberturas agrícolas y ganaderas junto a la más amplia gama de seguros del Grupo Asegurador La Segunda."}</span>
         </p>
       </div>
 
@@ -83,9 +84,9 @@ if (Astro.request.method === 'POST') {
         <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
           <Icon name="pin" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
         </div>
-        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">{bloques.textos[7]?.texto ?? "Atención Personalizada"}</h3>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1"><span data-edit="textos:7">{bloques.textos[7]?.texto ?? "Atención Personalizada"}</span></h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[8]?.texto ?? "Asesoramiento directo en nuestra sede central de San Martín Nº 1000, Carhué (Interno 112)."}
+          <span data-edit="textos:8">{bloques.textos[8]?.texto ?? "Asesoramiento directo en nuestra sede central de San Martín Nº 1000, Carhué (Interno 112)."}</span>
         </p>
       </div>
 
@@ -93,18 +94,18 @@ if (Astro.request.method === 'POST') {
         <div class="w-12 h-12 rounded-lg bg-brand-white dark:bg-brand-dark-elevated flex items-center justify-center text-brand-primary dark:text-brand-sky mb-3.5 border border-brand-border dark:border-brand-dark-border">
           <Icon name="shield" class="w-6 h-6 text-brand-primary dark:text-brand-sky" />
         </div>
-        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1">{bloques.textos[9]?.texto ?? "La Segunda & El Progreso"}</h3>
+        <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-dark-text mb-1"><span data-edit="textos:9">{bloques.textos[9]?.texto ?? "La Segunda & El Progreso"}</span></h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[10]?.texto ?? "Solvencia de La Segunda Seguros junto a la cobertura automotor de El Progreso Seguros S.A. (fundada en Pigüé en 1898)."}
+          <span data-edit="textos:10">{bloques.textos[10]?.texto ?? "Solvencia de La Segunda Seguros junto a la cobertura automotor de El Progreso Seguros S.A. (fundada en Pigüé en 1898)."}</span>
         </p>
       </div>
     </div>
-
-    <!-- Beneficio AL2 de La Segunda Seguros -->
+    </Fragment>
+    <Fragment slot="destacado">
     <div class="bg-gradient-to-r from-brand-deep to-brand-primary text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="flex flex-col sm:flex-row items-center gap-6">
         <ImageZoom
-          src={bloques.imagenes[0]?.src || "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"}
+          data-edit="imagenes:0" src={bloques.imagenes[0]?.src || "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"}
           alt={bloques.imagenes[0]?.alt ?? "Beneficio AL2 La Segunda Seguros con reintegros en el Autoservicio"}
           class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-sky/40 shadow-md shrink-0"
           width="176"
@@ -115,64 +116,64 @@ if (Astro.request.method === 'POST') {
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-sky flex items-center gap-1.5">
             <Icon name="credit-card" class="w-4 h-4 text-brand-sky" />
-            <span>{bloques.textos[11]?.texto ?? "APP AL2 · BENEFICIO EXCLUSIVO ASEGURADOS"}</span>
+            <span><span data-edit="textos:11">{bloques.textos[11]?.texto ?? "APP AL2 · BENEFICIO EXCLUSIVO ASEGURADOS"}</span></span>
           </span>
           <h2 class="text-2xl font-extrabold text-white tracking-tight">
-            {bloques.textos[12]?.texto ?? "Con AL2 disfrutá del 10% de reintegro en el Autoservicio"}
+            <span data-edit="textos:12">{bloques.textos[12]?.texto ?? "Con AL2 disfrutá del 10% de reintegro en el Autoservicio"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-            {bloques.textos[13]?.texto ?? "Todos los días en el Autoservicio de la Cooperativa de Carhué obtenés 10% OFF pagando con la tarjeta o QR de la app AL2 de La Segunda."}
+            <span data-edit="textos:13">{bloques.textos[13]?.texto ?? "Todos los días en el Autoservicio de la Cooperativa de Carhué obtenés 10% OFF pagando con la tarjeta o QR de la app AL2 de La Segunda."}</span>
           </p>
           <span class="text-xs text-brand-sky block">
-            {bloques.textos[14]?.texto ?? "Asesores oficiales: Carlos Enrique Sagasti · Gisela Bagnasco (Int. 112 / Cel: 02923-15431031)"}
+            <span data-edit="textos:14">{bloques.textos[14]?.texto ?? "Asesores oficiales: Carlos Enrique Sagasti · Gisela Bagnasco (Int. 112 / Cel: 02923-15431031)"}</span>
           </span>
         </div>
       </div>
       <a
-        href={bloques.enlaces[1]?.destino ?? "tel:0292315431031"}
+        data-edit="enlaces:1" href={bloques.enlaces[1]?.destino ?? "tel:0292315431031"}
         class="btn-press bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shadow-xs inline-flex items-center gap-2 group shrink-0"
       >
-        <span>{bloques.textos[15]?.texto ?? "Consultar en Agencia (Int. 112)"}</span>
+        <span><span data-edit="textos:15">{bloques.textos[15]?.texto ?? "Consultar en Agencia (Int. 112)"}</span></span>
         <Icon name="phone" class="w-4 h-4 text-brand-deep group-hover:scale-105 transition-transform" />
       </a>
     </div>
-
-    <!-- Respaldo Institucional: La Segunda & El Progreso -->
+    </Fragment>
+    <Fragment slot="respaldo">
     <section aria-labelledby="respaldo-seguros-heading" class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-brand-white dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-3">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-          {bloques.textos[16]?.texto ?? "FUNDADO EN 1933"}
+          <span data-edit="textos:16">{bloques.textos[16]?.texto ?? "FUNDADO EN 1933"}</span>
         </span>
         <h2 id="respaldo-seguros-heading" class="text-xl sm:text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text">
-          {bloques.textos[17]?.texto ?? "Grupo Asegurador La Segunda"}
+          <span data-edit="textos:17">{bloques.textos[17]?.texto ?? "Grupo Asegurador La Segunda"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[18]?.texto ?? "Nos acompaña año tras año con gran eficiencia, responsabilidad y compromiso, abarcando el más amplio abanico de coberturas, desde las referidas a nuestra actividad agrícola ganadera hasta las más diversas del sector asegurador. Cuenta con 1.070 centros de atención distribuidos en 3.129 localidades y ampara a más de 1.500.000 asegurados."}
+          <span data-edit="textos:18">{bloques.textos[18]?.texto ?? "Nos acompaña año tras año con gran eficiencia, responsabilidad y compromiso, abarcando el más amplio abanico de coberturas, desde las referidas a nuestra actividad agrícola ganadera hasta las más diversas del sector asegurador. Cuenta con 1.070 centros de atención distribuidos en 3.129 localidades y ampara a más de 1.500.000 asegurados."}</span>
         </p>
       </div>
 
       <div class="bg-brand-white dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs space-y-3">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-          {bloques.textos[19]?.texto ?? "DESDE 1898 EN PIGÜÉ"}
+          <span data-edit="textos:19">{bloques.textos[19]?.texto ?? "DESDE 1898 EN PIGÜÉ"}</span>
         </span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text">
-          {bloques.textos[20]?.texto ?? "El Progreso Seguros S.A."}
+          <span data-edit="textos:20">{bloques.textos[20]?.texto ?? "El Progreso Seguros S.A."}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[21]?.texto ?? "También contamos con El Progreso Seguros S.A., entidad de la localidad de Pigüé fundada en 1898, ofreciendo a nuestros asociados todas las coberturas disponibles en el ramo automotor."}
+          <span data-edit="textos:21">{bloques.textos[21]?.texto ?? "También contamos con El Progreso Seguros S.A., entidad de la localidad de Pigüé fundada en 1898, ofreciendo a nuestros asociados todas las coberturas disponibles en el ramo automotor."}</span>
         </p>
       </div>
     </section>
-
-    <!-- Ramos y Pólizas Disponibles (Dinámico desde Admin) -->
+    </Fragment>
+    <Fragment slot="coberturas">
     {seguros.length > 0 && (
     <section aria-labelledby="coberturas-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[22]?.texto ?? "COBERTURAS DISPONIBLES"}
+          <span data-edit="textos:22">{bloques.textos[22]?.texto ?? "COBERTURAS DISPONIBLES"}</span>
         </span>
         <h2 id="coberturas-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          {bloques.textos[23]?.texto ?? "Líneas de Pólizas Especializadas"}
+          <span data-edit="textos:23">{bloques.textos[23]?.texto ?? "Líneas de Pólizas Especializadas"}</span>
         </h2>
       </div>
 
@@ -200,7 +201,7 @@ if (Astro.request.method === 'POST') {
               {item.benefits && item.benefits.length > 0 && (
                 <div class="mb-6 space-y-2">
                   <span class="text-xs font-bold text-brand-deep dark:text-brand-dark-text uppercase tracking-wider block">
-                    {bloques.textos[24]?.texto ?? "Ventajas destacadas:"}
+                    <span data-edit="textos:24">{bloques.textos[24]?.texto ?? "Ventajas destacadas:"}</span>
                   </span>
                   <ul class="space-y-1.5 text-xs text-brand-slate dark:text-brand-dark-muted">
                     {item.benefits.map((b: string) => (
@@ -217,10 +218,10 @@ if (Astro.request.method === 'POST') {
             <div class="pt-4 border-t border-brand-border dark:border-brand-dark-border flex items-center justify-between text-xs">
               <span class="text-brand-slate dark:text-brand-dark-muted font-medium">{item.contactAdvisor}</span>
               <a
-                href={bloques.enlaces[2]?.destino ?? "#formulario-cotizacion"}
+                data-edit="enlaces:2" href={bloques.enlaces[2]?.destino ?? "#formulario-cotizacion"}
                 class="btn-press bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-pale/40 text-brand-deep dark:text-brand-dark-text font-bold px-4 py-2 rounded-lg transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-1 group/btn focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky"
               >
-                <span>{bloques.textos[25]?.texto ?? "Solicitar Cotización"}</span>
+                <span><span data-edit="textos:25">{bloques.textos[25]?.texto ?? "Solicitar Cotización"}</span></span>
                 <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 transition-transform" />
               </a>
             </div>
@@ -229,19 +230,19 @@ if (Astro.request.method === 'POST') {
       </div>
     </section>
     )}
-
-    <!-- Formulario Server-Action con Anti-Spam Honeypot -->
+    </Fragment>
+    <Fragment slot="formulario">
     <section id="formulario-cotizacion" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="form-heading">
       <div class="max-w-3xl mx-auto">
         <div class="text-center mb-8">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            {bloques.textos[26]?.texto ?? "COTIZADOR DIRECTO SIN JS"}
+            <span data-edit="textos:26">{bloques.textos[26]?.texto ?? "COTIZADOR DIRECTO SIN JS"}</span>
           </span>
           <h2 id="form-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            {bloques.textos[27]?.texto ?? "Solicitud de Cotización de Póliza"}
+            <span data-edit="textos:27">{bloques.textos[27]?.texto ?? "Solicitud de Cotización de Póliza"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-2">
-            {bloques.textos[28]?.texto ?? "Completá tus datos y nuestro asesor en la agencia oficial de Carhué confeccionará la propuesta personalizada."}
+            <span data-edit="textos:28">{bloques.textos[28]?.texto ?? "Completá tus datos y nuestro asesor en la agencia oficial de Carhué confeccionará la propuesta personalizada."}</span>
           </p>
         </div>
 
@@ -258,7 +259,7 @@ if (Astro.request.method === 'POST') {
             </p>
             <div class="pt-2">
               <a
-                href={bloques.enlaces[3]?.destino ?? "/seguros"}
+                data-edit="enlaces:3" href={bloques.enlaces[3]?.destino ?? "/seguros"}
                 class="inline-block text-xs font-bold text-emerald-800 dark:text-emerald-200 underline hover:no-underline"
               >
                 {mensajes.otraConsulta}
@@ -286,7 +287,7 @@ if (Astro.request.method === 'POST') {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="nombre" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
-                  {bloques.textos[33]?.texto ?? "Nombre y Apellido / Razón Social *"}
+                  <span data-edit="textos:33">{bloques.textos[33]?.texto ?? "Nombre y Apellido / Razón Social *"}</span>
                 </label>
                 <input
                   type="text"
@@ -300,7 +301,7 @@ if (Astro.request.method === 'POST') {
 
               <div>
                 <label for="telefono" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
-                  {bloques.textos[34]?.texto ?? "Teléfono / WhatsApp de Contacto *"}
+                  <span data-edit="textos:34">{bloques.textos[34]?.texto ?? "Teléfono / WhatsApp de Contacto *"}</span>
                 </label>
                 <input
                   type="tel"
@@ -316,7 +317,7 @@ if (Astro.request.method === 'POST') {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="email" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
-                  {bloques.textos[35]?.texto ?? "Correo Electrónico (Opcional)"}
+                  <span data-edit="textos:35">{bloques.textos[35]?.texto ?? "Correo Electrónico (Opcional)"}</span>
                 </label>
                 <input
                   type="email"
@@ -329,7 +330,7 @@ if (Astro.request.method === 'POST') {
 
               <div>
                 <label for="ramo" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
-                  {bloques.textos[36]?.texto ?? "Ramo de Seguro *"}
+                  <span data-edit="textos:36">{bloques.textos[36]?.texto ?? "Ramo de Seguro *"}</span>
                 </label>
                 <select
                   id="ramo"
@@ -337,20 +338,20 @@ if (Astro.request.method === 'POST') {
                   required
                   class="w-full text-xs p-2.5 rounded-lg border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-elevated text-brand-ink dark:text-brand-dark-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
                 >
-                  <option value="">{bloques.textos[37]?.texto ?? "Seleccione una cobertura..."}</option>
-                  <option value="Granizo & Cultivos (Fino/Grueso)">{bloques.textos[38]?.texto ?? "Granizo & Cultivos Agrícolas (Fino / Grueso)"}</option>
-                  <option value="Multirriesgo Agrícola">{bloques.textos[39]?.texto ?? "Multirriesgo Agrícola Integral"}</option>
-                  <option value="Maquinaria Agrícola & Cosechadoras">{bloques.textos[40]?.texto ?? "Maquinaria Agrícola, Tractores y Cosechadoras"}</option>
-                  <option value="Flota Automotor & Camiones">{bloques.textos[41]?.texto ?? "Flota Automotor y Camiones de Carga"}</option>
-                  <option value="ART & Accidentes Personales Rurales">{bloques.textos[42]?.texto ?? "ART & Accidentes Personales Rurales"}</option>
-                  <option value="Hogar, Silos & Instalaciones Rurales">{bloques.textos[43]?.texto ?? "Hogar, Silos e Instalaciones Rurales"}</option>
+                  <option value="" data-edit="textos:37">{bloques.textos[37]?.texto ?? "Seleccione una cobertura..."}</option>
+                  <option value="Granizo & Cultivos (Fino/Grueso)" data-edit="textos:38">{bloques.textos[38]?.texto ?? "Granizo & Cultivos Agrícolas (Fino / Grueso)"}</option>
+                  <option value="Multirriesgo Agrícola" data-edit="textos:39">{bloques.textos[39]?.texto ?? "Multirriesgo Agrícola Integral"}</option>
+                  <option value="Maquinaria Agrícola & Cosechadoras" data-edit="textos:40">{bloques.textos[40]?.texto ?? "Maquinaria Agrícola, Tractores y Cosechadoras"}</option>
+                  <option value="Flota Automotor & Camiones" data-edit="textos:41">{bloques.textos[41]?.texto ?? "Flota Automotor y Camiones de Carga"}</option>
+                  <option value="ART & Accidentes Personales Rurales" data-edit="textos:42">{bloques.textos[42]?.texto ?? "ART & Accidentes Personales Rurales"}</option>
+                  <option value="Hogar, Silos & Instalaciones Rurales" data-edit="textos:43">{bloques.textos[43]?.texto ?? "Hogar, Silos e Instalaciones Rurales"}</option>
                 </select>
               </div>
             </div>
 
             <div>
               <label for="detalle" class="block text-xs font-bold text-brand-deep dark:text-brand-dark-text mb-1">
-                {bloques.textos[44]?.texto ?? "Detalles del Requerimiento (Hectáreas, Ubicación de lotes, Modelos)"}
+                <span data-edit="textos:44">{bloques.textos[44]?.texto ?? "Detalles del Requerimiento (Hectáreas, Ubicación de lotes, Modelos)"}</span>
               </label>
               <textarea
                 id="detalle"
@@ -366,7 +367,7 @@ if (Astro.request.method === 'POST') {
                 type="submit"
                 class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky shadow-xs cursor-pointer"
               >
-                <span>{bloques.textos[45]?.texto ?? "Solicitar Asesoramiento"}</span>
+                <span><span data-edit="textos:45">{bloques.textos[45]?.texto ?? "Solicitar Asesoramiento"}</span></span>
                 <Icon name="arrow-right" class="w-4 h-4" />
               </button>
             </div>
@@ -374,13 +375,13 @@ if (Astro.request.method === 'POST') {
         )}
       </div>
     </section>
-
-    <!-- Nuestra Agencia en la Sede Central -->
+    </Fragment>
+    <Fragment slot="agencia">
     <section aria-labelledby="agencia-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
           <ImageZoom
-            src={bloques.imagenes[1]?.src || "/assets/secciones/seguros/la-segunda-agencia.jpg"}
+            data-edit="imagenes:1" src={bloques.imagenes[1]?.src || "/assets/secciones/seguros/la-segunda-agencia.jpg"}
             alt={bloques.imagenes[1]?.alt ?? "Oficina de atención y agencia oficial de La Segunda Seguros en Carhué"}
             class="w-full h-auto object-cover rounded-xl"
             width="500"
@@ -392,60 +393,60 @@ if (Astro.request.method === 'POST') {
 
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            {bloques.textos[46]?.texto ?? "RESPALDO Y ATENCIÓN PERSONALIZADA"}
+            <span data-edit="textos:46">{bloques.textos[46]?.texto ?? "RESPALDO Y ATENCIÓN PERSONALIZADA"}</span>
           </span>
           <h2 id="agencia-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            {bloques.textos[47]?.texto ?? "Sección Seguros en San Martín Nº 1000"}
+            <span data-edit="textos:47">{bloques.textos[47]?.texto ?? "Sección Seguros en San Martín Nº 1000"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            {bloques.textos[48]?.texto ?? "Atención directa en nuestra sede central para asesoramiento en coberturas agrícola ganaderas, automotor y generales, con el respaldo de Grupo Asegurador La Segunda y El Progreso Seguros S.A."}
+            <span data-edit="textos:48">{bloques.textos[48]?.texto ?? "Atención directa en nuestra sede central para asesoramiento en coberturas agrícola ganaderas, automotor y generales, con el respaldo de Grupo Asegurador La Segunda y El Progreso Seguros S.A."}</span>
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="p-3 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border">
-              <strong class="text-brand-deep dark:text-brand-dark-text block">{bloques.textos[49]?.texto ?? "Carlos Enrique Sagasti"}</strong>
-              <a href={bloques.enlaces[4]?.destino ?? "mailto:cagla@lasegunda.com.ar"} class="text-brand-primary dark:text-brand-sky underline">{bloques.textos[50]?.texto ?? "cagla@lasegunda.com.ar"}</a>
+              <strong class="text-brand-deep dark:text-brand-dark-text block"><span data-edit="textos:49">{bloques.textos[49]?.texto ?? "Carlos Enrique Sagasti"}</span></strong>
+              <a data-edit="enlaces:4" href={bloques.enlaces[4]?.destino ?? "mailto:cagla@lasegunda.com.ar"} class="text-brand-primary dark:text-brand-sky underline"><span data-edit="textos:50">{bloques.textos[50]?.texto ?? "cagla@lasegunda.com.ar"}</span></a>
             </div>
             <div class="p-3 rounded-lg bg-brand-wash dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border">
-              <strong class="text-brand-deep dark:text-brand-dark-text block">{bloques.textos[51]?.texto ?? "Gisela Bagnasco"}</strong>
-              <a href={bloques.enlaces[5]?.destino ?? "mailto:seguros-acasaludcoop@invertel.com.ar"} class="text-brand-primary dark:text-brand-sky underline">{bloques.textos[52]?.texto ?? "seguros-acasaludcoop@invertel.com.ar"}</a>
+              <strong class="text-brand-deep dark:text-brand-dark-text block"><span data-edit="textos:51">{bloques.textos[51]?.texto ?? "Gisela Bagnasco"}</span></strong>
+              <a data-edit="enlaces:5" href={bloques.enlaces[5]?.destino ?? "mailto:seguros-acasaludcoop@invertel.com.ar"} class="text-brand-primary dark:text-brand-sky underline"><span data-edit="textos:52">{bloques.textos[52]?.texto ?? "seguros-acasaludcoop@invertel.com.ar"}</span></a>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-4 pt-1 text-xs text-brand-deep dark:text-brand-dark-text font-semibold">
-            <span>{bloques.textos[53]?.texto ?? "Teléfono: (02936) 430480 · Int. 112"}</span>
-            <span>{bloques.textos[54]?.texto ?? "Celular: 02923-15431031"}</span>
+            <span><span data-edit="textos:53">{bloques.textos[53]?.texto ?? "Teléfono: (02936) 430480 · Int. 112"}</span></span>
+            <span><span data-edit="textos:54">{bloques.textos[54]?.texto ?? "Celular: 02923-15431031"}</span></span>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Asesoría Directa -->
+    </Fragment>
+    <Fragment slot="contactos">
     <section class="bg-brand-deep text-brand-white p-8 rounded-xl shadow-lg border border-brand-primary" aria-labelledby="asesoria-heading">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h3 id="asesoria-heading" class="text-2xl font-extrabold mb-2 tracking-tight">{bloques.textos[55]?.texto ?? "¿Querés cotizar tu póliza o consultar coberturas?"}</h3>
+          <h3 id="asesoria-heading" class="text-2xl font-extrabold mb-2 tracking-tight"><span data-edit="textos:55">{bloques.textos[55]?.texto ?? "¿Querés cotizar tu póliza o consultar coberturas?"}</span></h3>
           <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-            {bloques.textos[56]?.texto ?? "Comunicate directamente con la sección seguros en nuestra sede central San Martín Nº 1000, Carhué, al Interno 112 o al celular 02923-15431031."}
+            <span data-edit="textos:56">{bloques.textos[56]?.texto ?? "Comunicate directamente con la sección seguros en nuestra sede central San Martín Nº 1000, Carhué, al Interno 112 o al celular 02923-15431031."}</span>
           </p>
         </div>
         <div class="shrink-0 flex flex-col sm:flex-row gap-3">
           <a
-            href={bloques.enlaces[6]?.destino ?? "tel:02936430480"}
+            data-edit="enlaces:6" href={bloques.enlaces[6]?.destino ?? "tel:02936430480"}
             class="bg-brand-sky text-brand-deep hover:bg-brand-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg transition-colors text-center inline-flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>{bloques.textos[57]?.texto ?? "Llamar: (02936) 430480"}</span>
+            <span><span data-edit="textos:57">{bloques.textos[57]?.texto ?? "Llamar: (02936) 430480"}</span></span>
           </a>
           <a
-            href={bloques.enlaces[7]?.destino ?? "/contacto"}
+            data-edit="enlaces:7" href={bloques.enlaces[7]?.destino ?? "/contacto"}
             class="border border-brand-white/40 hover:bg-brand-white/10 text-brand-white font-semibold text-xs px-5 py-3 rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-white"
           >
-            {bloques.textos[58]?.texto ?? "Ver Canales de Contacto"}
+            <span data-edit="textos:58">{bloques.textos[58]?.texto ?? "Ver Canales de Contacto"}</span>
           </a>
         </div>
       </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

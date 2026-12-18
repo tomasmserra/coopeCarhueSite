@@ -203,7 +203,8 @@ export async function executePizarraSync(trigger: 'manual' | 'cron' | 'on_demand
   try {
     const createdCount = await publishSourceBatches(batches, inactiveSources, `sync:${trigger}`);
     const status = errors.length > 0 ? 'warning' : 'success';
-    const msg = `Pizarra actualizada (${sourcesUsed.join(', ')}): ${createdCount} cotizaciones publicadas.${errors.length > 0 ? ` Avisos: ${errors.join('; ')}` : ''}`;
+    const dates = batches.map(b => b.destination + ' ' + b.dateIso.split('-').reverse().join('/')).join(' · ');
+    const msg = `${createdCount} cotizaciones publicadas. Fechas de pizarra: ${dates}.${errors.length > 0 ? ` Avisos: ${errors.join('; ')}` : ''}`;
 
     await PizarraConfig.findByIdAndUpdate('pizarra_settings', {
       lastSyncAt: now,

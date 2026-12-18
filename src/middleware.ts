@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro/middleware';
 import { verifyAuth, isAdminOrSuperAdmin } from '@/lib/auth';
 import Role from '@/models/Role';
-import { puedeEditarSeccion, SECCIONES_EDITABLES } from '@/lib/secciones-permisos';
+import { puedeEditarCatalogo, puedeEditarSeccion, SECCIONES_EDITABLES } from '@/lib/secciones-permisos';
 
 const writeMethods = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const modules = new Set(['cereales', 'remates', 'insumos', 'noticias', 'secciones', 'usuarios', 'roles']);
@@ -28,16 +28,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
   const sectionWrite = pathname.match(/^\/api\/secciones\/([^/]+)(?:\/(?:imagen|bloques))?$/);
   const insumosContenido = pathname === '/api/insumos/contenido' || pathname.startsWith('/api/insumos/contenido/');
-  const sectionArea = pathname === '/backoffice/secciones';
-  if (sectionArea || insumosContenido || (sectionWrite && (writeMethods.has(request.method) || pathname.endsWith("/bloques")))) {
+  const catalogWrite = writeMethods.has(request.method) && !insumosContenido && /^\/api\/insumos(?:\/|$)/.test(pathname);
+  const sectionArea = pathname === '/backoffice/secciones' || pathname === '/backoffice/insumos';
+  if (sectionArea || catalogWrite || insumosContenido || (sectionWrite && (writeMethods.has(request.method) || pathname.endsWith("/bloques")))) {
     const user = await verifyAuth(request);
     if (!user) return sectionArea ? context.redirect('/backoffice/login') : new Response('No autorizado', { status: 401 });
     if (isAdminOrSuperAdmin(user)) return next();
     try {
       const role = await Role.findOne({ name: user.role });
       const permissions = Array.isArray(role?.permissions) ? role.permissions : [];
-      const allowed = sectionArea
-        ? SECCIONES_EDITABLES.some(s => puedeEditarSeccion(permissions, s.slug))
+      const allowed = catalogWrite ? puedeEditarCatalogo(permissions) : sectionArea
+        ? puedeEditarCatalogo(permissions) || SECCIONES_EDITABLES.some(s => puedeEditarSeccion(permissions, s.slug))
         : puedeEditarSeccion(permissions, insumosContenido ? 'insumos' : sectionWrite![1]);
       return allowed ? next() : new Response('Acceso denegado', { status: 403 });
     } catch { return new Response('No se pudieron verificar los permisos', { status: 503 }); }

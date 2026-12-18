@@ -77,7 +77,7 @@
         "texto": "Llamar al Celular de Combustibles"
       },
       {
-        "texto": "Pedir por WhatsApp (2923-461786)"
+        "texto": "Pedir por WhatsApp"
       },
       {
         "texto": "RESPALDO Y RENDIMIENTO"
@@ -137,12 +137,6 @@
     "enlaces": [
       {
         "destino": "/"
-      },
-      {
-        "destino": "tel:2923461786"
-      },
-      {
-        "destino": "https://wa.me/5492923461786?text=Hola,%20deseo%20solicitar%20un%20pedido%20de%20combustible"
       }
     ],
     "metadatos": [
@@ -392,24 +386,6 @@
         "texto": "Responsables de Área"
       },
       {
-        "texto": "Héctor Pérez:"
-      },
-      {
-        "texto": "02923-15423214 ·"
-      },
-      {
-        "texto": "compras.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "Ezequiel Pérez:"
-      },
-      {
-        "texto": "02923-15420232 ·"
-      },
-      {
-        "texto": "gestion.compras.coopcarhue@gmail.com"
-      },
-      {
         "texto": "Conmutador & Dirección"
       },
       {
@@ -434,12 +410,6 @@
       },
       {
         "destino": "tel:02936430480"
-      },
-      {
-        "destino": "mailto:compras.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:gestion.compras.coopcarhue@gmail.com"
       }
     ],
     "metadatos": [
@@ -536,24 +506,6 @@
         "texto": "Responsables de Área"
       },
       {
-        "texto": "Héctor Pérez:"
-      },
-      {
-        "texto": "02923-15423214 ·"
-      },
-      {
-        "texto": "compras.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "Ezequiel Pérez:"
-      },
-      {
-        "texto": "02923-15420232 ·"
-      },
-      {
-        "texto": "gestion.compras.coopcarhue@gmail.com"
-      },
-      {
         "texto": "Conmutador & Dirección"
       },
       {
@@ -581,12 +533,6 @@
       },
       {
         "destino": "tel:02936430480"
-      },
-      {
-        "destino": "mailto:compras.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:gestion.compras.coopcarhue@gmail.com"
       }
     ],
     "metadatos": [
@@ -954,16 +900,10 @@
         "texto": "Contacto Directo"
       },
       {
-        "texto": "Responsable:"
-      },
-      {
         "texto": "Conmutador:"
       },
       {
         "texto": "Int."
-      },
-      {
-        "texto": "Celular:"
       },
       {
         "texto": "Llamar al Autoservicio"
@@ -1178,45 +1118,43 @@
     "areas": [
       {
         "title": "Gerencia General & Subgerencia",
-        "contact": "Cra. Mariana Pronsati · Cr. Mauro Schmidt",
         "desc": "Coordinación estratégica de todas las secciones comerciales, relación institucional con A.C.A., Coninagro y ejecución de directivas del Consejo de Administración.",
         "internal": "Int. 106 y 105",
-        "email": "gerencia.coopcarhue@gmail.com"
+        "contact": "",
+        "email": "",
+        "codigo": "gerencia"
       },
       {
         "title": "Finanzas & Tesorería",
-        "contact": "Nestor Schiel",
         "desc": "Administración de flujos de fondos, financiamiento para campañas agrícolas, negociación de valores, plazos de pago y operaciones cambiarias.",
         "internal": "Int. 103",
-        "email": "finanzas.coopcarhue@gmail.com"
+        "contact": "",
+        "email": "",
+        "codigo": "finanzas"
       },
       {
-        "title": "Cuentas Corrientes & Liquidaciones",
-        "contact": "Rosana Fino",
-        "desc": "Emisión de resúmenes de cuenta, control de imputación de compras de insumos, cobro de liquidaciones de cereales y hacienda, y certificados de retención.",
+        "title": "Cuentas Corrientes, Proveedores y Contaduría",
+        "desc": "Emisión de resúmenes de cuenta, control de imputación de compras de insumos, cobro de liquidaciones de cereales y hacienda, y certificados de retención. Supervisión contable, elaboración de balances periódicos, auditorías externas y cumplimiento de normativas de INAES, AFIP y ARBA.",
         "internal": "Int. 111",
-        "email": "cuentascorrientes.coopcarhue@gmail.com"
-      },
-      {
-        "title": "Contaduría General",
-        "contact": "Cr. Rudy Benjamin",
-        "desc": "Supervisión contable, elaboración de balances periódicos, auditorías externas y cumplimiento de normativas de INAES, AFIP y ARBA.",
-        "internal": "Sede Central",
-        "email": "contador.coopcarhue@gmail.com"
+        "contact": "",
+        "email": "",
+        "codigo": "cuentas"
       },
       {
         "title": "Caja & Atención a Proveedores",
-        "contact": "Carlos Rodríguez · Carolina Prost",
         "desc": "Recepción de cobranzas, pagos a proveedores comerciales, emisión de cheques, transferencias bancarias y atención al público en ventanilla.",
         "internal": "Int. 101",
-        "email": "proveedores.coopcarhue@gmail.com"
+        "contact": "",
+        "email": "",
+        "codigo": "caja"
       },
       {
         "title": "Gestión de Personas & Búsquedas Laborales",
-        "contact": "Departamento de Recursos Humanos",
         "desc": "Recepción de antecedentes laborales y currículums para incorporar talentos locales a las diferentes plantas, áreas técnicas y sucursales de la entidad.",
         "internal": "Mesa de Entradas",
-        "email": "busquedasrrhh.coopcarhue@gmail.com"
+        "contact": "Departamento de Recursos Humanos",
+        "email": "busquedasrrhh.coopcarhue@gmail.com",
+        "codigo": ""
       }
     ],
     "serviciosSocio": [
@@ -1558,69 +1496,6 @@
         "texto": "Recupero y reciclado responsable de silobolsas en desuso."
       },
       {
-        "texto": "Contacto Sección Cereales (San Martín 1000)"
-      },
-      {
-        "texto": "Pablo Detzel:"
-      },
-      {
-        "texto": "acopio.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "· Cel: 02923-568743"
-      },
-      {
-        "texto": "Edgardo Losa:"
-      },
-      {
-        "texto": "losa.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "Daniel Gomez:"
-      },
-      {
-        "texto": "cereales.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "· (02936) 430480 Int. 109 · Cel: 02923-15560971"
-      },
-      {
-        "texto": "Valeria Guillot:"
-      },
-      {
-        "texto": "(02936) 430480 Int. 109"
-      },
-      {
-        "texto": "Planta de Silos & Camiones (27 de Marzo Nº 742)"
-      },
-      {
-        "texto": "Pablo Detzel:"
-      },
-      {
-        "texto": "acopio.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "· Cel: 02923-15568743"
-      },
-      {
-        "texto": "Jorge Paladino (Camiones):"
-      },
-      {
-        "texto": "camiones.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "· Cel: 02923-15423080"
-      },
-      {
-        "texto": "Guillermo Sequeira (Planta):"
-      },
-      {
-        "texto": "planta.silos.coopcarhue@gmail.com"
-      },
-      {
-        "texto": "· Tel: (02936) 432673 · Cel: 02923-15461787"
-      },
-      {
         "texto": "CAMPAÑA ESPECIAL ACA & COOPERATIVA CARHUÉ"
       },
       {
@@ -1657,24 +1532,6 @@
       },
       {
         "destino": "/cereales"
-      },
-      {
-        "destino": "mailto:acopio.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:losa.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:cereales.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:acopio.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:camiones.coopcarhue@gmail.com"
-      },
-      {
-        "destino": "mailto:planta.silos.coopcarhue@gmail.com"
       },
       {
         "destino": "https://wa.me/5492923567988?text=Hola,%20deseo%20consultar%20por%20la%20promocion%20de%20semillas%20F1"
@@ -1767,12 +1624,6 @@
         "texto": "Consultas e Inscripción de Lotes:"
       },
       {
-        "texto": "Med. Vet. Fernando López · Cel:"
-      },
-      {
-        "texto": "02923-15506230"
-      },
-      {
         "texto": "· Conmutador:"
       },
       {
@@ -1780,9 +1631,6 @@
       },
       {
         "texto": "No hay remates activos programados en este momento. Consultá con la sección Hacienda para próximas fechas y operaciones directas."
-      },
-      {
-        "texto": "Med. Vet. Fernando López · 02923-15506230"
       },
       {
         "texto": "Central: (02936) 430480"
@@ -1893,10 +1741,7 @@
         "texto": "Contamos con software avanzado para formular dietas bien equilibradas, realizar presupuestaciones y ganar máxima eficiencia en la conversión de kilos de carne."
       },
       {
-        "texto": "Responsable: Med. Vet. Fernando López · Cel: (02923) 15506230"
-      },
-      {
-        "texto": "Contactar a Veterinaria Ganadera"
+        "texto": "Consultar a Hacienda"
       },
       {
         "texto": "REGISTRO DE PRECIOS"
@@ -1972,15 +1817,6 @@
       },
       {
         "texto": "CONTACTO SECCIÓN HACIENDA"
-      },
-      {
-        "texto": "Med. Vet. Fernando López"
-      },
-      {
-        "texto": "San Martín 1000, Carhué · Conmutador: (02936) 430480 · Celular: 02923-15506230"
-      },
-      {
-        "texto": "Llamar 02923-15506230"
       }
     ],
     "enlaces": [
@@ -1994,22 +1830,10 @@
         "destino": "#consignar-hacienda"
       },
       {
-        "destino": "tel:0292315506230"
-      },
-      {
         "destino": "tel:02936430480"
       },
       {
-        "destino": "tel:0292315506230"
-      },
-      {
         "destino": "tel:02936430480"
-      },
-      {
-        "destino": "tel:0292315506230"
-      },
-      {
-        "destino": "tel:0292315506230"
       }
     ],
     "metadatos": [
@@ -2419,13 +2243,13 @@
         "texto": "Enviar Solicitud al Equipo"
       },
       {
-        "texto": "EQUIPO TÉCNICO DE AGRONOMÍA · SAN MARTÍN 1000"
+        "texto": "EQUIPO DE AGRONOMÍA · SAN MARTÍN 1000"
       },
       {
         "texto": "Contacto Directo Sección Insumos"
       },
       {
-        "texto": "Comunicate directamente con nuestros ingenieros agrónomos o a través del conmutador central (02936) 430480."
+        "texto": "Comunicate con el equipo de Agronomía o llamá al conmutador central (02936) 430480."
       },
       {
         "texto": "Cel:"
@@ -2481,14 +2305,527 @@
         "opcional": "o al correo {email}",
         "confirmacion": "¡Gracias {nombre}! Su mensaje destinado a \"{area}\" ha sido registrado. Nos comunicaremos al {telefono}{opcional} a la brevedad."
       }
+    ],
+    "textos": [
+      {
+        "texto": "Canales de Contacto & Directorio Telefónico"
+      },
+      {
+        "texto": "Comunicate de forma directa con cada uno de los responsables de sección y plantas operativas de la Cooperativa."
+      },
+      {
+        "texto": "Conocé a GENO: El Bot Oficial de la Cooperativa"
+      },
+      {
+        "texto": "Envianos tu Consulta o Mensaje"
+      },
+      {
+        "texto": "Dirigí tu mensaje a la administración, gerencia o área técnica. Tu consulta será respondida en horario comercial por el responsable correspondiente."
+      },
+      {
+        "texto": "No completar este campo:"
+      },
+      {
+        "texto": "Nombre y Apellido *"
+      },
+      {
+        "texto": "Teléfono de Contacto *"
+      },
+      {
+        "texto": "Correo Electrónico (Opcional)"
+      },
+      {
+        "texto": "Área Destino del Mensaje"
+      },
+      {
+        "texto": "Mensaje o Consulta *"
+      },
+      {
+        "texto": "Nuevos Horarios de Atención Oficiales"
+      },
+      {
+        "texto": "Disposición horaria diferenciada por unidad de negocio para una mejor atención al productor y vecino."
+      },
+      {
+        "texto": "Directorio Completo de Secciones & Responsables"
+      },
+      {
+        "texto": "Contactate de forma directa con cada departamento operativo mediante su número de interno o línea móvil corporativa."
+      },
+      {
+        "texto": "Información Útil para el Asociado"
+      },
+      {
+        "texto": "Los productores interesados pueden acercarse a la Mesa de Entradas en San Martín 1000 con CUIT y DNI, o consultar su estado contable a través del conmutador (02936) 430480. También se encuentra habilitado el Portal de Socios web para consulta remota las 24 hs."
+      },
+      {
+        "texto": "Las compras se realizan de forma directa en cada una de las sucursales centrales de San Martín 1000 identificándose como asociado habilitado, imputándose en cuenta corriente o abonándose con descuentos especiales."
+      },
+      {
+        "texto": "Edificio Central y Casa Matriz"
+      },
+      {
+        "texto": "San Martín 1000 esquina 25 de Mayo, Carhué (CP 6430), Partido de Adolfo Alsina, Provincia de Buenos Aires, Argentina."
+      },
+      {
+        "texto": "Cooperativa Agrícola Ganadera"
+      },
+      {
+        "texto": "Ltda. de Adolfo Alsina · Carhué"
+      },
+      {
+        "texto": "RÉGIMEN COMERCIAL VIGENTE"
+      },
+      {
+        "texto": "CENTRAL TELEFÓNICA (02936) 430480"
+      }
+    ],
+    "horarios": [
+      {
+        "area": "Administración Central",
+        "days": "Lunes a Viernes",
+        "hours": "08:00 a 17:00 hs (Horario corrido)",
+        "note": "Sábados cerrado"
+      },
+      {
+        "area": "Autoservicio & Panadería",
+        "days": "Lunes a Viernes",
+        "hours": "08:00 a 12:00 y 15:00 a 19:00 hs",
+        "note": "Sábados de 08:00 a 12:30 hs"
+      },
+      {
+        "area": "Ferretería y Seguros",
+        "days": "Lunes a Viernes",
+        "hours": "08:00 a 12:00 y 15:00 a 19:00 hs",
+        "note": "Sábados de 08:00 a 12:00 hs"
+      },
+      {
+        "area": "Corralón y Planta de Silos",
+        "days": "Lunes a Viernes",
+        "hours": "08:00 a 12:00 y 14:00 a 18:00 hs",
+        "note": "Sábados de 08:00 a 12:00 hs"
+      }
+    ],
+    "directorio": [
+      {
+        "section": "Conmutador Central / Mesa de Entradas",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "contacto@cooperativacarhue.com.ar",
+        "address": "San Martín 1000",
+        "contact": "Mesa de Entradas",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Gerencia",
+        "tel": "(02936) 430480 Int. 106",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "gerencia",
+        "integrantes": "[{\"nombre\":\"Mariana Pronsati\",\"cargo\":\"Gerente\",\"telefono\":\"2923-645320\",\"email\":\"gerencia.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Administración",
+        "tel": "(02936) 430480 Int. 105",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "administracion",
+        "integrantes": "[{\"nombre\":\"Mauro Schmidt\",\"cargo\":\"Subgerente\",\"telefono\":\"2923-423076\",\"email\":\"subgerencia.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Finanzas",
+        "tel": "(02936) 430480 Int. 103",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "finanzas",
+        "integrantes": "[{\"nombre\":\"Carlos Rodríguez\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-651605\",\"email\":\"finanzas.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Cuentas Corrientes, Proveedores y Contaduría",
+        "tel": "(02936) 430480 Int. 111",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "cuentas",
+        "integrantes": "[{\"nombre\":\"Rosana Fuentes\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-543807\",\"email\":\"cuentascorrientes.coopcarhue@gmail.com\"},{\"nombre\":\"Carolina Prost\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-543807\",\"email\":\"proveedores.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Caja",
+        "tel": "(02936) 430480 Int. 101",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "caja",
+        "integrantes": "[{\"nombre\":\"Matías Freites\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-658665\",\"email\":\"caja.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Comercial",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "comercial",
+        "integrantes": "[{\"nombre\":\"Pablo Detzel\",\"cargo\":\"Comercial\",\"telefono\":\"2923-568743\",\"email\":\"comercialcoopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Cereales",
+        "tel": "(02936) 430480 Int. 109",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "cereales",
+        "integrantes": "[{\"nombre\":\"Erica Kinder\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-560971\",\"email\":\"ventascereales.coopcarhue@gmail.com\"},{\"nombre\":\"Daniel Alberto Gómez\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-581710\",\"email\":\"cereales.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Planta de Silos (Carhué)",
+        "tel": "(02936) 432673",
+        "cel": "",
+        "email": "",
+        "address": "27 de Marzo Nº 742",
+        "contact": "",
+        "codigo": "carhue",
+        "integrantes": "[{\"nombre\":\"Jorge A. Paladino\",\"cargo\":\"Logística y administración\",\"telefono\":\"2923-565685\",\"email\":\"logistica.coopcarhue@gmail.com\"},{\"nombre\":\"Candela Castaldi\",\"cargo\":\"Balancera\",\"telefono\":\"2923-461787\",\"email\":\"planta.silos.coopcarhue@gmail.com\"},{\"nombre\":\"Mariano Stoessel\",\"cargo\":\"Logística y administración\",\"telefono\":\"2923-450380\",\"email\":\"camiones.coopcarhue@gmail.com\"},{\"nombre\":\"Emiliano Lapitzondo\",\"cargo\":\"Encargado de mantenimiento\",\"telefono\":\"2923-464103\",\"email\":\"emifrucho@gmail.com\"}]"
+      },
+      {
+        "section": "Planta de Silos (Espartillar)",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "Espartillar",
+        "contact": "",
+        "codigo": "espartillar",
+        "integrantes": "[{\"nombre\":\"Alan Peña\",\"cargo\":\"Jefe de planta\",\"telefono\":\"2923-443260\",\"email\":\"\"},{\"nombre\":\"Mayra Duarte\",\"cargo\":\"Balancera\",\"telefono\":\"2923-420448\",\"email\":\"acondicionadora.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Hacienda",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "hacienda",
+        "integrantes": "[{\"nombre\":\"Agustín Baier\",\"cargo\":\"Comercial de Hacienda\",\"telefono\":\"2923-423211\",\"email\":\"Hacienda.coopcarhue@gmail.com\"},{\"nombre\":\"Fano López\",\"cargo\":\"Comercial de Hacienda\",\"telefono\":\"2923-652030\",\"email\":\"Hacienda.coopcarhue@gmail.com\"},{\"nombre\":\"Néstor Schiel\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-423754\",\"email\":\"Hacienda.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Agronomía",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "agronomia",
+        "integrantes": "[{\"nombre\":\"Lucas Martínez\",\"cargo\":\"Responsable de Agronomía\",\"telefono\":\"2923-649019\",\"email\":\"agrolucasmartinez@gmail.com\"},{\"nombre\":\"Sebastián Robein\",\"cargo\":\"Técnico-comercial\",\"telefono\":\"2923-462385\",\"email\":\"sebarobeincoop@gmail.com\"},{\"nombre\":\"Florencia López\",\"cargo\":\"Técnico-comercial\",\"telefono\":\"2923-567988\",\"email\":\"florlopez.coop@gmail.com\"},{\"nombre\":\"Yamila Tcachuc\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-461786\",\"email\":\"agronomia.coopcarhue@gmail.com\"},{\"nombre\":\"María Milagros Stip\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-461786\",\"email\":\"agronomia.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Combustibles",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "combustibles",
+        "integrantes": "[{\"nombre\":\"Florencia López\",\"cargo\":\"Técnico-comercial\",\"telefono\":\"2923-567988\",\"email\":\"florlopez.coop@gmail.com\"}]"
+      },
+      {
+        "section": "Secciones de Consumo",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "consumo",
+        "integrantes": "[{\"nombre\":\"Ignacio Natale\",\"cargo\":\"Jefe de compras\",\"telefono\":\"2923-423214\",\"email\":\"compras.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Ferretería",
+        "tel": "(02936) 430480 Int. 114",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "ferreteria",
+        "integrantes": "[{\"nombre\":\"Ezequiel Pérez\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-420232\",\"email\":\"gestion.compras.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Corralón",
+        "tel": "(02936) 430480 Int. 114",
+        "cel": "",
+        "email": "",
+        "address": "27 de Marzo Nº 742",
+        "contact": "",
+        "codigo": "corralon",
+        "integrantes": "[{\"nombre\":\"Luciano Arraras\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-642515\",\"email\":\"corralon.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Autoservicio",
+        "tel": "(02936) 430480 Int. 116",
+        "cel": "",
+        "email": "",
+        "address": "San Martín 1000",
+        "contact": "",
+        "codigo": "autoservicio",
+        "integrantes": "[{\"nombre\":\"Dylan Penna\",\"cargo\":\"Administrativo\",\"telefono\":\"2923-418127\",\"email\":\"autoservicio.coopcarhue@gmail.com\"}]"
+      },
+      {
+        "section": "Repuestos & Filtros Agrícolas",
+        "tel": "(02936) 430480 Int. 114",
+        "cel": "02923-15423214 / 15420232",
+        "email": "compras.coopcarhue@gmail.com / gestion.compras.coopcarhue@gmail.com",
+        "address": "San Martín 1000",
+        "contact": "Héctor Pérez / Ezequiel Pérez",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Seguros La Segunda & El Progreso",
+        "tel": "(02936) 430480 Int. 112",
+        "cel": "02923-15431031",
+        "email": "cagla@lasegunda.com.ar",
+        "address": "San Martín 1000",
+        "contact": "Carlos Enrique Sagasti / Gisela Bagnasco",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Avalian Medicina Prepaga",
+        "tel": "(02936) 430480 Int. 112",
+        "cel": "02923-15431031",
+        "email": "seguros-acasaludcoop@invertel.com.ar",
+        "address": "San Martín 1000",
+        "contact": "Carlos Enrique Sagasti / Gisela Bagnasco",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Veterinaria & Sanidad Animal",
+        "tel": "(02936) 430480 Int. 133",
+        "cel": "02923-484248",
+        "email": "braianvete@gmail.com",
+        "address": "San Martín 1000",
+        "contact": "Med. Vet. Braian Alcetegaray",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Estaciones de Recibo (Erize, Arroyo Venado, Tres Lagunas)",
+        "tel": "(02936) 430480",
+        "cel": "02923-423073 (Arroyo Venado)",
+        "email": "acopio.coopcarhue@gmail.com",
+        "address": "Erize · Arroyo Venado · Tres Lagunas",
+        "contact": "Nelson Gonzalez (Arroyo Venado)",
+        "codigo": "",
+        "integrantes": "[]"
+      },
+      {
+        "section": "Recursos Humanos / Búsquedas Laborales",
+        "tel": "(02936) 430480",
+        "cel": "",
+        "email": "busquedasrrhh.coopcarhue@gmail.com",
+        "address": "San Martín 1000",
+        "contact": "Envío de CV y Postulaciones",
+        "codigo": "",
+        "integrantes": "[]"
+      }
     ]
   },
   "inicio": {
+    "fondo": [
+      {
+        "src": "/assets/secciones/combustibles/camion-reparto-campo.jpg",
+        "opacidad": "20",
+        "tamTitulo": "Normal",
+        "colorTitulo": "Original",
+        "tamTextos": "Normal",
+        "colorTextos": "Original",
+        "tamBotones": "Normal",
+        "fondoBotones": "Original",
+        "colorBotones": "Original"
+      }
+    ],
+    "botonesPanel": [
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      },
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      },
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      },
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      },
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      },
+      {
+        "tamBotones": "Panel",
+        "fondoBotones": "Panel",
+        "colorBotones": "Panel"
+      }
+    ],
+    "diapositivas": [
+      {
+        "src": "/assets/secciones/hacienda/remate-corrales-01.png",
+        "opacidad": "100",
+        "alt": "Hacienda en los corrales de la cooperativa",
+        "title": "El campo nos une. La cooperación nos mueve.",
+        "tamTitulo": "Normal",
+        "colorTitulo": "Blanco",
+        "posTexto": "abajo-izquierda",
+        "tamBotones": "Normal",
+        "fondoBotones": "Blanco",
+        "colorBotones": "Azul",
+        "posBotones": "abajo-izquierda",
+        "botones": "[{\"texto\":\"Pizarra de Granos\",\"destino\":\"/cereales\"},{\"texto\":\"Próximos Remates\",\"destino\":\"/hacienda\"}]"
+      },
+      {
+        "src": "/assets/secciones/combustibles/combustibles-planta.jpg",
+        "opacidad": "100",
+        "alt": "Planta de combustibles PUMA",
+        "title": "Combustibles PUMA",
+        "tamTitulo": "Normal",
+        "colorTitulo": "Blanco",
+        "posTexto": "abajo-izquierda",
+        "tamBotones": "Normal",
+        "fondoBotones": "Blanco",
+        "colorBotones": "Azul",
+        "posBotones": "abajo-izquierda",
+        "botones": "[{\"texto\":\"Ver servicios\",\"destino\":\"/combustibles\"}]"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg",
+        "opacidad": "100",
+        "alt": "Góndolas del autoservicio",
+        "title": "Autoservicio y panadería",
+        "tamTitulo": "Normal",
+        "colorTitulo": "Blanco",
+        "posTexto": "abajo-izquierda",
+        "tamBotones": "Normal",
+        "fondoBotones": "Blanco",
+        "colorBotones": "Azul",
+        "posBotones": "abajo-izquierda",
+        "botones": "[{\"texto\":\"Conocer el autoservicio\",\"destino\":\"/autoservicio\"}]"
+      }
+    ],
     "metadatos": [
       {
         "titulo": "Cooperativa Agrícola Ganadera de Carhué · Pizarra, Hacienda y Servicios Agropecuarios",
         "descripcion": "Portal oficial de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué. Pizarra de cereales, remates feria ganaderos, insumos agrícolas y seguros La Segunda.",
         "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Cooperativa Agrícola Ganadera de Carhué · Desde 1946"
+      },
+      {
+        "texto": "El campo nos une."
+      },
+      {
+        "texto": "La cooperación"
+      },
+      {
+        "texto": "nos mueve."
+      },
+      {
+        "texto": "Estamos cerca de quienes producen, trabajan y hacen crecer nuestra comunidad. Servicios integrales en cereales, hacienda, insumos y seguros en Adolfo Alsina."
+      },
+      {
+        "texto": "Pizarra de Granos"
+      },
+      {
+        "texto": "Próximos Remates"
+      },
+      {
+        "texto": "Bahía Blanca · Precio de Cámara"
+      },
+      {
+        "texto": "Novedades de la Cooperativa"
+      },
+      {
+        "texto": "Una cooperativa, todas las soluciones."
+      },
+      {
+        "texto": "Encontrá cada área de la cooperativa, sus servicios especializados y el contacto directo con nuestros responsables."
+      },
+      {
+        "texto": "Una historia que seguimos construyendo juntos."
+      },
+      {
+        "texto": "La Cooperativa es también encuentro cívico, desarrollo humano, capacitación para las nuevas generaciones y compromiso con Carhué. Conocé la labor de nuestros grupos activos."
+      },
+      {
+        "texto": "San Martín 1000, Carhué"
+      },
+      {
+        "texto": "Mesa de Granos:"
+      },
+      {
+        "texto": "Hacienda:"
+      },
+      {
+        "texto": "Insumos:"
+      },
+      {
+        "texto": "Seguros:"
+      },
+      {
+        "texto": "ADOLFO ALSINA · BS. AS."
+      },
+      {
+        "texto": "Fundada en 1946 · Asociada a A.C.A."
+      },
+      {
+        "texto": "Juntos,"
+      },
+      {
+        "texto": "más cerca."
+      },
+      {
+        "texto": "Asesoramiento agronómico, acopio y comercialización con solidez financiera, transparencia y atención personalizada."
+      },
+      {
+        "texto": "Insumos"
+      },
+      {
+        "texto": "Seguros"
+      },
+      {
+        "texto": "Sucursales"
+      },
+      {
+        "texto": "Gestión de Socios & Portales"
+      },
+      {
+        "texto": "Portal Socios"
+      },
+      {
+        "texto": "Agrocanje"
+      },
+      {
+        "texto": "Administración"
       }
     ]
   },
@@ -2499,6 +2836,207 @@
         "descripcion": "Historia, Consejo de Administración, Juventud Agraria, Grupo de Damas y valores del cooperativismo agropecuario en Carhué.",
         "src": "/assets/brand/logo-coop-color.png"
       }
+    ],
+    "textos": [
+      {
+        "texto": "Nuestra Identidad Institucional"
+      },
+      {
+        "texto": "Más de 75 años de trayectoria uniendo el esfuerzo de los productores de Adolfo Alsina y la región en pos del desarrollo agropecuario y solidario."
+      },
+      {
+        "texto": "Nuestra Historia: El sueño de los pioneros"
+      },
+      {
+        "texto": "Sabino Rodríguez, Luis R. Bastón, Augusto A. Barré, Luis Corradini, Serafín Fontana, Modesto Moro y Pedro F. Fernández"
+      },
+      {
+        "texto": "14 de Noviembre de 1946"
+      },
+      {
+        "texto": "Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina"
+      },
+      {
+        "texto": "El 7 de abril de 1947 la entidad abre oficialmente sus puertas a la comunidad en \"Casa Candina\" (Yrigoyen y San Martín), incorporando como primer gerente al experimentado funcionario de la Cooperativa de Puán, Sr. Miguel Ignacio Juanena. Desde entonces, el crecimiento ha sido ininterrumpido: 70.000 toneladas de acopio, plantas de silos estratégicas, moderna red de distribución de combustibles PUMA, servicios agropecuarios integrales, ferretería, corralón y autoservicio comunitario."
+      },
+      {
+        "texto": "Sede Fundacional & Pioneros (1947)"
+      },
+      {
+        "texto": "Acta de Convocatoria Original (1946)"
+      },
+      {
+        "texto": "Consejo de Administración · Período 2026"
+      },
+      {
+        "texto": "Cuerpo directivo electo democráticamente por la Asamblea General Ordinaria de Asociados."
+      },
+      {
+        "texto": "Consejeros Suplentes"
+      },
+      {
+        "texto": "Grupo de Damas Cooperativistas"
+      },
+      {
+        "texto": "Iniciado en septiembre de 1989 por iniciativa de mujeres rurales vinculadas al quehacer agropecuario e invitadas por el Consejo de Administración. Tras intercambios con el grupo Hogar Rural de Puán, formalizó su primera comisión el 14 de diciembre de 1989 presidida por Lía S. de Baratcabal. Actualmente presidido por Hilda B. de Rodriguez, impulsa cursos de capacitación familiar, salud comunitaria y apoyo solidario permanente."
+      },
+      {
+        "texto": "Comisión Vigente · Integrantes"
+      },
+      {
+        "texto": "Presidenta:"
+      },
+      {
+        "texto": "Vicepresidenta:"
+      },
+      {
+        "texto": "Secretaria:"
+      },
+      {
+        "texto": "Pro Secretaria:"
+      },
+      {
+        "texto": "Tesorera:"
+      },
+      {
+        "texto": "Pro Tesorera:"
+      },
+      {
+        "texto": "Vocales:"
+      },
+      {
+        "texto": "Colaboradoras:"
+      },
+      {
+        "texto": "Presidente:"
+      },
+      {
+        "texto": "Vicepresidente:"
+      },
+      {
+        "texto": "Secretaria:"
+      },
+      {
+        "texto": "Pro Secretaria:"
+      },
+      {
+        "texto": "Tesorera:"
+      },
+      {
+        "texto": "Pro Tesorera:"
+      },
+      {
+        "texto": "Vocales:"
+      },
+      {
+        "texto": "Juventud Agraria Cooperativista “Siempre Adelante”"
+      },
+      {
+        "texto": "Convocada el 2 de abril de 1951 con la presencia del Consejo Central de Juventudes de A.C.A. (Dora Erripa y Pablo Olleta) y bautizada “Siempre Adelante” por moción de Nélida Borrego, constituyó su primera comisión el 7 de abril eligiendo como primer presidente a Antonio Cricco y asesor al gerente José Antonio Ferzola."
+      },
+      {
+        "texto": "Inauguró en 1952 la Biblioteca “Juan José Echave”, impulsó El Hogar Agrícola y la Escuela Cooperativa Móvil (1965), y se reactivó en 1986 por iniciativa de Oscar Rodríguez. En 2012 participó del Encuentro Nacional de Juventudes en La Falda, Córdoba (Andrés Kriger, Agustín Stieb y Estefanía Roth)."
+      },
+      {
+        "texto": "Antonio Cricco:"
+      },
+      {
+        "texto": "Alberto Rantucho:"
+      },
+      {
+        "texto": "Oscar Rodriguez:"
+      },
+      {
+        "texto": "Néstor Castaldi:"
+      },
+      {
+        "texto": "Gabriel Barreiro:"
+      },
+      {
+        "texto": "Memoria y Balances Generales"
+      },
+      {
+        "texto": "Ponemos a disposición de nuestros asociados y de la comunidad los estados contables, cuadros de resultados e informes de auditoría aprobados en Asamblea General Ordinaria."
+      },
+      {
+        "texto": "Balance General N° 76 · Ejercicio Económico"
+      },
+      {
+        "texto": "Los 7 Principios Cooperativos"
+      },
+      {
+        "texto": "Gobernanza y Participación Societaria"
+      },
+      {
+        "texto": "Para formar parte como socio activo de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina, el productor debe cumplimentar el siguiente legajo en nuestra sede de administración:"
+      },
+      {
+        "texto": "Una vez aprobada el alta por el Consejo de Administración, el productor accede de manera inmediata a la cuenta corriente cooperativa, tarifas preferenciales de acopio, condiciones de canje cereal y derecho a voz y voto en las Asambleas Generales."
+      }
+    ],
+    "consejo": [
+      {
+        "nombre": "César Roberto Rolandi",
+        "cargo": "Presidente"
+      },
+      {
+        "nombre": "Eduardo José Roth",
+        "cargo": "Vicepresidente"
+      },
+      {
+        "nombre": "María Carolina Hiriart",
+        "cargo": "Secretaria"
+      },
+      {
+        "nombre": "Mario Rafael Reguera",
+        "cargo": "Prosecretario"
+      },
+      {
+        "nombre": "Alfredo Jacquemard",
+        "cargo": "Tesorero"
+      },
+      {
+        "nombre": "Javier Alejandro Bauser",
+        "cargo": "Protesorero"
+      },
+      {
+        "nombre": "Sergio Hernán Neubauer",
+        "cargo": "Vocal Titular 1°"
+      },
+      {
+        "nombre": "Gustavo Raúl Penna",
+        "cargo": "Vocal Titular 2°"
+      },
+      {
+        "nombre": "Diego Oscar Rodriguez",
+        "cargo": "Vocal Titular 3°"
+      },
+      {
+        "nombre": "Rosana Inés Peñalba",
+        "cargo": "Síndica Titular"
+      },
+      {
+        "nombre": "Gustavo Alfredo Gonzalez",
+        "cargo": "Síndico Suplente"
+      }
+    ],
+    "consejerosSuplentes": [
+      {
+        "nombre": "Guillermo Omar Hiriart",
+        "cargo": "Consejero Suplente 1°"
+      },
+      {
+        "nombre": "Fabio Gustavo Menvielle",
+        "cargo": "Consejero Suplente 2°"
+      },
+      {
+        "nombre": "Gabriel Uribe Echevarria",
+        "cargo": "Consejero Suplente 3°"
+      },
+      {
+        "nombre": "Oscar José Rodriguez",
+        "cargo": "Consejero Suplente 4°"
+      }
     ]
   },
   "noticias": {
@@ -2507,6 +3045,17 @@
         "titulo": "Noticias & Comunicados · Cooperativa de Carhué",
         "descripcion": "Novedades institucionales, avisos a los asociados, información de remates y actividades de la Cooperativa Agrícola Ganadera de Carhué.",
         "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Noticias, Pizarra & Comunicados"
+      },
+      {
+        "texto": "Manténgase al día con las circulares oficiales, novedades comerciales, actividades de la juventud y avisos societarios."
+      },
+      {
+        "texto": "No se encontraron publicaciones en la categoría seleccionada."
       }
     ]
   }

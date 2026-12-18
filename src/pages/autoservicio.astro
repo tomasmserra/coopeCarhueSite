@@ -1,4 +1,10 @@
 ---
+import Equipo from '@/components/public/Equipo.astro';
+import { integrantesDe } from '@/lib/integrantes';
+import { equiposDe } from '@/lib/equipos';
+const equipos = await equiposDe(["autoservicio"]);
+const principal = integrantesDe(equipos[0]?.integrantes)[0];
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -24,28 +30,27 @@ const categories = bloques.categories;
     { name: 'Autoservicio & Panadería', href: '/autoservicio' },
   ]}
 >
-  <!-- Encabezado de Sección -->
+  <PaginaVisual slug="autoservicio" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
+        <a data-edit="enlaces:0" href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"><span data-edit="textos:0">{bloques.textos[0]?.texto ?? "Inicio"}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
+        <span><span data-edit="textos:1">{bloques.textos[1]?.texto ?? "Secciones"}</span></span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Autoservicio & Panadería"}</span>
+        <span class="text-brand-pale" aria-current="page"><span data-edit="textos:2">{bloques.textos[2]?.texto ?? "Autoservicio & Panadería"}</span></span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        {bloques.textos[3]?.texto ?? "Autoservicio & Panadería Propia"}
+        <span data-edit="textos:3">{bloques.textos[3]?.texto ?? "Autoservicio & Panadería Propia"}</span>
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        {bloques.textos[4]?.texto ?? "Pensando en el vecino y su familia: surtido completo de alimentos, carnicería, fiambres, productos de higiene, panadería de elaboración propia y beneficios comerciales para toda la comunidad."}
+        <span data-edit="textos:4">{bloques.textos[4]?.texto ?? "Pensando en el vecino y su familia: surtido completo de alimentos, carnicería, fiambres, productos de higiene, panadería de elaboración propia y beneficios comerciales para toda la comunidad."}</span>
       </p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="aviso">
     {seccion.urgentNoticeActive && seccion.urgentNotice && (
       <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
         <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
@@ -53,53 +58,53 @@ const categories = bloques.categories;
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
+            <span data-edit="textos:5">{bloques.textos[5]?.texto ?? "Aviso de la Sección"}</span>
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
-            {seccion.urgentNotice}
+            <span data-edit="datos:urgentNotice">{seccion.urgentNotice}</span>
           </p>
         </div>
       </div>
     )}
-
-    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="folleto">
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
+          <span data-edit="textos:6">{bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}</span>
         </span>
         <ImageZoom
-          src={seccion.bannerUrl}
+          data-edit="datos:bannerUrl" src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
           loading="lazy"
         />
       </div>
     )}
-
-    <!-- Tarjeta de Beneficios y Promociones Destacadas -->
+    </Fragment>
+    <Fragment slot="promociones">
     <section aria-labelledby="promos-heading">
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[7]?.texto ?? "AHORRO Y FINANCIACIÓN"}
+          <span data-edit="textos:7">{bloques.textos[7]?.texto ?? "AHORRO Y FINANCIACIÓN"}</span>
         </span>
         <h2 id="promos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[8]?.texto ?? "Beneficios Activos en el Autoservicio"}
+          <span data-edit="textos:8">{bloques.textos[8]?.texto ?? "Beneficios Activos en el Autoservicio"}</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {promos.map((p) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors flex flex-col justify-between">
+      <div data-list="promos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {promos.map((p, index) => (
+          <div data-edit={`promos:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors flex flex-col justify-between">
             <div>
               <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2.5 py-1 rounded inline-block mb-3 border border-brand-border dark:border-brand-dark-border">
-                {p.badge}
+                <span data-field="badge">{p.badge}</span>
               </span>
               <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 leading-snug">
-                {p.title}
+                <span data-field="title">{p.title}</span>
               </h3>
               <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-                {p.desc}
+                <span data-field="desc">{p.desc}</span>
               </p>
             </div>
           </div>
@@ -110,7 +115,7 @@ const categories = bloques.categories;
       <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
           <ImageZoom
-            src={bloques.imagenes[0]?.src || "/assets/secciones/autoservicio/cuota-simple-flyer.jpg"}
+            data-edit="imagenes:0" src={bloques.imagenes[0]?.src || "/assets/secciones/autoservicio/cuota-simple-flyer.jpg"}
             alt={bloques.imagenes[0]?.alt ?? "Programa Cuota Simple en 3 y 6 Cuotas en el Autoservicio de la Cooperativa"}
             class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
             width="176"
@@ -120,20 +125,20 @@ const categories = bloques.categories;
           />
           <div class="space-y-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
-              {bloques.textos[9]?.texto ?? "Financiación Bancaria"}
+              <span data-edit="textos:9">{bloques.textos[9]?.texto ?? "Financiación Bancaria"}</span>
             </span>
             <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              {bloques.textos[10]?.texto ?? "Cuota Simple 3 y 6 Cuotas Fijas"}
+              <span data-edit="textos:10">{bloques.textos[10]?.texto ?? "Cuota Simple 3 y 6 Cuotas Fijas"}</span>
             </h4>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {bloques.textos[11]?.texto ?? "Aprovechá la financiación en cuotas con las principales tarjetas de crédito bancarias para abastecer tu hogar y tu familia con la mayor comodidad."}
+              <span data-edit="textos:11">{bloques.textos[11]?.texto ?? "Aprovechá la financiación en cuotas con las principales tarjetas de crédito bancarias para abastecer tu hogar y tu familia con la mayor comodidad."}</span>
             </p>
           </div>
         </div>
 
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-5 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row items-center gap-5 shadow-xs">
           <ImageZoom
-            src={bloques.imagenes[1]?.src || "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"}
+            data-edit="imagenes:1" src={bloques.imagenes[1]?.src || "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg"}
             alt={bloques.imagenes[1]?.alt ?? "Descuento del 10% diario con la aplicación AL2 La Segunda Seguros"}
             class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0"
             width="176"
@@ -143,13 +148,13 @@ const categories = bloques.categories;
           />
           <div class="space-y-2">
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
-              {bloques.textos[12]?.texto ?? "Convenio Exclusivo"}
+              <span data-edit="textos:12">{bloques.textos[12]?.texto ?? "Convenio Exclusivo"}</span>
             </span>
             <h4 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              {bloques.textos[13]?.texto ?? "10% de Ahorro Diario con AL2"}
+              <span data-edit="textos:13">{bloques.textos[13]?.texto ?? "10% de Ahorro Diario con AL2"}</span>
             </h4>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {bloques.textos[14]?.texto ?? "Pagando tus compras con la billetera virtual y tarjeta prepaga de La Segunda Seguros, acumulás reintegros directos en tu cuenta todos los días."}
+              <span data-edit="textos:14">{bloques.textos[14]?.texto ?? "Pagando tus compras con la billetera virtual y tarjeta prepaga de La Segunda Seguros, acumulás reintegros directos en tu cuenta todos los días."}</span>
             </p>
           </div>
         </div>
@@ -159,7 +164,7 @@ const categories = bloques.categories;
         <div class="mt-6 p-4 rounded-xl bg-brand-wash dark:bg-brand-dark-surface border border-brand-border dark:border-brand-dark-border">
           <p class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-2 flex items-center gap-1.5">
             <Icon name="check" class="w-4 h-4" />
-            <span>{bloques.textos[15]?.texto ?? "Condiciones comerciales adicionales vigentes"}</span>
+            <span><span data-edit="textos:15">{bloques.textos[15]?.texto ?? "Condiciones comerciales adicionales vigentes"}</span></span>
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {seccion.promotions.map((promo) => (
@@ -172,46 +177,46 @@ const categories = bloques.categories;
         </div>
       )}
     </section>
-
-    <!-- Sectores del Autoservicio -->
+    </Fragment>
+    <Fragment slot="sectores">
     <section aria-labelledby="sectores-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[16]?.texto ?? "VARIEDAD Y CALIDAD"}
+          <span data-edit="textos:16">{bloques.textos[16]?.texto ?? "VARIEDAD Y CALIDAD"}</span>
         </span>
         <h2 id="sectores-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[17]?.texto ?? "Sectores y Rubros de Comercialización"}
+          <span data-edit="textos:17">{bloques.textos[17]?.texto ?? "Sectores y Rubros de Comercialización"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          {bloques.textos[18]?.texto ?? "Trabajamos día a día para brindarle al socio y al cliente particular la mejor atención, precios competitivos y mercadería rigurosamente seleccionada."}
+          <span data-edit="textos:18">{bloques.textos[18]?.texto ?? "Trabajamos día a día para brindarle al socio y al cliente particular la mejor atención, precios competitivos y mercadería rigurosamente seleccionada."}</span>
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {categories.map((c) => (
-          <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
+      <div data-list="categories" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((c, index) => (
+          <div data-edit={`categories:${index}`} class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 pb-1 border-b border-brand-border/60 dark:border-brand-dark-border/60">
-              {c.name}
+              <span data-field="name">{c.name}</span>
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {c.desc}
+              <span data-field="desc">{c.desc}</span>
             </p>
           </div>
         ))}
       </div>
     </section>
-
-    <!-- Galería de Instalaciones y Salón de Ventas -->
+    </Fragment>
+    <Fragment slot="galeria">
     <section aria-labelledby="galeria-autoservicio-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[19]?.texto ?? "NUESTRAS INSTALACIONES"}
+          <span data-edit="textos:19">{bloques.textos[19]?.texto ?? "NUESTRAS INSTALACIONES"}</span>
         </span>
         <h2 id="galeria-autoservicio-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[20]?.texto ?? "Recorrido por Nuestro Salón de Ventas"}
+          <span data-edit="textos:20">{bloques.textos[20]?.texto ?? "Recorrido por Nuestro Salón de Ventas"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          {bloques.textos[21]?.texto ?? "Góndolas amplias, elaboración propia a la vista y variedad de marcas seleccionadas para la mesa de las familias de Carhué."}
+          <span data-edit="textos:21">{bloques.textos[21]?.texto ?? "Góndolas amplias, elaboración propia a la vista y variedad de marcas seleccionadas para la mesa de las familias de Carhué."}</span>
         </p>
       </div>
 
@@ -219,7 +224,7 @@ const categories = bloques.categories;
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src={bloques.imagenes[2]?.src || "/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg"}
+              data-edit="imagenes:2" src={bloques.imagenes[2]?.src || "/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg"}
               alt={bloques.imagenes[2]?.alt ?? "Pasillos y góndolas con surtido completo de comestibles"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -229,15 +234,15 @@ const categories = bloques.categories;
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[22]?.texto ?? "Góndolas de Comestibles"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">{bloques.textos[23]?.texto ?? "Surtido integral de almacén y primeras marcas."}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold"><span data-edit="textos:22">{bloques.textos[22]?.texto ?? "Góndolas de Comestibles"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]"><span data-edit="textos:23">{bloques.textos[23]?.texto ?? "Surtido integral de almacén y primeras marcas."}</span></span>
           </figcaption>
         </figure>
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src={bloques.imagenes[3]?.src || "/assets/secciones/autoservicio/autoservicio-panaderia.jpg"}
+              data-edit="imagenes:3" src={bloques.imagenes[3]?.src || "/assets/secciones/autoservicio/autoservicio-panaderia.jpg"}
               alt={bloques.imagenes[3]?.alt ?? "Sector de panadería y confitería de elaboración propia artesanal"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -247,15 +252,15 @@ const categories = bloques.categories;
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[24]?.texto ?? "Panadería & Confitería"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">{bloques.textos[25]?.texto ?? "Horneado diario propio, facturas y especialidades."}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold"><span data-edit="textos:24">{bloques.textos[24]?.texto ?? "Panadería & Confitería"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]"><span data-edit="textos:25">{bloques.textos[25]?.texto ?? "Horneado diario propio, facturas y especialidades."}</span></span>
           </figcaption>
         </figure>
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src={bloques.imagenes[4]?.src || "/assets/secciones/autoservicio/autoservicio-fiambreria.jpg"}
+              data-edit="imagenes:4" src={bloques.imagenes[4]?.src || "/assets/secciones/autoservicio/autoservicio-fiambreria.jpg"}
               alt={bloques.imagenes[4]?.alt ?? "Sector de fiambrería y quesos seleccionados de la cuenca láctea regional"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -265,15 +270,15 @@ const categories = bloques.categories;
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[26]?.texto ?? "Fiambrería & Lácteos"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">{bloques.textos[27]?.texto ?? "Fiambres de primera calidad y quesos regionales."}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold"><span data-edit="textos:26">{bloques.textos[26]?.texto ?? "Fiambrería & Lácteos"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]"><span data-edit="textos:27">{bloques.textos[27]?.texto ?? "Fiambres de primera calidad y quesos regionales."}</span></span>
           </figcaption>
         </figure>
 
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src={bloques.imagenes[5]?.src || "/assets/secciones/autoservicio/autoservicio-vinos-almacen.jpg"}
+              data-edit="imagenes:5" src={bloques.imagenes[5]?.src || "/assets/secciones/autoservicio/autoservicio-vinos-almacen.jpg"}
               alt={bloques.imagenes[5]?.alt ?? "Sector de vinos, bebidas y bodega del autoservicio"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
@@ -283,62 +288,61 @@ const categories = bloques.categories;
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[28]?.texto ?? "Bodega & Bebidas"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]">{bloques.textos[29]?.texto ?? "Variedad de etiquetas de bodegas y bebidas frías."}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold"><span data-edit="textos:28">{bloques.textos[28]?.texto ?? "Bodega & Bebidas"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-0.5 text-[11px]"><span data-edit="textos:29">{bloques.textos[29]?.texto ?? "Variedad de etiquetas de bodegas y bebidas frías."}</span></span>
           </figcaption>
         </figure>
       </div>
     </section>
-
-    <!-- Información de Atención, Ubicación y Pedidos -->
+    </Fragment>
+    <Fragment slot="contactos">
     <section class="bg-brand-white dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" aria-labelledby="atencion-heading">
       <div class="lg:col-span-7 space-y-4">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-          {bloques.textos[30]?.texto ?? "ATENCIÓN PERSONALIZADA"}
+          <span data-edit="textos:30">{bloques.textos[30]?.texto ?? "ATENCIÓN PERSONALIZADA"}</span>
         </span>
         <h2 id="atencion-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[31]?.texto ?? "Hacé tu pedido o visitanos en el local"}
+          <span data-edit="textos:31">{bloques.textos[31]?.texto ?? "Hacé tu pedido o visitanos en el local"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-          {bloques.textos[32]?.texto ?? "Contamos con línea telefónica e interno directo para recepción de pedidos, reservas de panadería y consultas de cuentas corrientes de asociados."}
+          <span data-edit="textos:32">{bloques.textos[32]?.texto ?? "Contamos con línea telefónica e interno directo para recepción de pedidos, reservas de panadería y consultas de cuentas corrientes de asociados."}</span>
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
           <div class="p-3 bg-brand-wash dark:bg-brand-dark-bg rounded-lg border border-brand-border/60 dark:border-brand-dark-border/60">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[33]?.texto ?? "Horarios Oficiales"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:33">{bloques.textos[33]?.texto ?? "Horarios Oficiales"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed"><span data-edit="datos:schedule">{seccion.schedule}</span></span>
           </div>
           <div class="p-3 bg-brand-wash dark:bg-brand-dark-bg rounded-lg border border-brand-border/60 dark:border-brand-dark-border/60">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[34]?.texto ?? "Contacto Directo"}</strong>
-            {seccion.contactPerson && <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[35]?.texto ?? "Responsable:"} {seccion.contactPerson}</span>}
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[36]?.texto ?? "Conmutador:"} {seccion.phone} {bloques.textos[37]?.texto ?? "Int."} {seccion.internal || '116'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[38]?.texto ?? "Celular:"} {seccion.whatsapp}</span>}
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:34">{bloques.textos[34]?.texto ?? "Contacto Directo"}</span></strong>
+            {equipos.map(item => <Equipo item={item} />)}
+            <span class="text-brand-slate dark:text-brand-dark-muted block"><span data-edit="textos:35">{bloques.textos[35]?.texto ?? "Conmutador:"}</span> <span data-edit="datos:phone">{seccion.phone}</span> <span data-edit="textos:36">{bloques.textos[36]?.texto ?? "Int."}</span> <span data-edit="datos:internal">{seccion.internal || '116'}</span></span>
           </div>
         </div>
 
         <div class="pt-2 flex flex-wrap gap-3">
           <a
-            href={`tel:${((seccion.whatsapp || seccion.phone || '').split('/')[0]).replace(/[^0-9]/g, '')}`}
+            href={`tel:${((principal?.telefono || seccion.phone || '').split('/')[0]).replace(/[^0-9]/g, '')}`}
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>{bloques.textos[39]?.texto ?? "Llamar al Autoservicio"}</span>
+            <span><span data-edit="textos:37">{bloques.textos[37]?.texto ?? "Llamar al Autoservicio"}</span></span>
           </a>
           <a
-            href={bloques.enlaces[1]?.destino ?? "https://wa.me/5492923693970?text=Hola,%20deseo%20realizar%20un%20pedido%20al%20Autoservicio"}
+            data-edit="enlaces:1" href={bloques.enlaces[1]?.destino ?? "https://wa.me/5492923693970?text=Hola,%20deseo%20realizar%20un%20pedido%20al%20Autoservicio"}
             target="_blank"
             rel="noopener noreferrer"
             class="bg-emerald-600 hover:bg-emerald-500 text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="chat" class="w-4 h-4" />
-            <span>{bloques.textos[40]?.texto ?? "Pedidos WhatsApp (2923-693970)"}</span>
+            <span><span data-edit="textos:38">{bloques.textos[38]?.texto ?? "Pedidos WhatsApp (2923-693970)"}</span></span>
           </a>
           <a
-            href={`mailto:${seccion.email || 'autoservicio.coopcarhue@gmail.com'}`}
+            href={`mailto:${principal?.email || seccion.email}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>{bloques.textos[41]?.texto ?? "Enviar Correo"}</span>
+            <span><span data-edit="textos:39">{bloques.textos[39]?.texto ?? "Enviar Correo"}</span></span>
           </a>
         </div>
       </div>
@@ -346,16 +350,16 @@ const categories = bloques.categories;
       <div class="lg:col-span-5 bg-brand-wash dark:bg-brand-dark-bg p-6 rounded-xl border border-brand-border dark:border-brand-dark-border text-center space-y-3">
         <Icon name="cart" class="w-12 h-12 text-brand-primary dark:text-brand-sky mx-auto" />
         <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-          {bloques.textos[42]?.texto ?? "Sede Central Carhué"}
+          <span data-edit="textos:40">{bloques.textos[40]?.texto ?? "Sede Central Carhué"}</span>
         </h3>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted">
-          {bloques.textos[43]?.texto ?? "San Martín N° 1000 esquina 25 de Mayo"}<br />{bloques.textos[44]?.texto ?? "(CP 6430) Carhué, Adolfo Alsina"}
+          <span data-edit="textos:41">{bloques.textos[41]?.texto ?? "San Martín N° 1000 esquina 25 de Mayo"}</span><br /><span data-edit="textos:42">{bloques.textos[42]?.texto ?? "(CP 6430) Carhué, Adolfo Alsina"}</span>
         </p>
         <span class="inline-block text-[11px] font-bold text-brand-primary dark:text-brand-sky bg-brand-white dark:bg-brand-dark-surface px-3 py-1 rounded border border-brand-border dark:border-brand-dark-border">
-          {bloques.textos[45]?.texto ?? "Estacionamiento e ingreso accesible"}
+          <span data-edit="textos:43">{bloques.textos[43]?.texto ?? "Estacionamiento e ingreso accesible"}</span>
         </span>
       </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

@@ -1,96 +1,79 @@
 ---
 import Icon from './Icon.astro';
+import { fechaPizarra } from '@/lib/cereales/pizarra';
+import type { ICereal } from '@/models/Cereal';
 
-interface CerealItem {
-  crop: string;
-  pizarraPrice: number;
-  currency: string;
-  destination: string;
-  condition: string;
-  variation?: number;
-  date?: string | Date;
-  source?: string;
-}
-
-interface Props {
-  items: CerealItem[];
-}
-
-const { items = [] } = Astro.props;
+interface Props { items: ICereal[] }
+const { items } = Astro.props;
+const price = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 4 });
+const dates = [...new Set(items.map(i => fechaPizarra(i.date)))];
+const commonDate = dates.length === 1 ? dates[0] : '';
+const moving = items.length > 1;
 ---
-
-<div class="bg-brand-wash dark:bg-brand-dark-surface border-y border-brand-border dark:border-brand-dark-border py-4 px-4 sm:px-8 transition-colors" aria-label="Cotizaciones de pizarra de cereales">
-  <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
-    
-    <!-- Título de la Barra -->
-    <div class="flex items-center gap-3 shrink-0">
-      <div class="w-2.5 h-2.5 rounded-full bg-brand-primary" aria-hidden="true"></div>
-      <div>
-        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
-          Pizarra de Cereales
-        </h3>
-        <p class="text-[11px] text-brand-slate dark:text-brand-dark-muted font-medium">
-          {items.length ? "Valores cargados por la Cooperativa" : "Sin cotizaciones verificadas disponibles. Consultá a la sección Cereales."}
-        </p>
-      </div>
+<section class="bg-brand-white dark:bg-brand-dark-surface border-y border-brand-border dark:border-brand-dark-border px-4 sm:px-8 py-4" aria-labelledby="ticker-heading">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+    <div class="shrink-0">
+      <h2 id="ticker-heading" class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky">Pizarra de cereales</h2>
+      {commonDate && <p class="text-xs mt-1 text-brand-slate dark:text-brand-dark-muted">Cotizaciones del {commonDate}</p>}
     </div>
-
-    <!-- Tira de Cotizaciones en Grilla Responsiva (Dimensiones fijas para evitar CLS) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 flex-grow">
-      {items.slice(0, 6).map((cereal) => {
-        const isPositive = (cereal.variation ?? 0) > 0;
-        const isNegative = (cereal.variation ?? 0) < 0;
-        const formattedPrice = cereal.currency === 'USD'
-          ? `USD ${cereal.pizarraPrice}`
-          : `$ ${cereal.pizarraPrice.toLocaleString('es-AR')}`;
-
-        return (
-          <div class="bg-brand-white dark:bg-brand-dark-elevated p-2.5 rounded border border-brand-border dark:border-brand-dark-border shadow-xs flex flex-col justify-between min-h-[64px] transition-all duration-150 hover:-translate-y-0.5 hover:border-brand-sky hover:shadow-xs">
-            <div class="flex justify-between items-start gap-1">
-              <span class="text-xs font-bold text-brand-deep dark:text-brand-dark-text truncate" title={cereal.crop}>
-                {cereal.crop}
-              </span>
-              {cereal.variation !== undefined && cereal.variation !== 0 && (
-                <span
-                  class={`text-[10px] font-bold px-1 rounded ${
-                    isPositive 
-                      ? 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60' 
-                      : 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60'
-                  }`}
-                >
-                  {isPositive ? `+${cereal.variation}%` : `${cereal.variation}%`}
-                </span>
-              )}
-            </div>
-            <div class="mt-1 flex items-baseline justify-between">
-              <span class="text-sm font-extrabold text-brand-ink dark:text-brand-dark-text">
-                {formattedPrice}
-              </span>
-              <span class="text-[9px] uppercase tracking-wider text-brand-slate dark:text-brand-dark-muted font-medium">
-                {cereal.destination.split(' ')[0]}
-              </span>
-            </div>
-            {cereal.date && Number.isFinite(new Date(cereal.date).getTime()) && (
-              <span class="text-[10px] text-brand-slate dark:text-brand-dark-muted mt-1">
-                {new Date(cereal.date).toLocaleDateString('es-AR', {timeZone:'America/Argentina/Buenos_Aires'})} · {cereal.source || 'Carga manual'}
-                {Date.now() - new Date(cereal.date).getTime() > 3 * 86400000 ? ' · Dato anterior' : ''}
-              </span>
-            )}
+    {items.length ? (
+      <div class="ticker flex items-center gap-3 min-w-0 w-full order-last lg:order-none lg:flex-1">
+        {moving && <>
+          <input type="checkbox" id="pausa-cotizaciones" class="sr-only peer" aria-label="Pausar desplazamiento de cotizaciones"/>
+          <label for="pausa-cotizaciones" class="order-last cursor-pointer shrink-0 rounded-full border border-brand-border text-brand-primary dark:text-brand-sky p-2 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-sky">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+              <path class="play" d="M3 1l11 7-11 7z"/>
+            </svg>
+          </label>
+        </>}
+        <div class="window min-w-0 flex-1" tabindex="0" role="region" aria-label="Precios por tonelada">
+          <div class:list={['track', { moving }]} style={{animationDuration: Math.max(15, items.length * 5) + 's'}}>
+            {(moving ? [0,1] : [0]).map(copy => (
+              <ul aria-hidden={copy ? 'true' : undefined}>
+                {items.map(item => (
+                  <li class="px-5 border-l border-brand-border dark:border-brand-dark-border">
+                    <div class="flex gap-3 items-baseline justify-between">
+                      <strong class="text-sm text-brand-deep dark:text-brand-dark-text">{item.crop}</strong>
+                      <span class="text-xs text-brand-slate dark:text-brand-dark-muted">{item.destination}</span>
+                    </div>
+                    <div class="my-1 flex items-baseline gap-2">
+                      <strong class="text-base tabular-nums text-brand-ink dark:text-brand-dark-text">{item.currency === 'USD' ? 'USD' : '$'} {price.format(item.pizarraPrice)}</strong>
+                      <span class="text-xs text-brand-slate dark:text-brand-dark-muted">/ tn</span>
+                      {!!item.variation && <span class={item.variation > 0 ? 'text-xs text-emerald-700' : 'text-xs text-rose-700'}>{item.variation > 0 ? '+' : ''}{price.format(item.variation)}%</span>}
+                    </div>
+                    <p class="text-[11px] text-brand-slate dark:text-brand-dark-muted">
+                      {item.source || 'Carga manual'} · {item.condition} {item.futureMonth || ''}
+                      {!commonDate && ' · ' + (fechaPizarra(item.date) || 'Sin fecha')}
+                      {item.date && Date.now() - new Date(item.date).getTime() > 3 * 86400000 && ' · Dato anterior'}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ))}
           </div>
-        );
-      })}
-    </div>
-
-    <!-- Link a Pizarra Completa -->
-    <div class="shrink-0 text-right">
-      <a
-        href="/cereales"
-        class="group inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:text-brand-deep dark:hover:text-brand-pale transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky rounded"
-      >
-        <span>Ver pizarra completa</span>
-        <Icon name="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-150" />
-      </a>
-    </div>
-
+        </div>
+      </div>
+    ) : <p class="text-xs text-brand-slate dark:text-brand-dark-muted">Sin cotizaciones verificadas disponibles.</p>}
+    <a href="/cereales" class="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary dark:text-brand-sky hover:underline">
+      Ver pizarra completa <Icon name="arrow-right" class="w-3.5 h-3.5"/>
+    </a>
   </div>
-</div>
+</section>
+
+<style>
+  .window { overflow-x: auto; scrollbar-width: thin; }
+  .track, .track ul { display: flex; width: max-content; min-width: 100%; }
+  .track ul { justify-content: space-around; flex-shrink: 0; }
+  .track li { min-width: 14rem; white-space: nowrap; }
+  .track.moving { min-width: 200%; animation: recorrer linear infinite; }
+  .moving ul { min-width: 50%; flex: 1 0 auto; }
+  .play, input:checked ~ label .pause { display: none; }
+  input:checked ~ label .play { display: block; }
+  .window:hover .track, .window:focus .track, input:checked ~ .window .track { animation-play-state: paused; }
+  @keyframes recorrer { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track.moving { animation: none; min-width: 100%; }
+    .ticker input, .ticker label, ul[aria-hidden] { display: none; }
+  }
+</style>

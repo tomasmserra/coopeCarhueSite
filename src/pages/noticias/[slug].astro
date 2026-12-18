@@ -1,4 +1,6 @@
 ---
+import { htmlArticulo } from '@/lib/articulo';
+import '@/styles/articulo.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
@@ -101,13 +103,7 @@ const articleSchema = {
     )}
 
     <!-- Contenido del Artículo -->
-    <article class="prose max-w-none text-brand-ink dark:text-brand-dark-text leading-relaxed space-y-6 text-base sm:text-lg">
-      {noticia.content.split('\n\n').map((paragraph: string) => (
-        <p class="leading-relaxed text-brand-ink/90 dark:text-brand-dark-text/90">
-          {paragraph}
-        </p>
-      ))}
-    </article>
+    <article class="articulo text-brand-ink dark:text-brand-dark-text text-base sm:text-lg" set:html={htmlArticulo(noticia.content)} />
 
     <!-- Adjuntos / Documentos descargables si existen -->
     {noticia.attachments && noticia.attachments.length > 0 && (

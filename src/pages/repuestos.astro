@@ -1,4 +1,5 @@
 ---
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -22,27 +23,27 @@ const especialidades = bloques.especialidades;
     { name: 'Repuestos Agrícolas', href: '/repuestos' },
   ]}
 >
+  <PaginaVisual slug="repuestos" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
+        <a data-edit="enlaces:0" href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded"><span data-edit="textos:0">{bloques.textos[0]?.texto ?? "Inicio"}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
+        <span><span data-edit="textos:1">{bloques.textos[1]?.texto ?? "Secciones"}</span></span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Repuestos Agrícolas"}</span>
+        <span class="text-brand-pale" aria-current="page"><span data-edit="textos:2">{bloques.textos[2]?.texto ?? "Repuestos Agrícolas"}</span></span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        {bloques.textos[3]?.texto ?? "Repuestos Agrícolas & Filtros"}
+        <span data-edit="textos:3">{bloques.textos[3]?.texto ?? "Repuestos Agrícolas & Filtros"}</span>
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        {bloques.textos[4]?.texto ?? "50 años brindando un excelente servicio con un sinnúmero de artículos para satisfacer todas sus necesidades en el agro, automotores y utilitarios."}
+        <span data-edit="textos:4">{bloques.textos[4]?.texto ?? "50 años brindando un excelente servicio con un sinnúmero de artículos para satisfacer todas sus necesidades en el agro, automotores y utilitarios."}</span>
       </p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-    
-    <!-- Cartel de Aviso Urgente / Temporal (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="aviso">
     {seccion.urgentNoticeActive && seccion.urgentNotice && (
       <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 dark:text-amber-200 flex items-start gap-3.5 shadow-sm" role="alert">
         <div class="p-2 rounded-lg bg-amber-500 text-brand-white shrink-0 mt-0.5">
@@ -50,83 +51,83 @@ const especialidades = bloques.especialidades;
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
+            <span data-edit="textos:5">{bloques.textos[5]?.texto ?? "Aviso de la Sección"}</span>
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
-            {seccion.urgentNotice}
+            <span data-edit="datos:urgentNotice">{seccion.urgentNotice}</span>
           </p>
         </div>
       </div>
     )}
-
-    <!-- Folleto / Banner Vigente del Mes (Gestionado en vivo desde Admin) -->
+    </Fragment>
+    <Fragment slot="folleto">
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
+          <span data-edit="textos:6">{bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}</span>
         </span>
         <ImageZoom
-          src={seccion.bannerUrl}
+          data-edit="datos:bannerUrl" src={seccion.bannerUrl}
           alt={`Folleto vigente de ${seccion.name}`}
           class="max-h-[500px] w-auto mx-auto rounded-xl shadow-md border border-brand-border dark:border-brand-dark-border object-contain"
           loading="lazy"
         />
       </div>
     )}
-
-    <!-- Propuesta de Valor -->
+    </Fragment>
+    <Fragment slot="destacado">
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[7]?.texto ?? "RESPUESTA RÁPIDA EN CAMPAÑA"}
+          <span data-edit="textos:7">{bloques.textos[7]?.texto ?? "RESPUESTA RÁPIDA EN CAMPAÑA"}</span>
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          {bloques.textos[8]?.texto ?? "Que la maquinaria nunca se detenga"}
+          <span data-edit="textos:8">{bloques.textos[8]?.texto ?? "Que la maquinaria nunca se detenga"}</span>
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          {bloques.textos[9]?.texto ?? "Toda la línea de filtros Deutz, Perkins, John Deere y alternativos, además de baterías para vehículos pesados y livianos."}
+          <span data-edit="textos:9">{bloques.textos[9]?.texto ?? "Toda la línea de filtros Deutz, Perkins, John Deere y alternativos, además de baterías para vehículos pesados y livianos."}</span>
         </p>
       </div>
       <a
-        href={bloques.enlaces[1]?.destino ?? "tel:02936430480"}
+        data-edit="enlaces:1" href={bloques.enlaces[1]?.destino ?? "tel:02936430480"}
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>{bloques.textos[10]?.texto ?? "Consultar Repuesto (Int. 114)"}</span>
+        <span><span data-edit="textos:10">{bloques.textos[10]?.texto ?? "Consultar Repuesto (Int. 114)"}</span></span>
       </a>
     </div>
-
-    <!-- Catálogo de Especialidades -->
+    </Fragment>
+    <Fragment slot="servicios">
     <section aria-labelledby="repuestos-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          {bloques.textos[11]?.texto ?? "LÍNEAS PRINCIPALES"}
+          <span data-edit="textos:11">{bloques.textos[11]?.texto ?? "LÍNEAS PRINCIPALES"}</span>
         </span>
         <h2 id="repuestos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          {bloques.textos[12]?.texto ?? "Filtración, Electricidad y Elementos de Transmisión"}
+          <span data-edit="textos:12">{bloques.textos[12]?.texto ?? "Filtración, Electricidad y Elementos de Transmisión"}</span>
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {especialidades.map((e) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
+      <div data-list="especialidades" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {especialidades.map((e, index) => (
+          <div data-edit={`especialidades:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs hover:border-brand-sky transition-colors">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2.5 pb-2 border-b border-brand-border/60 dark:border-brand-dark-border/60">
-              {e.title}
+              <span data-field="title">{e.title}</span>
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              {e.desc}
+              <span data-field="desc">{e.desc}</span>
             </p>
           </div>
         ))}
       </div>
     </section>
-
-    <!-- Línea de Neumáticos Agrícolas & Rodados Pesados -->
+    </Fragment>
+    <Fragment slot="neumaticos">
     <section aria-labelledby="neumaticos-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-8 shadow-xs">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
           <ImageZoom
-            src={bloques.imagenes[0]?.src || "/assets/secciones/repuestos/neumaticos-agricolas.png"}
+            data-edit="imagenes:0" src={bloques.imagenes[0]?.src || "/assets/secciones/repuestos/neumaticos-agricolas.png"}
             alt={bloques.imagenes[0]?.alt ?? "Neumáticos agrícolas, viales y de transporte pesado en la Cooperativa de Carhué"}
             class="w-full h-auto object-cover rounded-xl"
             width="500"
@@ -138,72 +139,72 @@ const especialidades = bloques.especialidades;
 
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            {bloques.textos[13]?.texto ?? "RODADOS & TRACCIÓN PESADA"}
+            <span data-edit="textos:13">{bloques.textos[13]?.texto ?? "RODADOS & TRACCIÓN PESADA"}</span>
           </span>
           <h2 id="neumaticos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            {bloques.textos[14]?.texto ?? "Neumáticos para Tractores, Cosechadoras & Tolvas"}
+            <span data-edit="textos:14">{bloques.textos[14]?.texto ?? "Neumáticos para Tractores, Cosechadoras & Tolvas"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            {bloques.textos[15]?.texto ?? "Disponemos de neumáticos agrícolas y rodados para maquinaria de campo, tractores, cosechadoras y transporte."}
+            <span data-edit="textos:15">{bloques.textos[15]?.texto ?? "Disponemos de neumáticos agrícolas y rodados para maquinaria de campo, tractores, cosechadoras y transporte."}</span>
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>{bloques.textos[16]?.texto ?? "Cubiertas para tractores y cosechadoras."}</span>
+              <span><span data-edit="textos:16">{bloques.textos[16]?.texto ?? "Cubiertas para tractores y cosechadoras."}</span></span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>{bloques.textos[17]?.texto ?? "Neumáticos para tolvas y maquinaria agrícola."}</span>
+              <span><span data-edit="textos:17">{bloques.textos[17]?.texto ?? "Neumáticos para tolvas y maquinaria agrícola."}</span></span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>{bloques.textos[18]?.texto ?? "Consulte condiciones comerciales para asociados."}</span>
+              <span><span data-edit="textos:18">{bloques.textos[18]?.texto ?? "Consulte condiciones comerciales para asociados."}</span></span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>{bloques.textos[19]?.texto ?? "Asesoramiento en mostrador en San Martín 1000."}</span>
+              <span><span data-edit="textos:19">{bloques.textos[19]?.texto ?? "Asesoramiento en mostrador en San Martín 1000."}</span></span>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Atención, Horarios y Contacto -->
+    </Fragment>
+    <Fragment slot="contactos">
     <section class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs" aria-labelledby="contacto-repuestos-heading">
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            {bloques.textos[20]?.texto ?? "MOSTRADOR ESPECIALIZADO"}
+            <span data-edit="textos:20">{bloques.textos[20]?.texto ?? "MOSTRADOR ESPECIALIZADO"}</span>
           </span>
           <h2 id="contacto-repuestos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            {bloques.textos[21]?.texto ?? "Atención al Mecánico y al Productor"}
+            <span data-edit="textos:21">{bloques.textos[21]?.texto ?? "Atención al Mecánico y al Productor"}</span>
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            {bloques.textos[22]?.texto ?? "Acercate con el código o muestra del repuesto a nuestra sede central de Carhué o solicitá asesoramiento telefónico directo."}
+            <span data-edit="textos:22">{bloques.textos[22]?.texto ?? "Acercate con el código o muestra del repuesto a nuestra sede central de Carhué o solicitá asesoramiento telefónico directo."}</span>
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Responsables de Mostrador"}</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:23">{bloques.textos[23]?.texto ?? "Responsables de Mostrador"}</span></strong>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[24]?.texto ?? "Héctor Pérez:"}</strong> {bloques.textos[25]?.texto ?? "02923-15423214 ·"} <a href={bloques.enlaces[2]?.destino ?? "mailto:compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[26]?.texto ?? "compras.coopcarhue@gmail.com"}</a>
+              <strong class="text-brand-deep dark:text-brand-white"><span data-edit="textos:24">{bloques.textos[24]?.texto ?? "Héctor Pérez:"}</span></strong> <span data-edit="textos:25">{bloques.textos[25]?.texto ?? "02923-15423214 ·"}</span> <a data-edit="enlaces:2" href={bloques.enlaces[2]?.destino ?? "mailto:compras.coopcarhue@gmail.com"} class="underline"><span data-edit="textos:26">{bloques.textos[26]?.texto ?? "compras.coopcarhue@gmail.com"}</span></a>
             </div>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[27]?.texto ?? "Ezequiel Pérez:"}</strong> {bloques.textos[28]?.texto ?? "02923-15420232 ·"} <a href={bloques.enlaces[3]?.destino ?? "mailto:gestion.compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[29]?.texto ?? "gestion.compras.coopcarhue@gmail.com"}</a>
+              <strong class="text-brand-deep dark:text-brand-white"><span data-edit="textos:27">{bloques.textos[27]?.texto ?? "Ezequiel Pérez:"}</span></strong> <span data-edit="textos:28">{bloques.textos[28]?.texto ?? "02923-15420232 ·"}</span> <a data-edit="enlaces:3" href={bloques.enlaces[3]?.destino ?? "mailto:gestion.compras.coopcarhue@gmail.com"} class="underline"><span data-edit="textos:29">{bloques.textos[29]?.texto ?? "gestion.compras.coopcarhue@gmail.com"}</span></a>
             </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[30]?.texto ?? "Líneas de Contacto"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[31]?.texto ?? "Central:"} {seccion.phone} {bloques.textos[32]?.texto ?? "Int."} {seccion.internal || '114'}</span>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín Nº 1000, Carhué'}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:30">{bloques.textos[30]?.texto ?? "Líneas de Contacto"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block"><span data-edit="textos:31">{bloques.textos[31]?.texto ?? "Central:"}</span> <span data-edit="datos:phone">{seccion.phone}</span> <span data-edit="textos:32">{bloques.textos[32]?.texto ?? "Int."}</span> <span data-edit="datos:internal">{seccion.internal || '114'}</span></span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block"><span data-edit="datos:address">{seccion.address || 'San Martín Nº 1000, Carhué'}</span></span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[33]?.texto ?? "Horarios Oficiales"}</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1"><span data-edit="textos:33">{bloques.textos[33]?.texto ?? "Horarios Oficiales"}</span></strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed"><span data-edit="datos:schedule">{seccion.schedule}</span></span>
           </div>
         </div>
 
@@ -213,18 +214,18 @@ const especialidades = bloques.especialidades;
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>{bloques.textos[34]?.texto ?? "Llamar a Repuestos"}</span>
+            <span><span data-edit="textos:34">{bloques.textos[34]?.texto ?? "Llamar a Repuestos"}</span></span>
           </a>
           <a
             href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>{bloques.textos[35]?.texto ?? "Consultar por Email"}</span>
+            <span><span data-edit="textos:35">{bloques.textos[35]?.texto ?? "Consultar por Email"}</span></span>
           </a>
         </div>
       </div>
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 </BaseLayout>

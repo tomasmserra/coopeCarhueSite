@@ -1,23 +1,20 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Newspaper,
+  Newspaper, Image as ImageIcon,
   Plus,
   Search,
   Pencil,
   Trash2,
   Calendar,
-  ExternalLink,
-  Upload,
   CheckCircle2,
   AlertCircle,
   X,
   RefreshCw,
   Star,
   Eye,
-  Image as ImageIcon,
 } from 'lucide-react';
 
-interface NoticiaItem {
+export interface NoticiaItem {
   _id?: string;
   title: string;
   slug: string;
@@ -31,40 +28,14 @@ interface NoticiaItem {
 
 const CATEGORIES = ['Todas', 'Institucional', 'Cereales', 'Hacienda', 'Comunidad', 'Avisos y Servicios'];
 
-function slugify(text: string): string {
-  return text
-    .toString()
-    .toLowerCase()
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '') // remove accents
-    .replace(/\s+/g, '-') // replace spaces with -
-    .replace(/[^\w\-]+/g, '') // remove all non-word chars
-    .replace(/\-\-+/g, '-'); // replace multiple - with single -
-}
-
 export default function NoticiasManager() {
   const [noticias, setNoticias] = useState<NoticiaItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todas');
-
-  const [formData, setFormData] = useState<NoticiaItem>({
-    title: '',
-    slug: '',
-    excerpt: '',
-    content: '',
-    category: 'Institucional',
-    coverImageUrl: '',
-    featured: false,
-    publishedAt: new Date().toISOString(),
-  });
 
   const loadNoticias = async () => {
     try {
@@ -82,6 +53,11 @@ export default function NoticiasManager() {
   };
 
   useEffect(() => {
+    const saved = sessionStorage.getItem('noticia-guardada');
+    if (saved) {
+      setMessage({type:'success',text:saved});
+      sessionStorage.removeItem('noticia-guardada');
+    }
     loadNoticias();
   }, []);
 
@@ -92,95 +68,6 @@ export default function NoticiasManager() {
       return () => clearTimeout(t);
     }
   }, [message]);
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    const body = new FormData();
-    body.append('file', file);
-
-    try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body,
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Error al subir imagen');
-
-      setFormData((prev) => ({ ...prev, coverImageUrl: data.file.url }));
-      setMessage({ type: 'success', text: `Imagen cargada con éxito: ${file.name}` });
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.message });
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const handleOpenCreate = () => {
-    setEditingId(null);
-    setFormData({
-      title: '',
-      slug: '',
-      excerpt: '',
-      content: '',
-      category: 'Institucional',
-      coverImageUrl: '',
-      featured: false,
-      publishedAt: new Date().toISOString().split('T')[0],
-    });
-    setShowModal(true);
-  };
-
-  const handleOpenEdit = (n: NoticiaItem) => {
-    setEditingId(n._id || null);
-    setFormData({
-      ...n,
-      publishedAt: new Date(n.publishedAt).toISOString().split('T')[0],
-    });
-    setShowModal(true);
-  };
-
-  const handleTitleChange = (val: string) => {
-    setFormData((prev) => {
-      // If creating new and slug was auto-generated or empty, keep it synced
-      if (!editingId && (!prev.slug || prev.slug === slugify(prev.title))) {
-        return { ...prev, title: val, slug: slugify(val) };
-      }
-      return { ...prev, title: val };
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.title.trim()) return;
-
-    try {
-      const url = editingId ? `/api/noticias/${editingId}` : '/api/noticias';
-      const method = editingId ? 'PUT' : 'POST';
-
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          slug: formData.slug || slugify(formData.title),
-        }),
-      });
-
-      if (!res.ok) throw new Error('Error al guardar la noticia en el servidor');
-
-      setShowModal(false);
-      loadNoticias();
-      setMessage({
-        type: 'success',
-        text: editingId ? 'Noticia actualizada correctamente' : '¡Nueva noticia publicada en el portal!',
-      });
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.message });
-    }
-  };
 
   const handleDelete = async (id?: string) => {
     if (!id) return;
@@ -248,13 +135,13 @@ export default function NoticiasManager() {
           </p>
         </div>
 
-        <button
-          onClick={handleOpenCreate}
+        <a
+          href="/backoffice/noticias/nueva"
           className="bg-brand-primary hover:bg-brand-deep text-brand-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm cursor-pointer inline-flex items-center gap-2 active:scale-95 shrink-0"
         >
           <Plus className="w-4 h-4 text-brand-sky" />
           <span>Redactar Noticia</span>
-        </button>
+        </a>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}
@@ -387,13 +274,13 @@ export default function NoticiasManager() {
                           <Eye className="w-3.5 h-3.5" />
                         </a>
 
-                        <button
-                          onClick={() => handleOpenEdit(n)}
+                        <a
+                          href={`/backoffice/noticias/${n._id}`}
                           className="bg-brand-wash hover:bg-brand-pale text-brand-primary font-bold text-xs p-1.5 rounded-lg border border-brand-border inline-flex items-center gap-1 transition-colors cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                           <span>Editar</span>
-                        </button>
+                        </a>
                         
                         <button
                           onClick={() => handleDelete(n._id)}
@@ -416,188 +303,6 @@ export default function NoticiasManager() {
           <span className="text-brand-primary font-semibold">Publicación inmediata sin build requerido</span>
         </div>
       </div>
-
-      {/* Modal Crear / Editar Noticia */}
-      {showModal && (
-        <div className="fixed inset-0 z-50 bg-brand-deep/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-brand-white rounded-2xl p-6 sm:p-8 max-w-3xl w-full shadow-2xl border border-brand-border space-y-5 my-8 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-brand-border pb-3">
-              <h2 className="text-lg font-extrabold text-brand-deep flex items-center gap-2">
-                <Newspaper className="w-5 h-5 text-brand-primary" />
-                <span>{editingId ? 'Editar Noticia / Comunicado' : 'Redactar Nueva Publicación'}</span>
-              </h2>
-              <button onClick={() => setShowModal(false)} className="p-1 rounded-lg text-brand-slate hover:text-brand-deep">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-brand-deep mb-1">Título de la Noticia *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title}
-                  onChange={(e) => handleTitleChange(e.target.value)}
-                  className="w-full px-3 py-2 border border-brand-border rounded-lg text-sm bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                  placeholder="Ej: Convocatoria a Asamblea General Ordinaria 2026"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-brand-deep mb-1">Categoría *</label>
-                  <select
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value as any })}
-                    className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                  >
-                    <option value="Institucional">Institucional</option>
-                    <option value="Cereales">Cereales</option>
-                    <option value="Hacienda">Hacienda</option>
-                    <option value="Comunidad">Comunidad</option>
-                    <option value="Avisos y Servicios">Avisos y Servicios</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-brand-deep mb-1">Fecha de Emisión *</label>
-                  <input
-                    type="date"
-                    required
-                    value={formData.publishedAt}
-                    onChange={(e) => setFormData({ ...formData, publishedAt: e.target.value })}
-                    className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-bold focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-brand-deep mb-1">Identificador URL (Slug)</label>
-                  <input
-                    type="text"
-                    value={formData.slug}
-                    onChange={(e) => setFormData({ ...formData, slug: slugify(e.target.value) })}
-                    className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 font-mono focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                    placeholder="asamblea-general-2026"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-brand-deep mb-1">
-                  Bajada / Resumen (Aparece en portada y redes sociales) *
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={formData.excerpt}
-                  onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                  className="w-full px-3 py-2 border border-brand-border rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky"
-                  placeholder="Síntesis breve de 140 a 180 caracteres que anticipa el contenido..."
-                ></textarea>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-brand-deep mb-1 flex items-center justify-between">
-                  <span>Cuerpo del Artículo *</span>
-                  <span className="text-[11px] text-brand-slate font-normal">Separar párrafos con doble salto de línea</span>
-                </label>
-                <textarea
-                  rows={8}
-                  required
-                  value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  className="w-full px-3 py-2.5 border border-brand-border rounded-lg text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-sky leading-relaxed font-sans"
-                  placeholder="Escriba aquí el comunicado completo..."
-                ></textarea>
-              </div>
-
-              {/* Imagen de Portada con Preview */}
-              <div className="p-4 bg-slate-50 rounded-xl border border-brand-border space-y-2">
-                <label className="block text-xs font-bold text-brand-deep flex items-center gap-1.5">
-                  <ImageIcon className="w-3.5 h-3.5 text-brand-primary" />
-                  <span>Imagen de Portada (Opcional - JPG, PNG, WEBP)</span>
-                </label>
-                <div className="flex flex-col sm:flex-row items-center gap-3">
-                  <input
-                    type="text"
-                    value={formData.coverImageUrl || ''}
-                    onChange={(e) => setFormData({ ...formData, coverImageUrl: e.target.value })}
-                    placeholder="URL de la imagen o subir archivo directo ->"
-                    className="flex-1 text-xs p-2.5 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none bg-brand-white text-brand-ink"
-                  />
-                  <label className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-white px-3.5 py-2.5 rounded-lg text-xs font-bold cursor-pointer transition-colors shrink-0">
-                    <Upload className="w-3.5 h-3.5" />
-                    <span>{uploading ? 'Subiendo...' : 'Subir Archivo'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      disabled={uploading}
-                      className="hidden"
-                    />
-                  </label>
-                  {formData.coverImageUrl && (
-                    <button
-                      type="button"
-                      onClick={() => setFormData({ ...formData, coverImageUrl: '' })}
-                      className="p-2 text-rose-600 hover:bg-rose-50 rounded transition-colors"
-                      title="Quitar imagen"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  )}
-                </div>
-                {formData.coverImageUrl && (
-                  <div className="mt-2 p-2 bg-brand-wash rounded-lg border border-brand-border inline-flex items-center gap-3">
-                    <img
-                      src={formData.coverImageUrl}
-                      alt="Vista previa"
-                      className="h-16 w-24 object-cover rounded border border-brand-border"
-                    />
-                    <div className="text-[11px] text-brand-slate">
-                      <p className="font-bold text-brand-deep">Vista previa cargada</p>
-                      <p className="truncate max-w-[200px]">{formData.coverImageUrl}</p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Destacar Noticia */}
-              <div className="flex items-center gap-2 pt-1">
-                <input
-                  type="checkbox"
-                  id="featured-checkbox"
-                  checked={formData.featured}
-                  onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                  className="h-4 w-4 rounded text-brand-primary cursor-pointer"
-                />
-                <label htmlFor="featured-checkbox" className="text-xs font-bold text-brand-deep cursor-pointer flex items-center gap-1.5">
-                  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                  <span>Destacar en Portada Principal</span>
-                </label>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-4 border-t border-brand-border">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="px-4 py-2 border border-brand-border rounded-lg text-xs font-bold text-brand-slate hover:bg-slate-100 transition-colors"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  disabled={uploading}
-                  className="px-6 py-2 bg-brand-primary text-brand-white rounded-lg text-xs font-bold hover:bg-brand-deep transition-colors shadow-sm disabled:opacity-50"
-                >
-                  {uploading ? 'Subiendo imagen...' : editingId ? 'Guardar Cambios' : 'Publicar Noticia'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
 
     </div>
   );

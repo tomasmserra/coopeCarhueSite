@@ -1,4 +1,5 @@
 ---
+import PaginaVisual from '../components/public/PaginaVisual.astro';
 import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 const bloques = await obtenerBloquesSeccion('institucional');
 
@@ -8,27 +9,6 @@ import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import Accordion from '@/components/public/Accordion.astro';
 import ModalZeroJS from '@/components/public/ModalZeroJS.astro';
-
-const consejo = [
-  { cargo: 'Presidente', nombre: 'César Roberto Rolandi' },
-  { cargo: 'Vicepresidente', nombre: 'Eduardo José Roth' },
-  { cargo: 'Secretaria', nombre: 'María Carolina Hiriart' },
-  { cargo: 'Prosecretario', nombre: 'Mario Rafael Reguera' },
-  { cargo: 'Tesorero', nombre: 'Alfredo Jacquemard' },
-  { cargo: 'Protesorero', nombre: 'Javier Alejandro Bauser' },
-  { cargo: 'Vocal Titular 1°', nombre: 'Sergio Hernán Neubauer' },
-  { cargo: 'Vocal Titular 2°', nombre: 'Gustavo Raúl Penna' },
-  { cargo: 'Vocal Titular 3°', nombre: 'Diego Oscar Rodriguez' },
-  { cargo: 'Síndica Titular', nombre: 'Rosana Inés Peñalba' },
-  { cargo: 'Síndico Suplente', nombre: 'Gustavo Alfredo Gonzalez' },
-];
-
-const consejerosSuplentes = [
-  { cargo: 'Consejero Suplente 1°', nombre: 'Guillermo Omar Hiriart' },
-  { cargo: 'Consejero Suplente 2°', nombre: 'Fabio Gustavo Menvielle' },
-  { cargo: 'Consejero Suplente 3°', nombre: 'Gabriel Uribe Echevarria' },
-  { cargo: 'Consejero Suplente 4°', nombre: 'Oscar José Rodriguez' },
-];
 
 const consejosHistoricos = [
   {
@@ -89,6 +69,8 @@ const faqInstitucional = [
   ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Institucional', href: '/institucional' }]}
 >
+  <PaginaVisual slug="institucional" orden={bloques.orden}>
+    <Fragment slot="portada">
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
@@ -98,35 +80,25 @@ const faqInstitucional = [
         <span aria-hidden="true">/</span>
         <span class="text-brand-pale" aria-current="page">Nuestra Identidad</span>
       </nav>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Nuestra Identidad Institucional
-      </h1>
-      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Más de 75 años de trayectoria uniendo el esfuerzo de los productores de Adolfo Alsina y la región en pos del desarrollo agropecuario y solidario.
-      </p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight"><span data-edit="textos:0">{bloques.textos[0].texto}</span></h1>
+      <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed"><span data-edit="textos:1">{bloques.textos[1].texto}</span></p>
     </div>
   </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
-    
-    <!-- Reseña Histórica con soporte Dark Mode -->
+    </Fragment>
+    <Fragment slot="historia">
     <section id="historia" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center" aria-labelledby="historia-heading">
       <div class="lg:col-span-7 space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
           TRAYECTORIA Y RAÍCES
         </span>
-        <h2 id="historia-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Nuestra Historia: El sueño de los pioneros
-        </h2>
+        <h2 id="historia-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:2">{bloques.textos[2].texto}</span></h2>
         <p>
-          Corre el año 1946 cuando numerosos hijos de aquellos colonos que labraron las tierras de Carhué sienten la urgente necesidad de aunar esfuerzos para defender el fruto de su producción. Movidos por ese ideal solidario, los pioneros <strong class="text-brand-ink dark:text-brand-dark-text">Sabino Rodríguez, Luis R. Bastón, Augusto A. Barré, Luis Corradini, Serafín Fontana, Modesto Moro y Pedro F. Fernández</strong> convocan a una asamblea histórica en la Sociedad Italiana el 26 de octubre de 1946.
+          Corre el año 1946 cuando numerosos hijos de aquellos colonos que labraron las tierras de Carhué sienten la urgente necesidad de aunar esfuerzos para defender el fruto de su producción. Movidos por ese ideal solidario, los pioneros <strong class="text-brand-ink dark:text-brand-dark-text"><span data-edit="textos:3">{bloques.textos[3].texto}</span></strong> convocan a una asamblea histórica en la Sociedad Italiana el 26 de octubre de 1946.
         </p>
         <p>
-          Tras intensos debates, el <strong class="text-brand-ink dark:text-brand-dark-text">14 de Noviembre de 1946</strong> la Asamblea General aprueba por unanimidad los estatutos sociales, consagrándose como la fecha fundacional canónica de la <strong class="text-brand-ink dark:text-brand-dark-text">Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina</strong>, formalizada mediante Personería Jurídica bajo el Decreto Provincial N° 36.624 del 16 de Agosto de 1947.
+          Tras intensos debates, el <strong class="text-brand-ink dark:text-brand-dark-text"><span data-edit="textos:4">{bloques.textos[4].texto}</span></strong> la Asamblea General aprueba por unanimidad los estatutos sociales, consagrándose como la fecha fundacional canónica de la <strong class="text-brand-ink dark:text-brand-dark-text"><span data-edit="textos:5">{bloques.textos[5].texto}</span></strong>, formalizada mediante Personería Jurídica bajo el Decreto Provincial N° 36.624 del 16 de Agosto de 1947.
         </p>
-        <p>
-          El 7 de abril de 1947 la entidad abre oficialmente sus puertas a la comunidad en "Casa Candina" (Yrigoyen y San Martín), incorporando como primer gerente al experimentado funcionario de la Cooperativa de Puán, Sr. Miguel Ignacio Juanena. Desde entonces, el crecimiento ha sido ininterrumpido: 70.000 toneladas de acopio, plantas de silos estratégicas, moderna red de distribución de combustibles PUMA, servicios agropecuarios integrales, ferretería, corralón y autoservicio comunitario.
-        </p>
+        <p><span data-edit="textos:6">{bloques.textos[6].texto}</span></p>
         <div class="pt-2 flex flex-wrap gap-4">
           <a
             href="#requisitos-asociado"
@@ -161,7 +133,7 @@ const faqInstitucional = [
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5">Sede Fundacional & Pioneros (1947)</strong>
+            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5"><span data-edit="textos:7">{bloques.textos[7].texto}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
               Primer local social en Yrigoyen y San Martín ("Casa Candina"), punto de partida del cooperativismo en Adolfo Alsina.
             </span>
@@ -181,7 +153,7 @@ const faqInstitucional = [
             />
           </div>
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5">Acta de Convocatoria Original (1946)</strong>
+            <strong class="text-brand-deep dark:text-brand-dark-text block font-bold mb-0.5"><span data-edit="textos:8">{bloques.textos[8].texto}</span></strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
               Documento canónico que dio origen a la asamblea constitutiva en la Sociedad Italiana de Carhué.
             </span>
@@ -189,53 +161,26 @@ const faqInstitucional = [
         </figure>
       </div>
     </section>
-
-    <!-- Consejo de Administración Período 2026 -->
+    </Fragment>
+    <Fragment slot="consejo">
     <section id="consejo" aria-labelledby="consejo-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           GOBIERNO Y REPRESENTACIÓN
         </span>
-        <h2 id="consejo-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Consejo de Administración · Período 2026
-        </h2>
-        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-          Cuerpo directivo electo democráticamente por la Asamblea General Ordinaria de Asociados.
-        </p>
+        <h2 id="consejo-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:9">{bloques.textos[9].texto}</span></h2>
+        <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1"><span data-edit="textos:10">{bloques.textos[10].texto}</span></p>
       </div>
 
-      <!-- Fotografía Oficial del Consejo de Administración 2026 -->
-      <figure class="mb-8 overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
-        <div class="overflow-hidden aspect-21/9 bg-brand-wash dark:bg-brand-dark-bg">
-          <ImageZoom
-            src="/assets/institucional/consejo-administracion-2026.jpg"
-            alt="Fotografía oficial del Consejo de Administración de la Cooperativa de Carhué · Período 2026"
-            class="w-full h-full object-cover"
-            width="1200"
-            height="514"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <figcaption class="p-4 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-brand-border dark:border-brand-dark-border">
-          <span class="font-bold text-brand-deep dark:text-brand-white">
-            Cuerpo Directivo Oficial · Ejercicio 2026 en el Salón de Asambleas
-          </span>
-          <span class="text-brand-slate dark:text-brand-dark-muted text-[11px]">
-            Presidente: César Roberto Rolandi · Sede Central Carhué
-          </span>
-        </figcaption>
-      </figure>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-        {consejo.map((item) => (
-          <div class="bg-brand-white dark:bg-brand-dark-surface p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs flex items-center justify-between hover:border-brand-sky transition-colors">
+      <div data-list="consejo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        {bloques.consejo.map((item, index) => (
+          <div data-edit={`consejo:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-4 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs flex items-center justify-between hover:border-brand-sky transition-colors">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block">
-                {item.cargo}
+                <span data-field="cargo">{item.cargo}</span>
               </span>
               <strong class="text-sm text-brand-deep dark:text-brand-dark-text font-bold">
-                {item.nombre}
+                <span data-field="nombre">{item.nombre}</span>
               </strong>
             </div>
             <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
@@ -243,15 +188,13 @@ const faqInstitucional = [
         ))}
       </div>
 
-      <div class="bg-brand-wash dark:bg-brand-dark-surface/50 p-6 rounded-xl border border-brand-border dark:border-brand-dark-border">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-3">
-          Consejeros Suplentes
-        </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          {consejerosSuplentes.map((item) => (
-            <div class="bg-brand-white dark:bg-brand-dark-surface p-3 rounded-lg border border-brand-border dark:border-brand-dark-border">
-              <span class="text-[10px] text-brand-slate dark:text-brand-dark-muted block uppercase font-medium">{item.cargo}</span>
-              <strong class="text-brand-deep dark:text-brand-dark-text font-bold">{item.nombre}</strong>
+      <div data-suplentes class="bg-brand-wash dark:bg-brand-dark-surface/50 p-6 rounded-xl border border-brand-border dark:border-brand-dark-border">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-3"><span data-edit="textos:11">{bloques.textos[11].texto}</span></h3>
+        <div data-list="consejerosSuplentes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {bloques.consejerosSuplentes.map((item, index) => (
+            <div data-edit={`consejerosSuplentes:${index}`} class="bg-brand-white dark:bg-brand-dark-surface p-3 rounded-lg border border-brand-border dark:border-brand-dark-border">
+              <span class="text-[10px] text-brand-slate dark:text-brand-dark-muted block uppercase font-medium"><span data-field="cargo">{item.cargo}</span></span>
+              <strong class="text-brand-deep dark:text-brand-dark-text font-bold"><span data-field="nombre">{item.nombre}</span></strong>
             </div>
           ))}
         </div>
@@ -336,20 +279,16 @@ const faqInstitucional = [
         </details>
       </div>
     </section>
-
-    <!-- Grupo de Damas Cooperativistas (Sección Completa) -->
+    </Fragment>
+    <Fragment slot="damas">
     <section id="damas" aria-labelledby="damas-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-10 shadow-xs space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
             PARTICIPACIÓN SOCIAL · DESDE SEPTIEMBRE DE 1989
           </span>
-          <h2 id="damas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            Grupo de Damas Cooperativistas
-          </h2>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Iniciado en septiembre de 1989 por iniciativa de mujeres rurales vinculadas al quehacer agropecuario e invitadas por el Consejo de Administración. Tras intercambios con el grupo Hogar Rural de Puán, formalizó su primera comisión el 14 de diciembre de 1989 presidida por Lía S. de Baratcabal. Actualmente presidido por Hilda B. de Rodriguez, impulsa cursos de capacitación familiar, salud comunitaria y apoyo solidario permanente.
-          </p>
+          <h2 id="damas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:12">{bloques.textos[12].texto}</span></h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed"><span data-edit="textos:13">{bloques.textos[13].texto}</span></p>
 
           <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-brand-deep dark:text-brand-dark-text font-semibold pt-1">
             <li class="flex items-center gap-2">
@@ -368,20 +307,18 @@ const faqInstitucional = [
 
           <!-- Comisión Vigente Completa -->
           <div class="bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-5 space-y-4">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-sky">
-              Comisión Vigente · Integrantes
-            </h3>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-primary dark:text-brand-sky"><span data-edit="textos:14">{bloques.textos[14].texto}</span></h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-brand-slate dark:text-brand-dark-muted">
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Presidenta:</strong> Hilda B. de Rodriguez</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidenta:</strong> Graciela C. de Vercellino</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Mónica B. de Montenegro</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora G. de Tirolo</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Olga A. de Hiriart</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Elida M. de Blengio</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:15">{bloques.textos[15].texto}</span></strong> Hilda B. de Rodriguez</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:16">{bloques.textos[16].texto}</span></strong> Graciela C. de Vercellino</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:17">{bloques.textos[17].texto}</span></strong> Mónica B. de Montenegro</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:18">{bloques.textos[18].texto}</span></strong> Nora G. de Tirolo</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:19">{bloques.textos[19].texto}</span></strong> Olga A. de Hiriart</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:20">{bloques.textos[20].texto}</span></strong> Elida M. de Blengio</p>
             </div>
             <div class="pt-2 border-t border-brand-border/60 dark:border-brand-dark-border/60 text-xs text-brand-slate dark:text-brand-dark-muted space-y-2">
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Manuela A. de Sewald · Carmen D. de Moscardi · Julia U. de Neubauer · Alicia P. de Gérez</p>
-              <p><strong class="text-brand-deep dark:text-brand-dark-text">Colaboradoras:</strong> Marcela R. de Kriger · Alicia N. de Rolandi · Elsa N. de Inchauspe · Cecilia K. de Vitagliano · Maria del Carmen K. de Roth · Estefanía Roth · Stella G. de Barreiro · Florinda G. de Roth · Zulma K. de Inchauspe · Dora C. de Bauser · Ester G. de Gardes · Patricia C. de Baratcabal</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:21">{bloques.textos[21].texto}</span></strong> Manuela A. de Sewald · Carmen D. de Moscardi · Julia U. de Neubauer · Alicia P. de Gérez</p>
+              <p><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:22">{bloques.textos[22].texto}</span></strong> Marcela R. de Kriger · Alicia N. de Rolandi · Elsa N. de Inchauspe · Cecilia K. de Vitagliano · Maria del Carmen K. de Roth · Estefanía Roth · Stella G. de Barreiro · Florinda G. de Roth · Zulma K. de Inchauspe · Dora C. de Bauser · Ester G. de Gardes · Patricia C. de Baratcabal</p>
             </div>
           </div>
 
@@ -392,13 +329,13 @@ const faqInstitucional = [
               <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/damas:rotate-180 text-brand-primary dark:text-brand-sky" />
             </summary>
             <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-brand-slate dark:text-brand-dark-muted">
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Presidente:</strong> Lía S. de Baratcabal</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Vicepresidente:</strong> Mónica Borzi de Montenegro</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Secretaria:</strong> Hilda Bauser de Rodriguez</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Secretaria:</strong> Nora Garcia de Tirolo</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Tesorera:</strong> Ester Paladino de Borzi</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Pro Tesorera:</strong> Olga Penna</li>
-              <li class="sm:col-span-2"><strong class="text-brand-deep dark:text-brand-dark-text">Vocales:</strong> Alicia Neubauer de Rolandi, Paqui Guereño, Agustina Guereño</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:23">{bloques.textos[23].texto}</span></strong> Lía S. de Baratcabal</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:24">{bloques.textos[24].texto}</span></strong> Mónica Borzi de Montenegro</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:25">{bloques.textos[25].texto}</span></strong> Hilda Bauser de Rodriguez</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:26">{bloques.textos[26].texto}</span></strong> Nora Garcia de Tirolo</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:27">{bloques.textos[27].texto}</span></strong> Ester Paladino de Borzi</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:28">{bloques.textos[28].texto}</span></strong> Olga Penna</li>
+              <li class="sm:col-span-2"><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:29">{bloques.textos[29].texto}</span></strong> Alicia Neubauer de Rolandi, Paqui Guereño, Agustina Guereño</li>
             </ul>
           </details>
         </div>
@@ -432,23 +369,17 @@ const faqInstitucional = [
         </div>
       </div>
     </section>
-
-    <!-- Juventud Agraria Cooperativista "Siempre Adelante" (Sección Completa) -->
+    </Fragment>
+    <Fragment slot="juventud">
     <section id="juventud" aria-labelledby="juventud-heading" class="bg-brand-white dark:bg-brand-dark-surface rounded-2xl border border-brand-border dark:border-brand-dark-border p-6 sm:p-10 shadow-xs space-y-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
             NUEVAS GENERACIONES · FUNDADA EL 2 DE ABRIL DE 1951
           </span>
-          <h2 id="juventud-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-            Juventud Agraria Cooperativista “Siempre Adelante”
-          </h2>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Convocada el 2 de abril de 1951 con la presencia del Consejo Central de Juventudes de A.C.A. (Dora Erripa y Pablo Olleta) y bautizada “Siempre Adelante” por moción de Nélida Borrego, constituyó su primera comisión el 7 de abril eligiendo como primer presidente a Antonio Cricco y asesor al gerente José Antonio Ferzola.
-          </p>
-          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Inauguró en 1952 la Biblioteca “Juan José Echave”, impulsó El Hogar Agrícola y la Escuela Cooperativa Móvil (1965), y se reactivó en 1986 por iniciativa de Oscar Rodríguez. En 2012 participó del Encuentro Nacional de Juventudes en La Falda, Córdoba (Andrés Kriger, Agustín Stieb y Estefanía Roth).
-          </p>
+          <h2 id="juventud-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:30">{bloques.textos[30].texto}</span></h2>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed"><span data-edit="textos:31">{bloques.textos[31].texto}</span></p>
+          <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed"><span data-edit="textos:32">{bloques.textos[32].texto}</span></p>
 
           <details class="group/juv bg-brand-wash dark:bg-brand-dark-bg/60 rounded-xl border border-brand-border dark:border-brand-dark-border p-4 text-xs">
             <summary class="flex items-center justify-between cursor-pointer font-bold text-brand-deep dark:text-brand-dark-text hover:text-brand-sky">
@@ -456,11 +387,11 @@ const faqInstitucional = [
               <Icon name="chevron-down" class="w-4 h-4 transition-transform group-open/juv:rotate-180 text-brand-primary dark:text-brand-sky" />
             </summary>
             <ul class="mt-3 pt-3 border-t border-brand-border dark:border-brand-dark-border space-y-1 text-brand-slate dark:text-brand-dark-muted">
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Antonio Cricco:</strong> Vocal Suplente (1954 a 1956)</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Alberto Rantucho:</strong> Vocal Suplente (1973 a 1975) y Síndico Suplente (1978 a 1979)</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Oscar Rodriguez:</strong> Vocal Suplente (1979 a 1981) y Síndico Suplente (1981 a 1982)</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Néstor Castaldi:</strong> Vocal Suplente (1988 a 1989)</li>
-              <li><strong class="text-brand-deep dark:text-brand-dark-text">Gabriel Barreiro:</strong> Vocal Suplente (1992 a 1994)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:33">{bloques.textos[33].texto}</span></strong> Vocal Suplente (1954 a 1956)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:34">{bloques.textos[34].texto}</span></strong> Vocal Suplente (1973 a 1975) y Síndico Suplente (1978 a 1979)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:35">{bloques.textos[35].texto}</span></strong> Vocal Suplente (1979 a 1981) y Síndico Suplente (1981 a 1982)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:36">{bloques.textos[36].texto}</span></strong> Vocal Suplente (1988 a 1989)</li>
+              <li><strong class="text-brand-deep dark:text-brand-dark-text"><span data-edit="textos:37">{bloques.textos[37].texto}</span></strong> Vocal Suplente (1992 a 1994)</li>
             </ul>
           </details>
 
@@ -519,19 +450,15 @@ const faqInstitucional = [
         </div>
       </div>
     </section>
-
-    <!-- Sección de Balances y Memorias Institucionales -->
+    </Fragment>
+    <Fragment slot="balances">
     <section id="balances" aria-labelledby="balances-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 rounded-xl border border-brand-border dark:border-brand-dark-border">
       <div class="max-w-3xl">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           TRANSPARENCIA Y RENDICIÓN DE CUENTAS
         </span>
-        <h2 id="balances-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-2">
-          Memoria y Balances Generales
-        </h2>
-        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6">
-          Ponemos a disposición de nuestros asociados y de la comunidad los estados contables, cuadros de resultados e informes de auditoría aprobados en Asamblea General Ordinaria.
-        </p>
+        <h2 id="balances-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-dark-text mb-2"><span data-edit="textos:38">{bloques.textos[38].texto}</span></h2>
+        <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed mb-6"><span data-edit="textos:39">{bloques.textos[39].texto}</span></p>
 
         <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
@@ -539,9 +466,7 @@ const faqInstitucional = [
               <Icon name="document" class="w-5 h-5" />
             </div>
             <div>
-              <strong class="text-sm text-brand-deep dark:text-brand-dark-text font-bold block">
-                Balance General N° 76 · Ejercicio Económico
-              </strong>
+              <strong class="text-sm text-brand-deep dark:text-brand-dark-text font-bold block"><span data-edit="textos:40">{bloques.textos[40].texto}</span></strong>
               <span class="text-xs text-brand-slate dark:text-brand-dark-muted font-medium">
                 Documento contable oficial en formato PDF (2.07 MB)
               </span>
@@ -559,16 +484,14 @@ const faqInstitucional = [
         </div>
       </div>
     </section>
-
-    <!-- Principios Cooperativos -->
+    </Fragment>
+    <Fragment slot="principios">
     <section aria-labelledby="principios-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           VALORES FUNDAMENTALES
         </span>
-        <h2 id="principios-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Los 7 Principios Cooperativos
-        </h2>
+        <h2 id="principios-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:41">{bloques.textos[41].texto}</span></h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -581,22 +504,20 @@ const faqInstitucional = [
         ))}
       </div>
     </section>
-
-    <!-- Acordeón de Gobernanza y Preguntas Institucionales -->
+    </Fragment>
+    <Fragment slot="preguntas">
     <section aria-labelledby="faq-inst-heading">
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
           ORGANIZACIÓN Y ESTATUTOS
         </span>
-        <h2 id="faq-inst-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight">
-          Gobernanza y Participación Societaria
-        </h2>
+        <h2 id="faq-inst-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-dark-text tracking-tight"><span data-edit="textos:42">{bloques.textos[42].texto}</span></h2>
       </div>
 
       <Accordion items={faqInstitucional} />
     </section>
-
-  </div>
+    </Fragment>
+  </PaginaVisual>
 
   <!-- Modal Zero-JS para Requisitos de Afiliación de Socios -->
   <ModalZeroJS
@@ -605,9 +526,7 @@ const faqInstitucional = [
     maxWidth="max-w-2xl"
   >
     <div class="space-y-4 text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-      <p>
-        Para formar parte como socio activo de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina, el productor debe cumplimentar el siguiente legajo en nuestra sede de administración:
-      </p>
+      <p><span data-edit="textos:43">{bloques.textos[43].texto}</span></p>
 
       <ul class="list-disc pl-5 space-y-2 text-brand-deep dark:text-brand-dark-text font-medium">
         <li>Presentación de solicitud formal de ingreso dirigida al Consejo de Administración.</li>
@@ -616,9 +535,7 @@ const faqInstitucional = [
         <li>Aceptación plena de los derechos y obligaciones estipuladas por la Ley de Cooperativas 20.337.</li>
       </ul>
 
-      <p>
-        Una vez aprobada el alta por el Consejo de Administración, el productor accede de manera inmediata a la cuenta corriente cooperativa, tarifas preferenciales de acopio, condiciones de canje cereal y derecho a voz y voto en las Asambleas Generales.
-      </p>
+      <p><span data-edit="textos:44">{bloques.textos[44].texto}</span></p>
 
       <div class="pt-2 flex justify-end">
         <a
@@ -631,3 +548,9 @@ const faqInstitucional = [
     </div>
   </ModalZeroJS>
 </BaseLayout>
+
+<style is:global>
+  [data-suplentes]:not(:has([data-edit^="consejerosSuplentes:"], [data-add])) {
+    display: none;
+  }
+</style>

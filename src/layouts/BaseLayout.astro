@@ -154,7 +154,7 @@ const combinedSchemas = [
 
     <!-- Datos Estructurados Schema.org (JSON-LD) -->
     {combinedSchemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />
     ))}
 
     <!-- Micro-interacciones & Animaciones 100% Zero-JS y Accesibles -->

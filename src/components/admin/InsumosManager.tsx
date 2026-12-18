@@ -35,7 +35,7 @@ const CATEGORIES = [
   'Combustibles y Lubricantes',
 ];
 
-export default function InsumosManager() {
+export default function InsumosManager({ selection, refresh }: { selection: { id?: string }; refresh: () => void }) {
   const [insumos, setInsumos] = useState<InsumoItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -97,6 +97,17 @@ export default function InsumosManager() {
     setShowModal(true);
   };
 
+  const opened = React.useRef<typeof selection | null>(null);
+  useEffect(() => {
+    if (opened.current === selection || loading) return;
+    opened.current = selection;
+    if (selection.id === 'nuevo') handleOpenCreate();
+    else if (selection.id) {
+      const item = insumos.find(i => i._id === selection.id);
+      if (item) handleOpenEdit(item);
+    }
+  }, [selection, insumos, loading]);
+
   const handleOpenEdit = (item: InsumoItem) => {
     setEditingId(item._id || null);
     setFormData(item);
@@ -120,6 +131,7 @@ export default function InsumosManager() {
       if (!res.ok) throw new Error('Error al guardar el insumo');
 
       setShowModal(false);
+      refresh();
       loadInsumos();
       setMessage({
         type: 'success',
@@ -137,6 +149,7 @@ export default function InsumosManager() {
     try {
       const res = await fetch(`/api/insumos/${id}`, { method: 'DELETE' });
       if (!res.ok) throw new Error('Error al eliminar');
+      refresh();
       loadInsumos();
       setMessage({ type: 'success', text: 'Insumo eliminado del catálogo' });
     } catch (err: any) {
@@ -189,7 +202,7 @@ export default function InsumosManager() {
               <Sprout className="w-4 h-4" />
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-brand-deep tracking-tight">
-              Insumos & Semillas Fiscalizadas
+              Catálogo de insumos y semillas
             </h1>
           </div>
           <p className="text-xs text-brand-slate">

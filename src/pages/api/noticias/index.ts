@@ -1,3 +1,4 @@
+import { validarArticulo } from '@/lib/articulo';
 import type { APIRoute } from 'astro';
 import connectDB from '@/lib/db';
 import Noticia from '@/models/Noticia';
@@ -58,6 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     await connectDB();
     const data = await request.json();
+    validarArticulo(data.content);
 
     if (!data.slug && data.title) {
       data.slug = slugify(data.title) + '-' + Date.now().toString().slice(-4);

@@ -10,6 +10,7 @@ interface Props {
   loading?: 'lazy' | 'eager';
   decoding?: 'async' | 'sync' | 'auto';
   caption?: string;
+  'data-edit'?: string;
 }
 
 const {
@@ -35,6 +36,7 @@ const zoomId = `zoom-${crypto.randomUUID().slice(0, 8)}`;
   />
   <label for={zoomId} class="block cursor-zoom-in group/zoom relative">
     <img
+      data-edit={Astro.props['data-edit']}
       src={src}
       alt={alt}
       class={imgClass}

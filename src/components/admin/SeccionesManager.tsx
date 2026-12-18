@@ -1,6 +1,6 @@
 import SeccionBloques from './SeccionBloques';
-import { SECCIONES_EDITABLES, puedeEditarSeccion } from '@/lib/secciones-permisos';
-import InsumosContenido from './InsumosContenido';
+import { SECCIONES_EDITABLES, puedeEditarCatalogo, puedeEditarSeccion } from '@/lib/secciones-permisos';
+
 import React, { useState, useEffect } from 'react';
 import {
   Clock,
@@ -14,7 +14,6 @@ import {
   Check,
   ExternalLink,
   Store,
-  Layers,
   Sparkles,
 } from 'lucide-react';
 
@@ -40,6 +39,9 @@ interface SeccionData {
 const SECTIONS_CATALOG = SECCIONES_EDITABLES;
 
 export default function SeccionesManager() {
+  const [onlyCatalog, setOnlyCatalog] = useState(false);
+  const [version, setVersion] = useState(0);
+  const [dirty, setDirty] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string>('');
   const [availableSections, setAvailableSections] = useState<typeof SECCIONES_EDITABLES[number][]>([]);
   const [sections, setSections] = useState<Record<string, SeccionData>>({});
@@ -78,7 +80,10 @@ export default function SeccionesManager() {
       const [res, meRes] = await Promise.all([fetch('/api/secciones'), fetch('/api/auth/me')]);
       if (!res.ok || !meRes.ok) throw new Error('Error al cargar las secciones');
       const me = await meRes.json();
-      const allowed = SECTIONS_CATALOG.filter(s => ['admin', 'superadmin'].includes(me.user.role) || puedeEditarSeccion(me.user.permissions || [], s.slug));
+      const permissions = me.user.permissions || [];
+      const catalogOnly = !['admin', 'superadmin'].includes(me.user.role) && puedeEditarCatalogo(permissions) && !puedeEditarSeccion(permissions, 'insumos');
+      setOnlyCatalog(catalogOnly);
+      const allowed = SECTIONS_CATALOG.filter(s => (catalogOnly && s.slug === 'insumos') || ['admin', 'superadmin'].includes(me.user.role) || puedeEditarSeccion(me.user.permissions || [], s.slug));
       setAvailableSections(allowed);
       const data = await res.json();
       if (Array.isArray(data)) {
@@ -87,7 +92,7 @@ export default function SeccionesManager() {
           map[s.slug] = s;
         });
         setSections(map);
-        const initial = allowed.find(s => s.slug === selectedSlug) || allowed[0];
+        const initial = allowed.find(s => s.slug === new URLSearchParams(location.search).get('seccion')) || allowed[0];
         if (initial) {
           setSelectedSlug(initial.slug);
           setFormData(map[initial.slug] || { slug: initial.slug, name: initial.name, category: initial.category, schedule: '', promotions: [], services: [], active: true });
@@ -105,6 +110,11 @@ export default function SeccionesManager() {
   }, []);
 
   const handleSelectSection = (slug: string) => {
+    if (dirty && !window.confirm('¿Descartar los cambios pendientes de esta sección?')) return;
+    setDirty(false);
+    setNewPromoInput('');
+    setNewServiceInput('');
+    window.history.replaceState(null, '', '?seccion=' + slug);
     setSelectedSlug(slug);
     setFeedback(null);
     if (sections[slug]) {
@@ -144,6 +154,7 @@ export default function SeccionesManager() {
       const updated = await res.json();
       setSections((prev) => ({ ...prev, [selectedSlug]: updated }));
       setFormData(updated);
+      setVersion(v => v + 1);
       setFeedback({
         type: 'success',
         text: `¡Cambios de "${formData.name}" guardados exitosamente e impactados en la web pública!`,
@@ -217,28 +228,19 @@ export default function SeccionesManager() {
   return (
     <div className="space-y-6">
       
-      {/* Encabezado del Módulo */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-brand-white p-6 rounded-xl border border-brand-border shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-brand-sky font-bold text-xs uppercase tracking-wider mb-1">
-            <Layers className="w-4 h-4" />
-            <span>CMS de Secciones & Servicios</span>
-          </div>
-          <h1 className="text-2xl font-extrabold text-brand-deep">Secciones y sucursales</h1>
-          <p className="text-sm text-brand-slate mt-1 max-w-2xl">
-            Elegí una página para editar su contenido, los datos para buscadores y los mensajes de sus formularios.
-          </p>
+          <h1 className="text-xl font-extrabold text-brand-deep">Secciones y sucursales</h1>
+          <p className="text-sm text-brand-slate">Hacé clic para editar, arrastrá los bloques desde su nombre o usá + Insertar.</p>
         </div>
-
-        <a
-          href={selectedSlug === 'inicio' ? '/' : `/${selectedSlug}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-brand-wash hover:bg-brand-pale/40 text-brand-deep border border-brand-border px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shrink-0"
-        >
-          <span>Ver página pública</span>
-          <ExternalLink className="w-4 h-4 text-brand-sky" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <select aria-label="Sección" className="max-w-full rounded-lg border border-brand-border bg-white p-2 font-bold text-brand-deep"
+            disabled={loading || saving || uploading} value={selectedSlug} onChange={e => handleSelectSection(e.target.value)}>
+            {availableSections.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
+          </select>
+          {selectedSlug && <a href={selectedSlug === 'inicio' ? '/' : '/' + selectedSlug} target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-bold text-brand-primary">Ver página pública <ExternalLink size={16}/></a>}
+        </div>
       </div>
 
       {/* Toast Flotante de Feedback */}
@@ -266,45 +268,11 @@ export default function SeccionesManager() {
         </div>
       )}
 
-      {/* Selector de Sección y Panel de Edición */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
-        {/* Columna Izquierda: Lista de Secciones */}
-        <div className="bg-brand-white rounded-xl border border-brand-border p-4 shadow-xs space-y-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-slate px-2 py-1">
-            Seleccionar Sección ({availableSections.length})
-          </p>
-          <div className="flex flex-col gap-1">
-            {availableSections.map((item) => {
-              const isSelected = selectedSlug === item.slug;
-              const hasAlert = sections[item.slug]?.urgentNoticeActive;
-              return (
-                <button
-                  key={item.slug}
-                  type="button"
-                  onClick={() => handleSelectSection(item.slug)}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between ${
-                    isSelected
-                      ? 'bg-brand-primary text-brand-white shadow-xs'
-                      : 'text-brand-deep hover:bg-brand-wash'
-                  }`}
-                >
-                  <span className="truncate">{item.name}</span>
-                  {hasAlert && (
-                    <span
-                      title="Aviso urgente activo"
-                      className={`w-2 h-2 rounded-full ${isSelected ? 'bg-amber-300' : 'bg-amber-500'} animate-pulse shrink-0 ml-1`}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Columna Derecha: Formulario de la Sección Seleccionada */}
-        <div className="lg:col-span-3">
-          {selectedSlug === 'insumos' ? <InsumosContenido /> : ['cereales', 'hacienda', 'seguros', 'contacto', 'inicio', 'noticias', 'institucional'].includes(selectedSlug) ? null : selectedSlug ? <form onSubmit={handleSave} className="bg-brand-white rounded-xl border border-brand-border p-6 shadow-xs space-y-6">
+      {selectedSlug ? <SeccionBloques key={selectedSlug} slug={selectedSlug}
+        catalogOnly={onlyCatalog && selectedSlug === 'insumos'} version={version} onDirty={setDirty}
+        branch={formData}>
+        {!['insumos', 'cereales', 'hacienda', 'seguros', 'contacto', 'inicio', 'noticias', 'institucional'].includes(selectedSlug) &&
+          <form onSubmit={handleSave} className="bg-brand-white p-4 space-y-5">
             
             {/* Cabecera de la Sección Activa */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-brand-border">
@@ -314,7 +282,7 @@ export default function SeccionesManager() {
                 </span>
                 <h2 className="text-xl font-extrabold text-brand-deep">{formData.name}</h2>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <label className="flex items-center gap-2 text-xs font-bold text-brand-slate cursor-pointer">
                   <input
                     type="checkbox"
@@ -330,7 +298,7 @@ export default function SeccionesManager() {
                   className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50"
                 >
                   <Save className="w-4 h-4" />
-                  <span>{saving ? 'Guardando...' : 'Guardar Cambios'}</span>
+                  <span>{saving ? 'Guardando...' : 'Guardar sucursal'}</span>
                 </button>
               </div>
             </div>
@@ -339,7 +307,7 @@ export default function SeccionesManager() {
             <div className={`p-4 rounded-xl border transition-colors ${
               formData.urgentNoticeActive ? 'bg-amber-50/70 border-amber-300' : 'bg-brand-wash/60 border-brand-border'
             }`}>
-              <div className="flex items-center justify-between mb-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
                 <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-amber-900">
                   <AlertTriangle className="w-4 h-4 text-amber-600" />
                   <span>Cartel de Aviso Urgente / Temporal</span>
@@ -361,7 +329,7 @@ export default function SeccionesManager() {
               </p>
               <textarea
                 rows={2}
-                value={formData.urgentNotice || ''}
+                data-branch="urgentNotice" value={formData.urgentNotice || ''}
                 onChange={(e) => setFormData({ ...formData, urgentNotice: e.target.value })}
                 placeholder="Ej: Este sábado el sector permanecerá cerrado por inventario de fin de mes. Reanudamos atención habitual el lunes."
                 className="w-full text-xs p-3 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none bg-brand-white text-brand-ink"
@@ -376,7 +344,7 @@ export default function SeccionesManager() {
               </label>
               <textarea
                 rows={2}
-                value={formData.schedule || ''}
+                data-branch="schedule" value={formData.schedule || ''}
                 onChange={(e) => setFormData({ ...formData, schedule: e.target.value })}
                 placeholder="Ej: Lunes a Viernes de 08:00 a 12:00 y 15:00 a 19:00 hs. Sábados de 08:00 a 12:00 hs."
                 className="w-full text-xs p-3 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none bg-brand-white text-brand-ink"
@@ -389,10 +357,10 @@ export default function SeccionesManager() {
                 <Upload className="w-4 h-4 text-brand-sky" />
                 <span>Folleto o Flyer Vigente del Mes (Imagen)</span>
               </label>
-              <div className="flex flex-col sm:flex-row items-center gap-3">
+              <div className="flex flex-col items-start gap-3">
                 <input
                   type="text"
-                  value={formData.bannerUrl || ''}
+                  data-branch="bannerUrl" value={formData.bannerUrl || ''}
                   onChange={(e) => setFormData({ ...formData, bannerUrl: e.target.value })}
                   placeholder="URL de la imagen o subir archivo directo ->"
                   className="flex-1 text-xs p-2.5 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none bg-brand-white text-brand-ink"
@@ -438,7 +406,7 @@ export default function SeccionesManager() {
                 <span>Promociones & Financiación Vigentes</span>
               </label>
               
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <input
                   type="text"
                   value={newPromoInput}
@@ -495,14 +463,14 @@ export default function SeccionesManager() {
                 <span>Canales de Contacto & Encargados</span>
               </label>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <div>
                   <label className="text-[11px] font-bold text-brand-slate uppercase block mb-1">
                     Conmutador / Teléfono
                   </label>
                   <input
                     type="text"
-                    value={formData.phone || ''}
+                    data-branch="phone" value={formData.phone || ''}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="(02936) 430480"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -515,7 +483,7 @@ export default function SeccionesManager() {
                   </label>
                   <input
                     type="text"
-                    value={formData.internal || ''}
+                    data-branch="internal" value={formData.internal || ''}
                     onChange={(e) => setFormData({ ...formData, internal: e.target.value })}
                     placeholder="Int. 116"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -528,7 +496,7 @@ export default function SeccionesManager() {
                   </label>
                   <input
                     type="text"
-                    value={formData.whatsapp || ''}
+                    data-branch="whatsapp" value={formData.whatsapp || ''}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                     placeholder="02936-15418127"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -541,7 +509,7 @@ export default function SeccionesManager() {
                   </label>
                   <input
                     type="email"
-                    value={formData.email || ''}
+                    data-branch="email" value={formData.email || ''}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="seccion@cooperativacarhue.com.ar"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -554,7 +522,7 @@ export default function SeccionesManager() {
                   </label>
                   <input
                     type="text"
-                    value={formData.address || ''}
+                    data-branch="address" value={formData.address || ''}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                     placeholder="San Martín 1000, Carhué"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -567,7 +535,7 @@ export default function SeccionesManager() {
                   </label>
                   <input
                     type="text"
-                    value={formData.contactPerson || ''}
+                    data-branch="contactPerson" value={formData.contactPerson || ''}
                     onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
                     placeholder="Nombre del responsable"
                     className="w-full text-xs p-2 rounded-lg border border-brand-border focus:ring-2 focus:ring-brand-sky focus:outline-none"
@@ -583,7 +551,7 @@ export default function SeccionesManager() {
                 <span>Servicios y Rubros Destacados</span>
               </label>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <input
                   type="text"
                   value={newServiceInput}
@@ -607,7 +575,7 @@ export default function SeccionesManager() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 gap-2">
                 {(formData.services || []).map((serv, idx) => (
                   <div
                     key={idx}
@@ -635,16 +603,12 @@ export default function SeccionesManager() {
                 className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm transition-all disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
-                <span>{saving ? 'Guardando...' : 'Guardar Todos los Cambios'}</span>
+                <span>{saving ? 'Guardando...' : 'Guardar datos de sucursal'}</span>
               </button>
             </div>
 
-          </form> : <p>No tenés secciones asignadas.</p>}
-          {selectedSlug && <SeccionBloques key={selectedSlug} slug={selectedSlug} />}
-        </div>
-
-      </div>
-
+          </form>}
+      </SeccionBloques> : <p>{loading ? 'Cargando secciones…' : 'No tenés secciones asignadas.'}</p>}
     </div>
   );
 }

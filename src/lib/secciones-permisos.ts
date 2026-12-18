@@ -20,3 +20,7 @@ export const permisosSecciones = SECCIONES_EDITABLES.map(s => `seccion:${s.slug}
 export function puedeEditarSeccion(permissions: readonly string[], slug: string): boolean {
   return SECCIONES_EDITABLES.some(s => s.slug === slug) && (permissions.includes('secciones') || permissions.includes(`seccion:${slug}`));
 }
+
+export function puedeEditarCatalogo(permissions: readonly string[]) {
+  return permissions.includes('insumos') || puedeEditarSeccion(permissions, 'insumos');
+}

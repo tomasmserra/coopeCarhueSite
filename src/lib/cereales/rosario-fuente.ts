@@ -59,7 +59,18 @@ export function parseRosario(html: string): BcpSnapshot {
     prices.push({ crop, currency: 'USD', price: usdPrice });
   }
 
-  return { date, prices };
+  // La fuente repite las tarjetas en las versiones móvil y de escritorio.
+  const unique = new Map<string, BcpPrice>();
+  for (const item of prices) {
+    const key = item.crop + '/' + item.currency;
+    const previous = unique.get(key);
+    if (previous?.price != null && item.price != null && previous.price !== item.price) {
+      throw new Error('CAC Rosario publicó valores contradictorios para ' + key);
+    }
+    if (previous?.price == null) unique.set(key, item);
+  }
+  if (!unique.size) throw new Error('No se encontraron cultivos reconocidos en CAC Rosario.');
+  return { date, prices: [...unique.values()] };
 }
 
 export async function fetchRosario(): Promise<BcpSnapshot> {

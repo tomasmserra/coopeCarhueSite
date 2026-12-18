@@ -1,0 +1,31 @@
+---
+import { verifyAuth } from '@/lib/auth';
+import AdminLayout from '@/components/admin/AdminLayout';
+import RedactarNoticia from '@/components/admin/RedactarNoticia';
+
+import Noticia from '@/models/Noticia';
+const user = await verifyAuth(Astro.request);
+if (!user) {
+  return Astro.redirect('/backoffice/login');
+}
+const id = Astro.params.id;
+const noticia = id && id !== 'nueva' ? await Noticia.findById(id) : null;
+if (id !== 'nueva' && !noticia) return Astro.redirect('/backoffice/noticias');
+const inicial = noticia ? JSON.parse(JSON.stringify(noticia)) : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{inicial ? 'Editar noticia' : 'Redactar noticia'} · CMS Cooperativa de Carhué</title>
+    <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  </head>
+  <body class="bg-brand-wash font-sans antialiased text-brand-ink">
+    <AdminLayout client:only="react" activeTab="noticias" userName={user.name} userRole={user.role}>
+      <RedactarNoticia inicial={inicial} client:only="react" />
+    </AdminLayout>
+  </body>
+</html>

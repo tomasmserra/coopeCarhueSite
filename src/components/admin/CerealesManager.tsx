@@ -1,3 +1,4 @@
+import { fechaPizarra } from '@/lib/cereales/pizarra';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Save,
@@ -34,6 +35,7 @@ interface CerealItem {
   variation: number;
   source?: string;
   sourceUrl?: string;
+  date?: string;
   lastSyncAt?: string;
   isAutomated?: boolean;
 }
@@ -299,7 +301,8 @@ export default function CerealesManager() {
       const data = await res.json();
 
       if (!res.ok && !data.success) {
-        throw new Error(data.error || 'Error al ejecutar sincronización');
+        await loadConfig();
+        throw new Error(data.message || data.error || 'Error al ejecutar sincronización');
       }
 
       await loadCereales();
@@ -398,12 +401,25 @@ export default function CerealesManager() {
     return ['Todos', 'Bahía Blanca', 'Rosario', 'Buenos Aires', 'Necochea'];
   }, [cereales]);
 
+  const fechasPublicadas = useMemo(() => {
+    const fechas = new Map<string, Set<string>>();
+    for (const row of cereales) {
+      const fecha = fechaPizarra(row.date);
+      if (!fecha) continue;
+      const destino = row.destination || 'Sin destino';
+      if (!fechas.has(destino)) fechas.set(destino, new Set());
+      fechas.get(destino)!.add(fecha);
+    }
+    return Array.from(fechas, ([destino, dias]) => destino + ' · ' + [...dias].join(', '));
+  }, [cereales]);
+
   // Formato de última sincronización
   const lastSyncFormatted = useMemo(() => {
     if (!config.lastSyncAt) return 'Sin registros recientes';
     try {
       const d = new Date(config.lastSyncAt);
       return d.toLocaleString('es-AR', {
+        timeZone: 'America/Argentina/Buenos_Aires',
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
@@ -528,9 +544,11 @@ export default function CerealesManager() {
               : `Activa · ${scheduleSummary} (publicación automática).`
             : 'Desactivada (solo carga manual o revisión en Bolsa).'}
         </span>
-        <span className="text-brand-slate">
-          Última actualización: <strong>{lastSyncFormatted}</strong>
-        </span>
+        <div className="shrink-0 max-w-full space-y-1 text-brand-slate">
+          <p>Última consulta <strong>{lastSyncFormatted}</strong></p>
+          <p className="font-bold text-brand-deep">Fechas de cotización publicadas</p>
+          {fechasPublicadas.length ? fechasPublicadas.map(line => <p key={line}>{line}</p>) : <p>Sin cotizaciones fechadas</p>}
+        </div>
       </div>
 
       {/* Barra de Filtros y Búsqueda */}

@@ -1,13 +1,18 @@
 import type { APIRoute } from 'astro';
 import { verifyAuth } from '@/lib/auth';
 import { bloquesIniciales, obtenerBloquesSeccion, validarBloques } from '@/lib/bloques-seccion';
+import { directorioPublico } from '@/lib/equipos';
 import { query } from '@/lib/db';
 
 export const GET: APIRoute = async ({ request, params }) => {
   if (!await verifyAuth(request)) return Response.json({ error: 'No autorizado' }, { status: 401 });
   const slug = params.slug || '';
   if (!bloquesIniciales[slug]) return Response.json({ error: 'Sección no disponible' }, { status: 404 });
-  try { return Response.json(await obtenerBloquesSeccion(slug, true)); }
+  try {
+    const bloques = await obtenerBloquesSeccion(slug, true);
+    if (slug === 'contacto') return Response.json({ ...bloques, directorio: await directorioPublico(bloques.directorio) });
+    return Response.json(bloques);
+  }
   catch { return Response.json({ error: 'No se pudieron cargar los bloques' }, { status: 503 }); }
 };
 export const PUT: APIRoute = async ({ request, params }) => {
