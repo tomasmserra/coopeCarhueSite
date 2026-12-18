@@ -1,4 +1,6 @@
 ---
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('cereales');
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
@@ -105,8 +107,9 @@ const structuredData = [faqSchema, datasetSchema];
 ---
 
 <BaseLayout
-  title="Pizarra de Cereales Hoy · Precios Bahía Blanca · Cooperativa Adolfo Alsina"
-  description="Pizarra diaria de cereales y cotizaciones para Bahía Blanca. Entrega disponible, futuros y logística portuaria desde Carhué."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Cereales & Acopio', href: '/cereales' }]}
   structuredData={structuredData}
 >
@@ -114,25 +117,25 @@ const structuredData = [faqSchema, datasetSchema];
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Cereales & Acopio</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Cereales & Acopio"}</span>
       </nav>
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-            Pizarra de Cereales & Servicios de Acopio
+            {bloques.textos[3]?.texto ?? "Pizarra de Cereales & Servicios de Acopio"}
           </h1>
             <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-            Precios de referencia para el productor agropecuario, entrega disponible y logística hacia el puerto de Bahía Blanca.
+            {bloques.textos[4]?.texto ?? "Precios de referencia para el productor agropecuario, entrega disponible y logística hacia el puerto de Bahía Blanca."}
           </p>
         </div>
         <div class="bg-brand-white/10 backdrop-blur-xs p-3.5 rounded-xl border border-white/20 shrink-0 flex items-center gap-3">
           <img
-            src="/assets/logos/bolsa-cereales-bahia-blanca.png"
-            alt="Bolsa de Cereales y Productos de Bahía Blanca"
+            src={bloques.imagenes[0]?.src || "/assets/logos/bolsa-cereales-bahia-blanca.png"}
+            alt={bloques.imagenes[0]?.alt ?? "Bolsa de Cereales y Productos de Bahía Blanca"}
             class="h-10 w-auto object-contain bg-brand-white rounded-lg px-2 py-1"
             width="120"
             height="40"
@@ -140,8 +143,8 @@ const structuredData = [faqSchema, datasetSchema];
             decoding="async"
           />
           <div class="text-[11px] text-brand-pale leading-tight font-medium">
-            <span class="block font-bold text-white uppercase">Cámara Arbitral</span>
-            Precios de Referencia
+            <span class="block font-bold text-white uppercase">{bloques.textos[5]?.texto ?? "Cámara Arbitral"}</span>
+            {bloques.textos[6]?.texto ?? "Precios de Referencia"}
           </div>
         </div>
       </div>
@@ -155,19 +158,19 @@ const structuredData = [faqSchema, datasetSchema];
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-              PIZARRA OFICIAL DE CÁMARA
+              {bloques.textos[7]?.texto ?? "PIZARRA OFICIAL DE CÁMARA"}
             </span>
             <h2 id="bahia-publicada-heading" class="text-xl font-extrabold text-brand-deep dark:text-brand-white">
-              Bahía Blanca · Precio de Cámara ({bahia.source_date.split('-').reverse().join('/')})
+              {bloques.textos[8]?.texto ?? "Bahía Blanca · Precio de Cámara ("}{bahia.source_date.split('-').reverse().join('/')})
             </h2>
           </div>
-          <a href="https://www.bcp.org.ar/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-primary dark:text-brand-sky underline">
-            Fuente: Bolsa de Cereales de Bahía Blanca
+          <a href={bloques.enlaces[1]?.destino ?? "https://www.bcp.org.ar/"} target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-primary dark:text-brand-sky underline">
+            {bloques.textos[9]?.texto ?? "Fuente: Bolsa de Cereales de Bahía Blanca"}
           </a>
         </div>
         {Date.now() - new Date(`${bahia.source_date}T12:00:00-03:00`).getTime() > 3 * 86400000 && (
           <p class="text-xs font-semibold text-amber-800 dark:text-amber-300 mb-3">
-            Dato anterior: verificá la fecha antes de operar.
+            {bloques.textos[10]?.texto ?? "Dato anterior: verificá la fecha antes de operar."}
           </p>
         )}
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -199,30 +202,30 @@ const structuredData = [faqSchema, datasetSchema];
           <div class="flex items-center gap-2.5">
             <Icon name="filter" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
             <h2 id="filtros-pizarra" class="text-xs sm:text-sm font-extrabold text-brand-deep dark:text-brand-white uppercase tracking-wider">
-              Filtros
+              {bloques.textos[11]?.texto ?? "Filtros"}
             </h2>
             {hasActiveFilters && (
               <span class="text-[11px] font-bold bg-brand-primary text-brand-white px-2 py-0.5 rounded-md">
-                Activos
+                {bloques.textos[12]?.texto ?? "Activos"}
               </span>
             )}
           </div>
 
           <div class="flex items-center gap-3 text-xs">
             <span class="text-brand-slate dark:text-brand-dark-muted font-medium hidden sm:inline">
-              Mostrando <strong class="text-brand-deep dark:text-brand-white">{filteredCereales.length}</strong> de {cereales.length}
+              {bloques.textos[13]?.texto ?? "Mostrando"} <strong class="text-brand-deep dark:text-brand-white">{filteredCereales.length}</strong> {bloques.textos[14]?.texto ?? "de"} {cereales.length}
             </span>
             {hasActiveFilters && (
               <a
-                href="/cereales"
+                href={bloques.enlaces[2]?.destino ?? "/cereales"}
                 class="text-brand-primary dark:text-brand-sky font-bold hover:underline"
               >
-                Limpiar
+                {bloques.textos[15]?.texto ?? "Limpiar"}
               </a>
             )}
             <span class="inline-flex items-center gap-1.5 bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border px-3 py-1.5 rounded-lg font-bold text-brand-deep dark:text-brand-white">
-              <span class="group-open:hidden">Mostrar filtros</span>
-              <span class="hidden group-open:inline">Ocultar filtros</span>
+              <span class="group-open:hidden">{bloques.textos[16]?.texto ?? "Mostrar filtros"}</span>
+              <span class="hidden group-open:inline">{bloques.textos[17]?.texto ?? "Ocultar filtros"}</span>
               <Icon name="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200 group-open:rotate-180" />
             </span>
           </div>
@@ -232,7 +235,7 @@ const structuredData = [faqSchema, datasetSchema];
           <!-- Filtro por Cereal / Grano -->
           <div class="space-y-2">
             <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
-              Cereal / Grano
+              {bloques.textos[18]?.texto ?? "Cereal / Grano"}
             </span>
             <div class="flex flex-wrap items-center gap-2">
               {granos.map((g) => {
@@ -256,7 +259,7 @@ const structuredData = [faqSchema, datasetSchema];
           <!-- Filtro por Puerto / Plaza -->
           <div class="space-y-2">
             <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
-              Puerto / Plaza
+              {bloques.textos[19]?.texto ?? "Puerto / Plaza"}
             </span>
             <div class="flex flex-wrap items-center gap-2">
               {puertos.map((p) => {
@@ -280,7 +283,7 @@ const structuredData = [faqSchema, datasetSchema];
           <!-- Filtro por Moneda -->
           <div class="space-y-2">
             <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
-              Moneda
+              {bloques.textos[20]?.texto ?? "Moneda"}
             </span>
             <div class="flex flex-wrap items-center gap-2">
               {monedas.map((m) => {
@@ -305,7 +308,7 @@ const structuredData = [faqSchema, datasetSchema];
           <!-- Filtro por Condición -->
           <div class="space-y-2">
             <span class="text-[11px] font-bold text-brand-deep dark:text-brand-white uppercase tracking-wider block">
-              Condición Comercial
+              {bloques.textos[21]?.texto ?? "Condición Comercial"}
             </span>
             <div class="flex flex-wrap items-center gap-2">
               {condiciones.map((c) => {
@@ -335,14 +338,14 @@ const structuredData = [faqSchema, datasetSchema];
         <div>
           <h2 id="pizarra-disponible-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white flex items-center gap-2.5">
             <span class="w-3 h-3 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            <span>Mercado Disponible (Pizarra Cámara)</span>
+            <span>{bloques.textos[22]?.texto ?? "Mercado Disponible (Pizarra Cámara)"}</span>
           </h2>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-1">
-            Valores actualizados para entrega inmediata y fijaciones comerciales.
+            {bloques.textos[23]?.texto ?? "Valores actualizados para entrega inmediata y fijaciones comerciales."}
           </p>
         </div>
         <div class="text-xs bg-brand-wash dark:bg-brand-dark-surface px-3.5 py-1.5 rounded-lg border border-brand-border dark:border-brand-dark-border text-brand-slate dark:text-brand-dark-muted">
-          Filtrado: <strong class="text-brand-deep dark:text-brand-white">{currentPuerto} · {currentGrano} · {currentMoneda} · {currentCondicion}</strong>
+          {bloques.textos[24]?.texto ?? "Filtrado:"} <strong class="text-brand-deep dark:text-brand-white">{currentPuerto} · {currentGrano} · {currentMoneda} · {currentCondicion}</strong>
         </div>
       </div>
 
@@ -351,25 +354,25 @@ const structuredData = [faqSchema, datasetSchema];
         <div class="flex items-center gap-2 text-brand-slate dark:text-brand-dark-muted font-medium">
           <Icon name="shield" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
           <span>
-            <strong>Precios de referencia:</strong> valores cargados por la Cooperativa. Consultá la fecha y fuente antes de operar.
+            <strong>{bloques.textos[25]?.texto ?? "Precios de referencia:"}</strong> {bloques.textos[26]?.texto ?? "valores cargados por la Cooperativa. Consultá la fecha y fuente antes de operar."}
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-brand-slate dark:text-brand-dark-muted text-[11px]">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Sincronización automatizada tras el cierre de rueda diaria</span>
+          <span>{bloques.textos[27]?.texto ?? "Sincronización automatizada tras el cierre de rueda diaria"}</span>
         </div>
       </div>
 
       <div class="overflow-x-auto border border-brand-border dark:border-brand-dark-border rounded-xl shadow-xs">
         <table class="w-full text-left text-xs sm:text-sm">
-          <caption class="sr-only">Pizarra de cotizaciones de cereales y granos en el mercado disponible</caption>
+          <caption class="sr-only">{bloques.textos[28]?.texto ?? "Pizarra de cotizaciones de cereales y granos en el mercado disponible"}</caption>
           <thead class="bg-brand-wash dark:bg-brand-dark-surface text-brand-deep dark:text-brand-white uppercase text-[11px] font-bold tracking-wider border-b border-brand-border dark:border-brand-dark-border">
             <tr>
-              <th scope="col" class="py-3.5 px-4 sm:px-6">Cereal / Grano</th>
-              <th scope="col" class="py-3.5 px-4 sm:px-6">Destino & Fuente</th>
-              <th scope="col" class="py-3.5 px-4 sm:px-6">Condición</th>
-              <th scope="col" class="py-3.5 px-4 sm:px-6 text-right">Precio Pizarra</th>
-              <th scope="col" class="py-3.5 px-4 sm:px-6 text-center">Variación</th>
+              <th scope="col" class="py-3.5 px-4 sm:px-6">{bloques.textos[29]?.texto ?? "Cereal / Grano"}</th>
+              <th scope="col" class="py-3.5 px-4 sm:px-6">{bloques.textos[30]?.texto ?? "Destino & Fuente"}</th>
+              <th scope="col" class="py-3.5 px-4 sm:px-6">{bloques.textos[31]?.texto ?? "Condición"}</th>
+              <th scope="col" class="py-3.5 px-4 sm:px-6 text-right">{bloques.textos[32]?.texto ?? "Precio Pizarra"}</th>
+              <th scope="col" class="py-3.5 px-4 sm:px-6 text-center">{bloques.textos[33]?.texto ?? "Variación"}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-brand-border dark:divide-brand-dark-border bg-brand-white dark:bg-brand-dark-canvas">
@@ -426,8 +429,8 @@ const structuredData = [faqSchema, datasetSchema];
             {disponibles.length === 0 && (
               <tr>
                 <td colspan="5" class="py-8 text-center text-xs text-brand-slate dark:text-brand-dark-muted">
-                  No hay cotizaciones verificadas para los filtros seleccionados. Consultá a la sección Cereales.
-                  <a href="/cereales" class="text-brand-primary dark:text-brand-sky underline font-bold ml-2">Ver todas</a>
+                  {bloques.textos[34]?.texto ?? "No hay cotizaciones verificadas para los filtros seleccionados. Consultá a la sección Cereales."}
+                  <a href={bloques.enlaces[3]?.destino ?? "/cereales"} class="text-brand-primary dark:text-brand-sky underline font-bold ml-2">{bloques.textos[35]?.texto ?? "Ver todas"}</a>
                 </td>
               </tr>
             )}
@@ -442,10 +445,10 @@ const structuredData = [faqSchema, datasetSchema];
         <div class="mb-6">
           <h2 id="futuros-heading" class="text-2xl font-extrabold text-brand-deep dark:text-brand-white flex items-center gap-2.5">
             <span class="w-3 h-3 rounded-full bg-brand-sky" aria-hidden="true"></span>
-            <span>Mercado a Término & Contratos Futuros</span>
+            <span>{bloques.textos[36]?.texto ?? "Mercado a Término & Contratos Futuros"}</span>
           </h2>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-1">
-            Herramientas de cobertura para asegurar margen en la próxima cosecha.
+            {bloques.textos[37]?.texto ?? "Herramientas de cobertura para asegurar margen en la próxima cosecha."}
           </p>
         </div>
 
@@ -463,7 +466,7 @@ const structuredData = [faqSchema, datasetSchema];
                 <div class="text-xl font-extrabold text-brand-primary dark:text-brand-sky">
                   {f.currency === 'USD' ? `USD ${f.pizarraPrice}` : `$ ${f.pizarraPrice}`}
                 </div>
-                <span class="text-[11px] text-brand-slate dark:text-brand-dark-muted">por tonelada</span>
+                <span class="text-[11px] text-brand-slate dark:text-brand-dark-muted">{bloques.textos[38]?.texto ?? "por tonelada"}</span>
               </div>
             </div>
           ))}
@@ -476,13 +479,13 @@ const structuredData = [faqSchema, datasetSchema];
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            INFRAESTRUCTURA & SERVICIOS DE ACOPIO
+            {bloques.textos[39]?.texto ?? "INFRAESTRUCTURA & SERVICIOS DE ACOPIO"}
           </span>
           <h2 id="silos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Planta de Silos · 70.000 Toneladas de Capacidad
+            {bloques.textos[40]?.texto ?? "Planta de Silos · 70.000 Toneladas de Capacidad"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-3xl leading-relaxed">
-            Cuatro plantas operativas con desvío férreo en <strong>Carhué, Erize, Arroyo Venado y Tres Lagunas</strong>, equipadas para acondicionar y conservar cereales y oleaginosas cuidando el medio ambiente.
+            {bloques.textos[41]?.texto ?? "Cuatro plantas operativas con desvío férreo en"} <strong>{bloques.textos[42]?.texto ?? "Carhué, Erize, Arroyo Venado y Tres Lagunas"}</strong>{bloques.textos[43]?.texto ?? ", equipadas para acondicionar y conservar cereales y oleaginosas cuidando el medio ambiente."}
           </p>
         </div>
       </div>
@@ -491,40 +494,40 @@ const structuredData = [faqSchema, datasetSchema];
         <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="silo" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Planta Central Carhué</span>
+            <span>{bloques.textos[44]?.texto ?? "Planta Central Carhué"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Volquete y calador hidráulico, secadora de granos, zaranda, sistema de aireación, control de temperatura, secado, zarandeo y mezcla.
+            {bloques.textos[45]?.texto ?? "Volquete y calador hidráulico, secadora de granos, zaranda, sistema de aireación, control de temperatura, secado, zarandeo y mezcla."}
           </p>
         </div>
 
         <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="pin" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Estaciones de Recibo</span>
+            <span>{bloques.textos[46]?.texto ?? "Estaciones de Recibo"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Plantas en Arroyo Venado, Erize y Tres Lagunas con servicio de zarandeo y mezcla, todas con desvío férreo propio.
+            {bloques.textos[47]?.texto ?? "Plantas en Arroyo Venado, Erize y Tres Lagunas con servicio de zarandeo y mezcla, todas con desvío férreo propio."}
           </p>
         </div>
 
         <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="wheat" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Transporte & Extractoras</span>
+            <span>{bloques.textos[48]?.texto ?? "Transporte & Extractoras"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Transporte de campo a estación con camiones propios y dos extractoras de cereal a disposición del productor con personal de la Cooperativa.
+            {bloques.textos[49]?.texto ?? "Transporte de campo a estación con camiones propios y dos extractoras de cereal a disposición del productor con personal de la Cooperativa."}
           </p>
         </div>
 
         <div class="bg-brand-white dark:bg-brand-dark-surface p-5 rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs">
           <h3 class="font-extrabold text-sm text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Cuidado del Cereal en Campo</span>
+            <span>{bloques.textos[50]?.texto ?? "Cuidado del Cereal en Campo"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Personal capacitado cala, revisa y controla insectos en las instalaciones del productor para preservar la calidad comercial del grano.
+            {bloques.textos[51]?.texto ?? "Personal capacitado cala, revisa y controla insectos en las instalaciones del productor para preservar la calidad comercial del grano."}
           </p>
         </div>
       </div>
@@ -532,8 +535,8 @@ const structuredData = [faqSchema, datasetSchema];
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <ImageZoom
-            src="/assets/secciones/silos/descarga-camion-planta.jpg"
-            alt="Descarga de camión en planta de silos de la Cooperativa de Carhué"
+            src={bloques.imagenes[1]?.src || "/assets/secciones/silos/descarga-camion-planta.jpg"}
+            alt={bloques.imagenes[1]?.alt ?? "Descarga de camión en planta de silos de la Cooperativa de Carhué"}
             class="w-full h-48 object-cover"
             width="480"
             height="192"
@@ -541,15 +544,15 @@ const structuredData = [faqSchema, datasetSchema];
             decoding="async"
           />
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">Recepción y Calado Hidráulico</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted">Agilidad en balanza y descarga en planta central.</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[52]?.texto ?? "Recepción y Calado Hidráulico"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">{bloques.textos[53]?.texto ?? "Agilidad en balanza y descarga en planta central."}</span>
           </figcaption>
         </figure>
 
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <ImageZoom
-            src="/assets/secciones/silos/extractoras-silobolsa.jpg"
-            alt="Servicio de extractoras de cereal en silobolsa"
+            src={bloques.imagenes[2]?.src || "/assets/secciones/silos/extractoras-silobolsa.jpg"}
+            alt={bloques.imagenes[2]?.alt ?? "Servicio de extractoras de cereal en silobolsa"}
             class="w-full h-48 object-cover"
             width="480"
             height="192"
@@ -557,15 +560,15 @@ const structuredData = [faqSchema, datasetSchema];
             decoding="async"
           />
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">Extractoras de Cereal</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted">Dos equipos disponibles con acompañamiento de nuestro personal.</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[54]?.texto ?? "Extractoras de Cereal"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">{bloques.textos[55]?.texto ?? "Dos equipos disponibles con acompañamiento de nuestro personal."}</span>
           </figcaption>
         </figure>
 
         <figure class="overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <ImageZoom
-            src="/assets/secciones/silos/reciclado-silobolsas.jpg"
-            alt="Programa de reciclado de silobolsas y sustentabilidad"
+            src={bloques.imagenes[3]?.src || "/assets/secciones/silos/reciclado-silobolsas.jpg"}
+            alt={bloques.imagenes[3]?.alt ?? "Programa de reciclado de silobolsas y sustentabilidad"}
             class="w-full h-48 object-cover"
             width="480"
             height="192"
@@ -573,8 +576,8 @@ const structuredData = [faqSchema, datasetSchema];
             decoding="async"
           />
           <figcaption class="p-3.5 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold">Sustentabilidad & Reciclado</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted">Recupero y reciclado responsable de silobolsas en desuso.</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold">{bloques.textos[56]?.texto ?? "Sustentabilidad & Reciclado"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted">{bloques.textos[57]?.texto ?? "Recupero y reciclado responsable de silobolsas en desuso."}</span>
           </figcaption>
         </figure>
       </div>
@@ -583,24 +586,24 @@ const structuredData = [faqSchema, datasetSchema];
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border pb-2">
-            Contacto Sección Cereales (San Martín 1000)
+            {bloques.textos[58]?.texto ?? "Contacto Sección Cereales (San Martín 1000)"}
           </h3>
           <ul class="space-y-2 text-xs text-brand-slate dark:text-brand-dark-muted">
-            <li><strong class="text-brand-deep dark:text-brand-white">Pablo Detzel:</strong> <a href="mailto:acopio.coopcarhue@gmail.com" class="underline">acopio.coopcarhue@gmail.com</a> · Cel: 02923-568743</li>
-            <li><strong class="text-brand-deep dark:text-brand-white">Edgardo Losa:</strong> <a href="mailto:losa.coopcarhue@gmail.com" class="underline">losa.coopcarhue@gmail.com</a></li>
-            <li><strong class="text-brand-deep dark:text-brand-white">Daniel Gomez:</strong> <a href="mailto:cereales.coopcarhue@gmail.com" class="underline">cereales.coopcarhue@gmail.com</a> · (02936) 430480 Int. 109 · Cel: 02923-15560971</li>
-            <li><strong class="text-brand-deep dark:text-brand-white">Valeria Guillot:</strong> (02936) 430480 Int. 109</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[59]?.texto ?? "Pablo Detzel:"}</strong> <a href={bloques.enlaces[4]?.destino ?? "mailto:acopio.coopcarhue@gmail.com"} class="underline">{bloques.textos[60]?.texto ?? "acopio.coopcarhue@gmail.com"}</a> {bloques.textos[61]?.texto ?? "· Cel: 02923-568743"}</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[62]?.texto ?? "Edgardo Losa:"}</strong> <a href={bloques.enlaces[5]?.destino ?? "mailto:losa.coopcarhue@gmail.com"} class="underline">{bloques.textos[63]?.texto ?? "losa.coopcarhue@gmail.com"}</a></li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[64]?.texto ?? "Daniel Gomez:"}</strong> <a href={bloques.enlaces[6]?.destino ?? "mailto:cereales.coopcarhue@gmail.com"} class="underline">{bloques.textos[65]?.texto ?? "cereales.coopcarhue@gmail.com"}</a> {bloques.textos[66]?.texto ?? "· (02936) 430480 Int. 109 · Cel: 02923-15560971"}</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[67]?.texto ?? "Valeria Guillot:"}</strong> {bloques.textos[68]?.texto ?? "(02936) 430480 Int. 109"}</li>
           </ul>
         </div>
 
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border pb-2">
-            Planta de Silos & Camiones (27 de Marzo Nº 742)
+            {bloques.textos[69]?.texto ?? "Planta de Silos & Camiones (27 de Marzo Nº 742)"}
           </h3>
           <ul class="space-y-2 text-xs text-brand-slate dark:text-brand-dark-muted">
-            <li><strong class="text-brand-deep dark:text-brand-white">Pablo Detzel:</strong> <a href="mailto:acopio.coopcarhue@gmail.com" class="underline">acopio.coopcarhue@gmail.com</a> · Cel: 02923-15568743</li>
-            <li><strong class="text-brand-deep dark:text-brand-white">Jorge Paladino (Camiones):</strong> <a href="mailto:camiones.coopcarhue@gmail.com" class="underline">camiones.coopcarhue@gmail.com</a> · Cel: 02923-15423080</li>
-            <li><strong class="text-brand-deep dark:text-brand-white">Guillermo Sequeira (Planta):</strong> <a href="mailto:planta.silos.coopcarhue@gmail.com" class="underline">planta.silos.coopcarhue@gmail.com</a> · Tel: (02936) 432673 · Cel: 02923-15461787</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[70]?.texto ?? "Pablo Detzel:"}</strong> <a href={bloques.enlaces[7]?.destino ?? "mailto:acopio.coopcarhue@gmail.com"} class="underline">{bloques.textos[71]?.texto ?? "acopio.coopcarhue@gmail.com"}</a> {bloques.textos[72]?.texto ?? "· Cel: 02923-15568743"}</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[73]?.texto ?? "Jorge Paladino (Camiones):"}</strong> <a href={bloques.enlaces[8]?.destino ?? "mailto:camiones.coopcarhue@gmail.com"} class="underline">{bloques.textos[74]?.texto ?? "camiones.coopcarhue@gmail.com"}</a> {bloques.textos[75]?.texto ?? "· Cel: 02923-15423080"}</li>
+            <li><strong class="text-brand-deep dark:text-brand-white">{bloques.textos[76]?.texto ?? "Guillermo Sequeira (Planta):"}</strong> <a href={bloques.enlaces[9]?.destino ?? "mailto:planta.silos.coopcarhue@gmail.com"} class="underline">{bloques.textos[77]?.texto ?? "planta.silos.coopcarhue@gmail.com"}</a> {bloques.textos[78]?.texto ?? "· Tel: (02936) 432673 · Cel: 02923-15461787"}</li>
           </ul>
         </div>
       </div>
@@ -610,8 +613,8 @@ const structuredData = [faqSchema, datasetSchema];
     <div class="bg-gradient-to-r from-brand-deep via-brand-primary to-brand-deep text-white p-6 sm:p-8 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-6">
       <div class="flex flex-col sm:flex-row items-center gap-6">
         <ImageZoom
-          src="/assets/secciones/silos/canje-cereal-f1.jpg"
-          alt="Promoción Gran Premio de F1 en Brasil con Plan Canje Cereal y Semillas ACA"
+          src={bloques.imagenes[4]?.src || "/assets/secciones/silos/canje-cereal-f1.jpg"}
+          alt={bloques.imagenes[4]?.alt ?? "Promoción Gran Premio de F1 en Brasil con Plan Canje Cereal y Semillas ACA"}
           class="w-full sm:w-44 h-48 object-cover rounded-xl border border-brand-sky/40 shadow-md shrink-0"
           width="176"
           height="192"
@@ -621,23 +624,23 @@ const structuredData = [faqSchema, datasetSchema];
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-sky flex items-center gap-1.5">
             <Icon name="wheat" class="w-4 h-4 text-brand-sky" />
-            <span>CAMPAÑA ESPECIAL ACA & COOPERATIVA CARHUÉ</span>
+            <span>{bloques.textos[79]?.texto ?? "CAMPAÑA ESPECIAL ACA & COOPERATIVA CARHUÉ"}</span>
           </span>
           <h2 class="text-2xl font-extrabold text-white tracking-tight">
-            Un viaje que comienza en tu campo: Gran Premio de F1 en Brasil
+            {bloques.textos[80]?.texto ?? "Un viaje que comienza en tu campo: Gran Premio de F1 en Brasil"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-            Participá del sorteo adquiriendo tus semillas fiscalizadas de maíz, trigo y girasol ACA (Fresno, ACA 471 VT3 PRO, ACA 203 CLDM) abonando con Plan Canje Cereal.
+            {bloques.textos[81]?.texto ?? "Participá del sorteo adquiriendo tus semillas fiscalizadas de maíz, trigo y girasol ACA (Fresno, ACA 471 VT3 PRO, ACA 203 CLDM) abonando con Plan Canje Cereal."}
           </p>
         </div>
       </div>
       <a
-        href="https://wa.me/5492923567988?text=Hola,%20deseo%20consultar%20por%20la%20promocion%20de%20semillas%20F1"
+        href={bloques.enlaces[10]?.destino ?? "https://wa.me/5492923567988?text=Hola,%20deseo%20consultar%20por%20la%20promocion%20de%20semillas%20F1"}
         target="_blank"
         rel="noopener noreferrer"
         class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2 shrink-0"
       >
-        <span>Consultar en Insumos (2923-567988)</span>
+        <span>{bloques.textos[82]?.texto ?? "Consultar en Insumos (2923-567988)"}</span>
         <Icon name="arrow-up-right" class="w-4 h-4 text-brand-deep" />
       </a>
     </div>
@@ -646,23 +649,23 @@ const structuredData = [faqSchema, datasetSchema];
     <section aria-labelledby="faq-cereales">
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          GUÍA PARA EL ASOCIADO
+          {bloques.textos[83]?.texto ?? "GUÍA PARA EL ASOCIADO"}
         </span>
         <h2 id="faq-cereales" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Preguntas Frecuentes sobre la Entrega de Granos
+          {bloques.textos[84]?.texto ?? "Preguntas Frecuentes sobre la Entrega de Granos"}
         </h2>
       </div>
 
       <div class="space-y-3">
         <Accordion title="¿Cuáles son los parámetros comerciales de humedad y zaranda para descarga en silos?">
           <p>
-            Las plantas de Carhué, Erize, Arroyo Venado y Tres Lagunas reciben granos bajo los estándares de la Cámara Arbitral de Cereales de Bahía Blanca. Para trigo el estándar es 14% de humedad, maíz 14.5% y soja 13.5%. Los camiones que ingresen con humedad superior son derivados automáticamente a la secadora continua de alto rendimiento para su acondicionamiento.
+            {bloques.textos[85]?.texto ?? "Las plantas de Carhué, Erize, Arroyo Venado y Tres Lagunas reciben granos bajo los estándares de la Cámara Arbitral de Cereales de Bahía Blanca. Para trigo el estándar es 14% de humedad, maíz 14.5% y soja 13.5%. Los camiones que ingresen con humedad superior son derivados automáticamente a la secadora continua de alto rendimiento para su acondicionamiento."}
           </p>
         </Accordion>
 
         <Accordion title="¿Cómo solicitar cupos directos de camión hacia terminales portuarias?">
           <p>
-            Nuestra Mesa de Granos coordina turnos directos hacia los puertos de Bahía Blanca y Necochea. El asociado puede solicitar los cupos de carga en chacra llamando al (02936) 430480 (Int. 109) o comunicándose directamente con la administración de granos.
+            {bloques.textos[86]?.texto ?? "Nuestra Mesa de Granos coordina turnos directos hacia los puertos de Bahía Blanca y Necochea. El asociado puede solicitar los cupos de carga en chacra llamando al (02936) 430480 (Int. 109) o comunicándose directamente con la administración de granos."}
           </p>
         </Accordion>
       </div>

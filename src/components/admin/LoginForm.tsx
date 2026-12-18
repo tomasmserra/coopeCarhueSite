@@ -20,14 +20,14 @@ export default function LoginForm() {
         body: JSON.stringify({ username, password }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        throw new Error(data.error || 'Credenciales no válidas');
+        throw new Error(data?.error || 'No se pudo iniciar sesión. Intentá nuevamente.');
       }
 
       // Redirect to dashboard
-      window.location.href = '/admin';
+      window.location.href = '/backoffice';
     } catch (err: any) {
       setError(err.message || 'Error de conexión con el servidor');
     } finally {

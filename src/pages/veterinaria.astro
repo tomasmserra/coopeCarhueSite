@@ -1,70 +1,41 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('veterinaria');
+const bloques = await obtenerBloquesSeccion('veterinaria');
 
-const servicios = [
-  {
-    title: 'Vacunas & Antiparasitarios',
-    desc: 'Línea de vacunas y antiparasitarios para el cuidado sanitario de bovinos, equinos y porcinos.',
-    icon: 'veterinary',
-  },
-  {
-    title: 'Antibióticos & Terapéuticos',
-    desc: 'Antibióticos y productos veterinarios para prevención y tratamiento en rodeos.',
-    icon: 'check',
-  },
-  {
-    title: 'Minerales & Vitaminas',
-    desc: 'Suplementos minerales y vitamínicos orientados a mejorar el estado y rendimiento animal.',
-    icon: 'shield',
-  },
-  {
-    title: 'Productos para Feed-Lot',
-    desc: 'Insumos y soluciones específicas para establecimientos de engorde a corral y suplementación.',
-    icon: 'cattle',
-  },
-  {
-    title: 'Pequeños Animales & Accesorios',
-    desc: 'Amplia línea de productos, alimentos y accesorios para pequeños animales y mascotas.',
-    icon: 'heart',
-  },
-  {
-    title: 'Asesoramiento del Médico Veterinario',
-    desc: 'Atención profesional y orientación técnica en sanidad y manejo del rodeo.',
-    icon: 'user',
-  },
-];
+const servicios = bloques.servicios;
 ---
 
 <BaseLayout
-  title="Veterinaria & Sanidad Animal · Cooperativa de Carhué"
-  description="Asesoramiento del Médico Veterinario y productos para bovinos, equinos y porcinos (vacunas, antiparasitarios, antibióticos, minerales, vitaminas y feed-lot), además de pequeños animales."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Veterinaria & Sanidad', href: '/veterinaria' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Veterinaria</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Veterinaria"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Veterinaria & Sanidad Animal
+        {bloques.textos[3]?.texto ?? "Veterinaria & Sanidad Animal"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Además del asesoramiento del Médico Veterinario, comercializamos productos para bovinos, equinos y porcinos, junto a una amplia línea de productos y accesorios para pequeños animales.
+        {bloques.textos[4]?.texto ?? "Además del asesoramiento del Médico Veterinario, comercializamos productos para bovinos, equinos y porcinos, junto a una amplia línea de productos y accesorios para pequeños animales."}
       </p>
     </div>
   </div>
@@ -79,7 +50,7 @@ const servicios = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -92,7 +63,7 @@ const servicios = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y PROMOCIÓN VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
         </span>
         <img
           src={seccion.bannerUrl}
@@ -107,21 +78,21 @@ const servicios = [
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          SANIDAD PREVENTIVA Y RENTABILIDAD
+          {bloques.textos[7]?.texto ?? "SANIDAD PREVENTIVA Y RENTABILIDAD"}
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          Asesoramiento Veterinario Especializado
+          {bloques.textos[8]?.texto ?? "Asesoramiento Veterinario Especializado"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Comercializamos vacunas, antiparasitarios, antibióticos, minerales, vitaminas y productos para feed-lot con el acompañamiento profesional de nuestro Médico Veterinario.
+          {bloques.textos[9]?.texto ?? "Comercializamos vacunas, antiparasitarios, antibióticos, minerales, vitaminas y productos para feed-lot con el acompañamiento profesional de nuestro Médico Veterinario."}
         </p>
       </div>
       <a
-        href="tel:02923484248"
+        href={bloques.enlaces[1]?.destino ?? "tel:02923484248"}
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Contactar al Veterinario</span>
+        <span>{bloques.textos[10]?.texto ?? "Contactar al Veterinario"}</span>
       </a>
     </div>
 
@@ -129,10 +100,10 @@ const servicios = [
     <section aria-labelledby="servicios-vete-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          COBERTURA INTEGRAL
+          {bloques.textos[11]?.texto ?? "COBERTURA INTEGRAL"}
         </span>
         <h2 id="servicios-vete-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Líneas de Sanidad y Nutrición Animal
+          {bloques.textos[12]?.texto ?? "Líneas de Sanidad y Nutrición Animal"}
         </h2>
       </div>
 
@@ -155,8 +126,8 @@ const servicios = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
           <ImageZoom
-            src="/assets/secciones/veterinaria/sanidad-animal-bovinos.png"
-            alt="Manejo Sanitario de Rodeos Bovinos y Prevención Clínica en Carhué"
+            src={bloques.imagenes[0]?.src || "/assets/secciones/veterinaria/sanidad-animal-bovinos.png"}
+            alt={bloques.imagenes[0]?.alt ?? "Manejo Sanitario de Rodeos Bovinos y Prevención Clínica en Carhué"}
             class="w-full h-auto object-cover rounded-xl"
             width="500"
             height="375"
@@ -167,31 +138,31 @@ const servicios = [
 
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            CALENDARIO DE REFERENCIA
+            {bloques.textos[13]?.texto ?? "CALENDARIO DE REFERENCIA"}
           </span>
           <h2 id="plan-sanitario-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Manejo Sanitario por Categoría
+            {bloques.textos[14]?.texto ?? "Manejo Sanitario por Categoría"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Cuadro orientativo de manejo sanitario anual para rodeos bovinos (vacas, toros, vaquillonas, terneros y novillos), disponible para consultar junto al asesoramiento de nuestra sección Veterinaria.
+            {bloques.textos[15]?.texto ?? "Cuadro orientativo de manejo sanitario anual para rodeos bovinos (vacas, toros, vaquillonas, terneros y novillos), disponible para consultar junto al asesoramiento de nuestra sección Veterinaria."}
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Productos para bovinos, equinos y porcinos.</span>
+              <span>{bloques.textos[16]?.texto ?? "Productos para bovinos, equinos y porcinos."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Vacunas, antiparasitarios, antibióticos, minerales y vitaminas.</span>
+              <span>{bloques.textos[17]?.texto ?? "Vacunas, antiparasitarios, antibióticos, minerales y vitaminas."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Línea específica de productos para feed-lot.</span>
+              <span>{bloques.textos[18]?.texto ?? "Línea específica de productos para feed-lot."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Productos y accesorios para pequeños animales.</span>
+              <span>{bloques.textos[19]?.texto ?? "Productos y accesorios para pequeños animales."}</span>
             </div>
           </div>
         </div>
@@ -203,31 +174,31 @@ const servicios = [
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            CONSULTORIO Y MOSTRADOR
+            {bloques.textos[20]?.texto ?? "CONSULTORIO Y MOSTRADOR"}
           </span>
           <h2 id="contacto-vete-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Atención Profesional de la Sección Veterinaria
+            {bloques.textos[21]?.texto ?? "Atención Profesional de la Sección Veterinaria"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Comunicate con nuestra sección Veterinaria para consultar disponibilidad de productos y asesoramiento profesional.
+            {bloques.textos[22]?.texto ?? "Comunicate con nuestra sección Veterinaria para consultar disponibilidad de productos y asesoramiento profesional."}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Profesional a Cargo</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Profesional a Cargo"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.contactPerson || 'Med. Vet. Braian Alcetegaray'}</span>
-            <span class="text-brand-slate dark:text-brand-dark-muted block text-[11px] text-brand-primary dark:text-brand-sky mt-0.5">Asesoramiento Técnico</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block text-[11px] text-brand-primary dark:text-brand-sky mt-0.5">{bloques.textos[24]?.texto ?? "Asesoramiento Técnico"}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos de Contacto</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '133'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Celular: {seccion.whatsapp}</span>}
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[25]?.texto ?? "Teléfonos de Contacto"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[26]?.texto ?? "Central:"} {seccion.phone} {bloques.textos[27]?.texto ?? "Int."} {seccion.internal || '133'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[28]?.texto ?? "Celular:"} {seccion.whatsapp}</span>}
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios de Atención</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[29]?.texto ?? "Horarios de Atención"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
           </div>
         </div>
@@ -238,14 +209,14 @@ const servicios = [
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>Llamar al Veterinario</span>
+            <span>{bloques.textos[30]?.texto ?? "Llamar al Veterinario"}</span>
           </a>
           <a
             href={`mailto:${seccion.email || 'braianvete@gmail.com'}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>Consultar por Email</span>
+            <span>{bloques.textos[31]?.texto ?? "Consultar por Email"}</span>
           </a>
         </div>
       </div>

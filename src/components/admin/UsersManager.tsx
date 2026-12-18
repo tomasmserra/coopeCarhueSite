@@ -401,7 +401,7 @@ export default function UsersManager() {
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="/admin/roles"
+            href="/backoffice/roles"
             className="inline-flex items-center gap-1.5 bg-brand-wash hover:bg-brand-pale/50 text-brand-primary border border-brand-border px-3.5 py-2.5 rounded-lg font-bold text-xs transition-colors cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4 text-brand-sky" />

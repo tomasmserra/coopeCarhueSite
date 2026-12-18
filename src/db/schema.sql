@@ -256,3 +256,17 @@ CREATE TABLE IF NOT EXISTS pizarra_bahia_propuestas (
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   published_at TIMESTAMPTZ
 );
+
+-- Contenido editable de la página pública de Insumos
+CREATE TABLE IF NOT EXISTS insumos_contenido (
+  id SMALLINT PRIMARY KEY CHECK (id = 1),
+  contenido JSONB NOT NULL,
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Bloques editables de cada sección pública
+CREATE TABLE IF NOT EXISTS seccion_bloques (
+  slug VARCHAR(64) PRIMARY KEY,
+  contenido JSONB NOT NULL,
+  "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT now()
+);

@@ -1,3 +1,4 @@
+import { permisosSecciones } from '@/lib/secciones-permisos';
 import type { APIRoute } from 'astro';
 import connectDB from '@/lib/db';
 import Role from '@/models/Role';
@@ -12,6 +13,7 @@ const VALID_MODULE_PERMISSIONS = [
   'secciones',
   'usuarios',
   'roles',
+  ...permisosSecciones,
 ];
 
 export const PUT: APIRoute = async ({ request, params }) => {

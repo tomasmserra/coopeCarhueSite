@@ -1,100 +1,42 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('administracion');
+const bloques = await obtenerBloquesSeccion('administracion');
 
-const areas = [
-  {
-    title: 'Gerencia General & Subgerencia',
-    contact: 'Cra. Mariana Pronsati · Cr. Mauro Schmidt',
-    desc: 'Coordinación estratégica de todas las secciones comerciales, relación institucional con A.C.A., Coninagro y ejecución de directivas del Consejo de Administración.',
-    internal: 'Int. 106 y 105',
-    email: 'gerencia.coopcarhue@gmail.com',
-  },
-  {
-    title: 'Finanzas & Tesorería',
-    contact: 'Nestor Schiel',
-    desc: 'Administración de flujos de fondos, financiamiento para campañas agrícolas, negociación de valores, plazos de pago y operaciones cambiarias.',
-    internal: 'Int. 103',
-    email: 'finanzas.coopcarhue@gmail.com',
-  },
-  {
-    title: 'Cuentas Corrientes & Liquidaciones',
-    contact: 'Rosana Fino',
-    desc: 'Emisión de resúmenes de cuenta, control de imputación de compras de insumos, cobro de liquidaciones de cereales y hacienda, y certificados de retención.',
-    internal: 'Int. 111',
-    email: 'cuentascorrientes.coopcarhue@gmail.com',
-  },
-  {
-    title: 'Contaduría General',
-    contact: 'Cr. Rudy Benjamin',
-    desc: 'Supervisión contable, elaboración de balances periódicos, auditorías externas y cumplimiento de normativas de INAES, AFIP y ARBA.',
-    internal: 'Sede Central',
-    email: 'contador.coopcarhue@gmail.com',
-  },
-  {
-    title: 'Caja & Atención a Proveedores',
-    contact: 'Carlos Rodríguez · Carolina Prost',
-    desc: 'Recepción de cobranzas, pagos a proveedores comerciales, emisión de cheques, transferencias bancarias y atención al público en ventanilla.',
-    internal: 'Int. 101',
-    email: 'proveedores.coopcarhue@gmail.com',
-  },
-  {
-    title: 'Gestión de Personas & Búsquedas Laborales',
-    contact: 'Departamento de Recursos Humanos',
-    desc: 'Recepción de antecedentes laborales y currículums para incorporar talentos locales a las diferentes plantas, áreas técnicas y sucursales de la entidad.',
-    internal: 'Mesa de Entradas',
-    email: 'busquedasrrhh.coopcarhue@gmail.com',
-  },
-];
+const areas = bloques.areas;
 
-const serviciosSocio = [
-  {
-    title: 'BOT GENO en WhatsApp (2923-560414)',
-    desc: 'Consultá tu estado de cuenta, comprobantes y vencimientos las 24 hs directamente desde tu teléfono celular.',
-  },
-  {
-    title: 'Adhesión al Resumen Digital',
-    desc: 'Recibí tus resúmenes mensuales y facturas electrónicas de forma inmediata en tu casilla de correo electrónico.',
-  },
-  {
-    title: 'Cobro de Servicios Provincia NET',
-    desc: 'Pagá tus impuestos provinciales, tasas municipales, servicios públicos y tarjetas en nuestra caja central.',
-  },
-  {
-    title: 'Cobro de Facturas CLERYSA',
-    desc: 'Boca de pago habilitada para abonar tus servicios cooperativos de electricidad y telefonía de Carhué.',
-  },
-];
+const serviciosSocio = bloques.serviciosSocio;
 ---
 
 <BaseLayout
-  title="Administración Central & Gestión Societaria · Cooperativa de Carhué"
-  description="Sede administrativa de la Cooperativa de Carhué: Gerencia, Finanzas, Cuentas Corrientes, Caja, Resumen Digital y convenios Provincia NET y CLERYSA."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Administración', href: '/administracion' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Administración Central</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Administración Central"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Administración Central & Atención al Socio
+        {bloques.textos[3]?.texto ?? "Administración Central & Atención al Socio"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        El sostén operativo y financiero de la entidad: coordinación contable, control documental, distribución equitativa de recursos y servicio personalizado para los asociados.
+        {bloques.textos[4]?.texto ?? "El sostén operativo y financiero de la entidad: coordinación contable, control documental, distribución equitativa de recursos y servicio personalizado para los asociados."}
       </p>
     </div>
   </div>
@@ -109,7 +51,7 @@ const serviciosSocio = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -122,7 +64,7 @@ const serviciosSocio = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y COMUNICADO VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y COMUNICADO VIGENTE"}
         </span>
         <img
           src={seccion.bannerUrl}
@@ -137,13 +79,13 @@ const serviciosSocio = [
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          RÉGIMEN HORARIO VIGENTE
+          {bloques.textos[7]?.texto ?? "RÉGIMEN HORARIO VIGENTE"}
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
           {seccion.schedule}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Para mayor comodidad del productor en sus viajes al pueblo, la sede central atiende en horario corrido durante la semana.
+          {bloques.textos[8]?.texto ?? "Para mayor comodidad del productor en sus viajes al pueblo, la sede central atiende en horario corrido durante la semana."}
         </p>
       </div>
       <a
@@ -151,7 +93,7 @@ const serviciosSocio = [
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Conmutador {seccion.phone}</span>
+        <span>{bloques.textos[9]?.texto ?? "Conmutador"} {seccion.phone}</span>
       </a>
     </div>
 
@@ -159,10 +101,10 @@ const serviciosSocio = [
     <section aria-labelledby="departamentos-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          EQUIPO DE GESTIÓN
+          {bloques.textos[10]?.texto ?? "EQUIPO DE GESTIÓN"}
         </span>
         <h2 id="departamentos-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Departamentos y Responsables de Área
+          {bloques.textos[11]?.texto ?? "Departamentos y Responsables de Área"}
         </h2>
       </div>
 
@@ -202,13 +144,13 @@ const serviciosSocio = [
     <section aria-labelledby="servicios-socio-heading" class="space-y-8">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          FACILIDADES Y TRÁMITES
+          {bloques.textos[12]?.texto ?? "FACILIDADES Y TRÁMITES"}
         </span>
         <h2 id="servicios-socio-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Servicios Administrativos para Socios y Vecinos
+          {bloques.textos[13]?.texto ?? "Servicios Administrativos para Socios y Vecinos"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Acercate a la sede de San Martín 1000 para abonar tus servicios comunitarios o activar tus herramientas digitales de consulta de cuenta.
+          {bloques.textos[14]?.texto ?? "Acercate a la sede de San Martín 1000 para abonar tus servicios comunitarios o activar tus herramientas digitales de consulta de cuenta."}
         </p>
       </div>
 
@@ -217,8 +159,8 @@ const serviciosSocio = [
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src="/assets/secciones/administracion/provincia-net.png"
-              alt="Logo oficial de Provincia NET Pagos en la Cooperativa de Carhué"
+              src={bloques.imagenes[0]?.src || "/assets/secciones/administracion/provincia-net.png"}
+              alt={bloques.imagenes[0]?.alt ?? "Logo oficial de Provincia NET Pagos en la Cooperativa de Carhué"}
               class="h-12 w-auto object-contain"
               width="140"
               height="48"
@@ -228,10 +170,10 @@ const serviciosSocio = [
           </div>
           <div class="space-y-1">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              Boca de Cobro Provincia NET Pagos
+              {bloques.textos[15]?.texto ?? "Boca de Cobro Provincia NET Pagos"}
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Pagá tus impuestos provinciales (ARBA), tasas municipales de Adolfo Alsina, facturas de servicios y tarjetas con débito o efectivo.
+              {bloques.textos[16]?.texto ?? "Pagá tus impuestos provinciales (ARBA), tasas municipales de Adolfo Alsina, facturas de servicios y tarjetas con débito o efectivo."}
             </p>
           </div>
         </div>
@@ -239,8 +181,8 @@ const serviciosSocio = [
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src="/assets/secciones/administracion/clerysa-pagos.png"
-              alt="Logo oficial de CLERYSA Cooperativa de Electricidad y Servicios Anexos"
+              src={bloques.imagenes[1]?.src || "/assets/secciones/administracion/clerysa-pagos.png"}
+              alt={bloques.imagenes[1]?.alt ?? "Logo oficial de CLERYSA Cooperativa de Electricidad y Servicios Anexos"}
               class="h-12 w-auto object-contain"
               width="140"
               height="48"
@@ -250,10 +192,10 @@ const serviciosSocio = [
           </div>
           <div class="space-y-1">
             <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white">
-              Cobro de Facturas CLERYSA
+              {bloques.textos[17]?.texto ?? "Cobro de Facturas CLERYSA"}
             </h3>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Ventanilla habilitada para abonar tus servicios cooperativos de electricidad urbana/rural y telecomunicaciones de Carhué.
+              {bloques.textos[18]?.texto ?? "Ventanilla habilitada para abonar tus servicios cooperativos de electricidad urbana/rural y telecomunicaciones de Carhué."}
             </p>
           </div>
         </div>
@@ -264,8 +206,8 @@ const serviciosSocio = [
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src="/assets/secciones/administracion/geno-whatsapp-flyer.jpg"
-              alt="BOT GENO: Asistente virtual por WhatsApp para socios de la Cooperativa"
+              src={bloques.imagenes[2]?.src || "/assets/secciones/administracion/geno-whatsapp-flyer.jpg"}
+              alt={bloques.imagenes[2]?.alt ?? "BOT GENO: Asistente virtual por WhatsApp para socios de la Cooperativa"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
               height="300"
@@ -274,9 +216,9 @@ const serviciosSocio = [
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">BOT GENO en WhatsApp</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[19]?.texto ?? "BOT GENO en WhatsApp"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              Consultá comprobantes, saldo de cuenta corriente y cereales al instante por WhatsApp al 2923-560414.
+              {bloques.textos[20]?.texto ?? "Consultá comprobantes, saldo de cuenta corriente y cereales al instante por WhatsApp al 2923-560414."}
             </span>
           </figcaption>
         </figure>
@@ -284,8 +226,8 @@ const serviciosSocio = [
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src="/assets/secciones/administracion/resumen-digital.jpg"
-              alt="Adherite al Resumen Digital por correo electrónico"
+              src={bloques.imagenes[3]?.src || "/assets/secciones/administracion/resumen-digital.jpg"}
+              alt={bloques.imagenes[3]?.alt ?? "Adherite al Resumen Digital por correo electrónico"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
               height="300"
@@ -294,9 +236,9 @@ const serviciosSocio = [
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Resumen Digital por Email</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[21]?.texto ?? "Resumen Digital por Email"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              Recibí tus liquidaciones, facturas y estados de cuenta en formato digital para mayor agilidad y sustentabilidad.
+              {bloques.textos[22]?.texto ?? "Recibí tus liquidaciones, facturas y estados de cuenta en formato digital para mayor agilidad y sustentabilidad."}
             </span>
           </figcaption>
         </figure>
@@ -304,8 +246,8 @@ const serviciosSocio = [
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src="/assets/secciones/administracion/cartas-de-porte.jpg"
-              alt="Confección y asesoramiento en Cartas de Porte Electrónicas ante AFIP"
+              src={bloques.imagenes[4]?.src || "/assets/secciones/administracion/cartas-de-porte.jpg"}
+              alt={bloques.imagenes[4]?.alt ?? "Confección y asesoramiento en Cartas de Porte Electrónicas ante AFIP"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
               height="300"
@@ -314,9 +256,9 @@ const serviciosSocio = [
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Cartas de Porte Electrónicas</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Cartas de Porte Electrónicas"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              Mesa de ayuda para la emisión del CTG de AFIP, verificación de cupos y traslados seguros de cereal a planta.
+              {bloques.textos[24]?.texto ?? "Mesa de ayuda para la emisión del CTG de AFIP, verificación de cupos y traslados seguros de cereal a planta."}
             </span>
           </figcaption>
         </figure>
@@ -324,8 +266,8 @@ const serviciosSocio = [
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <img
-              src="/assets/secciones/administracion/base-datos-actualizacion.jpg"
-              alt="Campaña de actualización de datos de socios y productores"
+              src={bloques.imagenes[5]?.src || "/assets/secciones/administracion/base-datos-actualizacion.jpg"}
+              alt={bloques.imagenes[5]?.alt ?? "Campaña de actualización de datos de socios y productores"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="400"
               height="300"
@@ -334,9 +276,9 @@ const serviciosSocio = [
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Actualización de Datos</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[25]?.texto ?? "Actualización de Datos"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed text-[11px]">
-              Mantené al día tu teléfono, CUIT y correo para no perder avisos comerciales ni convocatorias a asamblea.
+              {bloques.textos[26]?.texto ?? "Mantené al día tu teléfono, CUIT y correo para no perder avisos comerciales ni convocatorias a asamblea."}
             </span>
           </figcaption>
         </figure>

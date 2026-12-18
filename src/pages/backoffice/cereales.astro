@@ -1,11 +1,11 @@
 ---
 import { verifyAuth } from '@/lib/auth';
 import AdminLayout from '@/components/admin/AdminLayout';
-import DashboardHome from '@/components/admin/DashboardHome';
+import CerealesManager from '@/components/admin/CerealesManager';
 
 const user = await verifyAuth(Astro.request);
 if (!user) {
-  return Astro.redirect('/admin/login');
+  return Astro.redirect('/backoffice/login');
 }
 ---
 
@@ -15,12 +15,12 @@ if (!user) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Dashboard · CMS Cooperativa de Carhué</title>
+    <title>Pizarra de Granos · CMS Cooperativa de Carhué</title>
     <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
   </head>
   <body class="bg-brand-wash font-sans antialiased text-brand-ink">
-    <AdminLayout client:only="react" activeTab="dashboard" userName={user.name} userRole={user.role}>
-      <DashboardHome client:only="react" />
+    <AdminLayout client:only="react" activeTab="cereales" userName={user.name} userRole={user.role}>
+      <CerealesManager client:only="react" />
     </AdminLayout>
   </body>
 </html>

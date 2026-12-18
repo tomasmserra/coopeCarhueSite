@@ -1,0 +1,2513 @@
+{
+  "combustibles": {
+    "ventajas": [
+      {
+        "title": "Combustibles PUMA",
+        "desc": "Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA necesaria para impulsar cada etapa productiva.",
+        "icon": "fuel"
+      },
+      {
+        "title": "Lubricantes PUMA",
+        "desc": "Línea de lubricantes PUMA para acompañar el rendimiento y cuidado de la maquinaria agrícola y vehículos rurales.",
+        "icon": "cog"
+      },
+      {
+        "title": "Entregas a Campo Bonificadas",
+        "desc": "Servicio de entrega bonificada directamente en tu establecimiento agropecuario para mayor agilidad en campaña.",
+        "icon": "check"
+      },
+      {
+        "title": "Plan Canje",
+        "desc": "Posibilidad de abonar tus cargas de combustible y lubricantes mediante Plan Canje a través de la Cooperativa.",
+        "icon": "wheat"
+      },
+      {
+        "title": "Tarjetas Agropecuarias",
+        "desc": "Operamos con Tarjetas Agropecuarias para facilitar la financiación y operatoria comercial del productor.",
+        "icon": "credit-card"
+      },
+      {
+        "title": "Atención Personalizada",
+        "desc": "Recepción directa de pedidos y coordinación de entregas en Carhué y zona de influencia.",
+        "icon": "shield"
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/combustibles/combustibles-planta.jpg",
+        "alt": "Planta distribuidora y tanques de almacenamiento de combustible PUMA en Carhué"
+      },
+      {
+        "src": "/assets/secciones/combustibles/camion-reparto-campo.jpg",
+        "alt": "Camión cisterna de la Cooperativa realizando entrega bonificada de combustible directamente en el campo"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Combustibles PUMA"
+      },
+      {
+        "texto": "Combustibles PUMA Energy & Lubricantes"
+      },
+      {
+        "texto": "La energía que impulsa el trabajo en el campo: provisión continua de gasoil de máxima pureza, lubricación avanzada y servicio de entrega directo en lote."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "LOGÍSTICA AGROPECUARIA DIRECTA"
+      },
+      {
+        "texto": "Gasoil en tu campo: Rápido, seguro y bonificado"
+      },
+      {
+        "texto": "Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA y lubricantes necesarios para producir, con servicio de entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias."
+      },
+      {
+        "texto": "Llamar al Celular de Combustibles"
+      },
+      {
+        "texto": "Pedir por WhatsApp (2923-461786)"
+      },
+      {
+        "texto": "RESPALDO Y RENDIMIENTO"
+      },
+      {
+        "texto": "Soluciones Energéticas para la Producción Rural"
+      },
+      {
+        "texto": "INFRAESTRUCTURA Y LOGÍSTICA"
+      },
+      {
+        "texto": "Nuestra Planta de Almacenamiento & Unidades de Reparto"
+      },
+      {
+        "texto": "Planta de almacenamiento e infraestructura de reparto directo al campo para acompañar la actividad agropecuaria de la región."
+      },
+      {
+        "texto": "Planta de Despacho & Tanques PUMA"
+      },
+      {
+        "texto": "Stock Permanente"
+      },
+      {
+        "texto": "Instalaciones preparadas para garantizar la cantidad y calidad del combustible y lubricantes PUMA que necesita el productor."
+      },
+      {
+        "texto": "Entrega Directa en Campo"
+      },
+      {
+        "texto": "Entrega Bonificada"
+      },
+      {
+        "texto": "Servicio de entregas bonificadas directamente al establecimiento agropecuario para abastecer tu producción sin demoras."
+      },
+      {
+        "texto": "OFICINA DE DESPACHO & PEDIDOS"
+      },
+      {
+        "texto": "Canales de Atención de la Sección Combustibles"
+      },
+      {
+        "texto": "Consulte condiciones comerciales de fijación en cereal, cupos de tarjetas agropecuarias y programación de viajes semanales."
+      },
+      {
+        "texto": "Teléfono Móvil de Guardia"
+      },
+      {
+        "texto": "Recepción de pedidos a campo"
+      },
+      {
+        "texto": "Conmutador Central"
+      },
+      {
+        "texto": "Horarios y Despacho"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:2923461786"
+      },
+      {
+        "destino": "https://wa.me/5492923461786?text=Hola,%20deseo%20solicitar%20un%20pedido%20de%20combustible"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Combustibles PUMA & Lubricantes · Cooperativa de Carhué",
+        "descripcion": "Combustibles PUMA y lubricantes en Carhué. Entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias para el productor.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "veterinaria": {
+    "servicios": [
+      {
+        "title": "Vacunas & Antiparasitarios",
+        "desc": "Línea de vacunas y antiparasitarios para el cuidado sanitario de bovinos, equinos y porcinos.",
+        "icon": "veterinary"
+      },
+      {
+        "title": "Antibióticos & Terapéuticos",
+        "desc": "Antibióticos y productos veterinarios para prevención y tratamiento en rodeos.",
+        "icon": "check"
+      },
+      {
+        "title": "Minerales & Vitaminas",
+        "desc": "Suplementos minerales y vitamínicos orientados a mejorar el estado y rendimiento animal.",
+        "icon": "shield"
+      },
+      {
+        "title": "Productos para Feed-Lot",
+        "desc": "Insumos y soluciones específicas para establecimientos de engorde a corral y suplementación.",
+        "icon": "cattle"
+      },
+      {
+        "title": "Pequeños Animales & Accesorios",
+        "desc": "Amplia línea de productos, alimentos y accesorios para pequeños animales y mascotas.",
+        "icon": "heart"
+      },
+      {
+        "title": "Asesoramiento del Médico Veterinario",
+        "desc": "Atención profesional y orientación técnica en sanidad y manejo del rodeo.",
+        "icon": "user"
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/veterinaria/sanidad-animal-bovinos.png",
+        "alt": "Manejo Sanitario de Rodeos Bovinos y Prevención Clínica en Carhué"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Veterinaria"
+      },
+      {
+        "texto": "Veterinaria & Sanidad Animal"
+      },
+      {
+        "texto": "Además del asesoramiento del Médico Veterinario, comercializamos productos para bovinos, equinos y porcinos, junto a una amplia línea de productos y accesorios para pequeños animales."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "SANIDAD PREVENTIVA Y RENTABILIDAD"
+      },
+      {
+        "texto": "Asesoramiento Veterinario Especializado"
+      },
+      {
+        "texto": "Comercializamos vacunas, antiparasitarios, antibióticos, minerales, vitaminas y productos para feed-lot con el acompañamiento profesional de nuestro Médico Veterinario."
+      },
+      {
+        "texto": "Contactar al Veterinario"
+      },
+      {
+        "texto": "COBERTURA INTEGRAL"
+      },
+      {
+        "texto": "Líneas de Sanidad y Nutrición Animal"
+      },
+      {
+        "texto": "CALENDARIO DE REFERENCIA"
+      },
+      {
+        "texto": "Manejo Sanitario por Categoría"
+      },
+      {
+        "texto": "Cuadro orientativo de manejo sanitario anual para rodeos bovinos (vacas, toros, vaquillonas, terneros y novillos), disponible para consultar junto al asesoramiento de nuestra sección Veterinaria."
+      },
+      {
+        "texto": "Productos para bovinos, equinos y porcinos."
+      },
+      {
+        "texto": "Vacunas, antiparasitarios, antibióticos, minerales y vitaminas."
+      },
+      {
+        "texto": "Línea específica de productos para feed-lot."
+      },
+      {
+        "texto": "Productos y accesorios para pequeños animales."
+      },
+      {
+        "texto": "CONSULTORIO Y MOSTRADOR"
+      },
+      {
+        "texto": "Atención Profesional de la Sección Veterinaria"
+      },
+      {
+        "texto": "Comunicate con nuestra sección Veterinaria para consultar disponibilidad de productos y asesoramiento profesional."
+      },
+      {
+        "texto": "Profesional a Cargo"
+      },
+      {
+        "texto": "Asesoramiento Técnico"
+      },
+      {
+        "texto": "Teléfonos de Contacto"
+      },
+      {
+        "texto": "Central:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "Celular:"
+      },
+      {
+        "texto": "Horarios de Atención"
+      },
+      {
+        "texto": "Llamar al Veterinario"
+      },
+      {
+        "texto": "Consultar por Email"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:02923484248"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Veterinaria & Sanidad Animal · Cooperativa de Carhué",
+        "descripcion": "Asesoramiento del Médico Veterinario y productos para bovinos, equinos y porcinos (vacunas, antiparasitarios, antibióticos, minerales, vitaminas y feed-lot), además de pequeños animales.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "ferreteria": {
+    "rubros": [
+      {
+        "title": "Artículos de Ferretería",
+        "desc": "Diversidad de opciones y completo stock en artículos generales de ferretería para el taller, el campo y el hogar.",
+        "icon": "hammer"
+      },
+      {
+        "title": "Herramientas Eléctricas & a Explosión",
+        "desc": "Amplia variedad de herramientas eléctricas y a explosión para acompañar las tareas rurales, industriales y de mantenimiento.",
+        "icon": "cog"
+      },
+      {
+        "title": "Electricidad e Iluminación",
+        "desc": "Artículos de electricidad e iluminación para instalaciones domiciliarias, galpones y establecimientos agropecuarios.",
+        "icon": "check"
+      },
+      {
+        "title": "Seguridad Industrial",
+        "desc": "Elementos de protección personal y seguridad industrial para el trabajo diario en planta, taller y campo.",
+        "icon": "shield"
+      },
+      {
+        "title": "Accesorios para Vehículos",
+        "desc": "Accesorios y equipamiento para todo tipo de vehículos, utilitarios y unidades de trabajo.",
+        "icon": "check"
+      },
+      {
+        "title": "Redes de Cloacas y Agua",
+        "desc": "Accesorios y componentes para la instalación y mantenimiento de redes de agua y cloacas.",
+        "icon": "check"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Ferretería"
+      },
+      {
+        "texto": "Ferretería Industrial & Rural"
+      },
+      {
+        "texto": "Soluciones integrales en herramientas, materiales eléctricos, elementos de fijación y seguridad para el taller agropecuario, la industria y las obras de la región."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "FINANCIACIÓN EN FERRETERÍA"
+      },
+      {
+        "texto": "Comprá en 3 y 6 Cuotas Fijas con Cuota Simple"
+      },
+      {
+        "texto": "Equipá tu taller o hacé reformas en el hogar con planes de financiación oficiales en cuotas fijas y convenios de cuenta corriente para productores asociados."
+      },
+      {
+        "texto": "Consultar Stock (Int. 114)"
+      },
+      {
+        "texto": "AMPLIO SURTIDO EN STOCK"
+      },
+      {
+        "texto": "Líneas de Productos y Servicios"
+      },
+      {
+        "texto": "MOSTRADOR DE ATENCIÓN"
+      },
+      {
+        "texto": "Asesoramiento Técnico & Pedidos de Ferretería"
+      },
+      {
+        "texto": "Nuestro equipo de ventas en mostrador brinda cotizaciones ágiles por teléfono, WhatsApp o correo electrónico para compras minoristas y pedidos por volumen."
+      },
+      {
+        "texto": "Responsables de Área"
+      },
+      {
+        "texto": "Héctor Pérez:"
+      },
+      {
+        "texto": "02923-15423214 ·"
+      },
+      {
+        "texto": "compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Ezequiel Pérez:"
+      },
+      {
+        "texto": "02923-15420232 ·"
+      },
+      {
+        "texto": "gestion.compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Conmutador & Dirección"
+      },
+      {
+        "texto": "Central:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "Horarios Oficiales"
+      },
+      {
+        "texto": "Llamar a Ventas Ferretería"
+      },
+      {
+        "texto": "Enviar Solicitud de Cotización"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "mailto:compras.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:gestion.compras.coopcarhue@gmail.com"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Ferretería Industrial & Hogar · Cooperativa de Carhué",
+        "descripcion": "Ferretería industrial, herramientas eléctricas, electricidad, seguridad y conexiones sanitarias en la Cooperativa de Carhué. Financiación en Cuota Simple.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "corralon": {
+    "lineas": [
+      {
+        "title": "Postes, Varillas & Tranqueras",
+        "desc": "Amplio stock en postes de quebracho y caldén, varillas, carillones y variedad de tranqueras para corrales y toril.",
+        "icon": "hammer"
+      },
+      {
+        "title": "Para el Alambrador",
+        "desc": "Alambres, torniquetes y todos los insumos necesarios para la construcción y reparación de alambrados rurales.",
+        "icon": "check"
+      },
+      {
+        "title": "Para el Molinero",
+        "desc": "Importante stock de caños, accesorios galvanizados, tanques, bebidas, máquinas de molino y todo tipo de repuestos.",
+        "icon": "cog"
+      },
+      {
+        "title": "Para el Herrero",
+        "desc": "Todas las medidas de perfilería, chapas lisas y estampadas y todo tipo de hierros para obra y taller.",
+        "icon": "shield"
+      },
+      {
+        "title": "Materiales para el Hogar",
+        "desc": "Soluciones y materiales necesarios para proyectos, refacciones y mantenimiento del hogar.",
+        "icon": "check"
+      },
+      {
+        "title": "Atención al Productor",
+        "desc": "Asesoramiento personalizado para satisfacer las necesidades del productor agropecuario con respaldo cooperativo.",
+        "icon": "user"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Corralón & Molinería"
+      },
+      {
+        "texto": "Corralón, Alambrados & Molinería"
+      },
+      {
+        "texto": "Infraestructura duradera para el campo argentino: postes de madera dura, alambres, aguadas, herrería pesada y atención especializada para el productor rural."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "INFRAESTRUCTURA RURAL"
+      },
+      {
+        "texto": "Stock Permanente en Madera Dura y Aguadas"
+      },
+      {
+        "texto": "Amplio stock en postes de quebracho y caldén, varillas, carillones, tranqueras, molinos, hierros y todo lo necesario para el campo y el hogar."
+      },
+      {
+        "texto": "Consultar Cotización (Int. 114)"
+      },
+      {
+        "texto": "RUBROS DEL CORRALÓN"
+      },
+      {
+        "texto": "Materiales para la Empresa Agropecuaria"
+      },
+      {
+        "texto": "PATIO DE MATERIALES Y VENTAS"
+      },
+      {
+        "texto": "Consultas, Presupuestos y Logística"
+      },
+      {
+        "texto": "Comunicate con nuestro equipo para consultar stock y presupuestos en materiales para el campo y el hogar."
+      },
+      {
+        "texto": "Responsables de Área"
+      },
+      {
+        "texto": "Héctor Pérez:"
+      },
+      {
+        "texto": "02923-15423214 ·"
+      },
+      {
+        "texto": "compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Ezequiel Pérez:"
+      },
+      {
+        "texto": "02923-15420232 ·"
+      },
+      {
+        "texto": "gestion.compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Conmutador & Dirección"
+      },
+      {
+        "texto": "Central:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "27 de Marzo Nº 742, Carhué"
+      },
+      {
+        "texto": "Horarios Oficiales"
+      },
+      {
+        "texto": "Llamar al Corralón"
+      },
+      {
+        "texto": "Solicitar Cotización por Correo"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "mailto:compras.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:gestion.compras.coopcarhue@gmail.com"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Corralón, Alambrados & Molinería · Cooperativa de Carhué",
+        "descripcion": "Postes de quebracho, varillas, alambres, tranqueras, molinos, tanques y perfilería en la Cooperativa de Carhué. Venta para el campo e imputación en cuenta corriente.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "repuestos": {
+    "especialidades": [
+      {
+        "title": "Filtros para el Agro",
+        "desc": "Toda la línea de filtros de Deutz, Perkins, John Deere y alternativos para maquinaria agrícola y tractores.",
+        "icon": "cog"
+      },
+      {
+        "title": "Filtros para Automotores & Utilitarios",
+        "desc": "Completa variedad de filtros para automotores y utilitarios de uso urbano y rural.",
+        "icon": "check"
+      },
+      {
+        "title": "Baterías para Vehículos Pesados y Livianos",
+        "desc": "Amplio stock en baterías para vehículos pesados y livianos, adaptadas a las exigencias del trabajo en el campo.",
+        "icon": "shield"
+      },
+      {
+        "title": "Artículos de Repuestos y Taller",
+        "desc": "Un sinnúmero de artículos y repuestos para satisfacer todas las necesidades de mantenimiento y reparación.",
+        "icon": "hammer"
+      },
+      {
+        "title": "Neumáticos Agrícolas",
+        "desc": "Servicio de provisión de neumáticos para maquinaria agrícola, tractores, cosechadoras y transporte.",
+        "icon": "check"
+      },
+      {
+        "title": "50 Años de Experiencia",
+        "desc": "Medio siglo brindando un excelente servicio y asesoramiento en mostrador para el productor y el mecánico.",
+        "icon": "user"
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/repuestos/neumaticos-agricolas.png",
+        "alt": "Neumáticos agrícolas, viales y de transporte pesado en la Cooperativa de Carhué"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Repuestos Agrícolas"
+      },
+      {
+        "texto": "Repuestos Agrícolas & Filtros"
+      },
+      {
+        "texto": "50 años brindando un excelente servicio con un sinnúmero de artículos para satisfacer todas sus necesidades en el agro, automotores y utilitarios."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "RESPUESTA RÁPIDA EN CAMPAÑA"
+      },
+      {
+        "texto": "Que la maquinaria nunca se detenga"
+      },
+      {
+        "texto": "Toda la línea de filtros Deutz, Perkins, John Deere y alternativos, además de baterías para vehículos pesados y livianos."
+      },
+      {
+        "texto": "Consultar Repuesto (Int. 114)"
+      },
+      {
+        "texto": "LÍNEAS PRINCIPALES"
+      },
+      {
+        "texto": "Filtración, Electricidad y Elementos de Transmisión"
+      },
+      {
+        "texto": "RODADOS & TRACCIÓN PESADA"
+      },
+      {
+        "texto": "Neumáticos para Tractores, Cosechadoras & Tolvas"
+      },
+      {
+        "texto": "Disponemos de neumáticos agrícolas y rodados para maquinaria de campo, tractores, cosechadoras y transporte."
+      },
+      {
+        "texto": "Cubiertas para tractores y cosechadoras."
+      },
+      {
+        "texto": "Neumáticos para tolvas y maquinaria agrícola."
+      },
+      {
+        "texto": "Consulte condiciones comerciales para asociados."
+      },
+      {
+        "texto": "Asesoramiento en mostrador en San Martín 1000."
+      },
+      {
+        "texto": "MOSTRADOR ESPECIALIZADO"
+      },
+      {
+        "texto": "Atención al Mecánico y al Productor"
+      },
+      {
+        "texto": "Acercate con el código o muestra del repuesto a nuestra sede central de Carhué o solicitá asesoramiento telefónico directo."
+      },
+      {
+        "texto": "Responsables de Mostrador"
+      },
+      {
+        "texto": "Héctor Pérez:"
+      },
+      {
+        "texto": "02923-15423214 ·"
+      },
+      {
+        "texto": "compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Ezequiel Pérez:"
+      },
+      {
+        "texto": "02923-15420232 ·"
+      },
+      {
+        "texto": "gestion.compras.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Líneas de Contacto"
+      },
+      {
+        "texto": "Central:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "Horarios Oficiales"
+      },
+      {
+        "texto": "Llamar a Repuestos"
+      },
+      {
+        "texto": "Consultar por Email"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "mailto:compras.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:gestion.compras.coopcarhue@gmail.com"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Repuestos Agrícolas & Filtros · Cooperativa de Carhué",
+        "descripcion": "50 años brindando servicio en repuestos. Filtros Deutz, Perkins, John Deere y alternativos para el agro, automotores y utilitarios, y baterías para vehículos pesados y livianos.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "autoservicio": {
+    "promos": [
+      {
+        "title": "Cuota Simple en 3 y 6 Cuotas",
+        "desc": "Comprá en el autoservicio con planes de 3 y 6 cuotas fijas con las principales tarjetas bancarias.",
+        "badge": "Financiación Oficial",
+        "icon": "check"
+      },
+      {
+        "title": "10% OFF Diario con App AL2",
+        "desc": "Pagando con la aplicación y tarjeta de La Segunda Seguros, obtenés un 10% de reintegro en tus compras diarias.",
+        "badge": "Beneficio Exclusivo",
+        "icon": "shield"
+      },
+      {
+        "title": "Panadería Propia Todos los Días",
+        "desc": "Elaboración propia y artesanal de pan caliente, facturas de manteca, pasteles y especialidades dulces.",
+        "badge": "Elaboración Diaria",
+        "icon": "check"
+      },
+      {
+        "title": "Descuento e Imputación en Cuenta Corriente",
+        "desc": "Los socios activos pueden debitar sus compras de supermercado directamente de su cuenta social.",
+        "badge": "Para Asociados",
+        "icon": "user"
+      }
+    ],
+    "categories": [
+      {
+        "name": "Panadería y Confitería Propia",
+        "desc": "Pan francés, miñones, facturas, tortas negras, pasteles y bizcochos horneados en el día."
+      },
+      {
+        "name": "Almacén y Comestibles",
+        "desc": "Arroz, fideos, aceites, harinas, conservas, aderezos y productos de primeras marcas nacionales."
+      },
+      {
+        "name": "Fiambrería y Lácteos",
+        "desc": "Fiambres de primera calidad, quesos regionales y productos seleccionados."
+      },
+      {
+        "name": "Frutas y Verduras Seleccionadas",
+        "desc": "Mercadería fresca ingresada diariamente con estricto control de calidad y maduración."
+      },
+      {
+        "name": "Bebidas y Bodega",
+        "desc": "Vinos de destacadas bodegas, espumantes, cervezas, gaseosas, aguas y jugos naturales."
+      },
+      {
+        "name": "Limpieza, Perfumería y Bazar",
+        "desc": "Artículos de higiene personal, limpieza institucional y menaje para el hogar."
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/autoservicio/cuota-simple-flyer.jpg",
+        "alt": "Programa Cuota Simple en 3 y 6 Cuotas en el Autoservicio de la Cooperativa"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg",
+        "alt": "Descuento del 10% diario con la aplicación AL2 La Segunda Seguros"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/autoservicio-gondolas-1.jpg",
+        "alt": "Pasillos y góndolas con surtido completo de comestibles"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/autoservicio-panaderia.jpg",
+        "alt": "Sector de panadería y confitería de elaboración propia artesanal"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/autoservicio-fiambreria.jpg",
+        "alt": "Sector de fiambrería y quesos seleccionados de la cuenca láctea regional"
+      },
+      {
+        "src": "/assets/secciones/autoservicio/autoservicio-vinos-almacen.jpg",
+        "alt": "Sector de vinos, bebidas y bodega del autoservicio"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Autoservicio & Panadería"
+      },
+      {
+        "texto": "Autoservicio & Panadería Propia"
+      },
+      {
+        "texto": "Pensando en el vecino y su familia: surtido completo de alimentos, carnicería, fiambres, productos de higiene, panadería de elaboración propia y beneficios comerciales para toda la comunidad."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "AHORRO Y FINANCIACIÓN"
+      },
+      {
+        "texto": "Beneficios Activos en el Autoservicio"
+      },
+      {
+        "texto": "Financiación Bancaria"
+      },
+      {
+        "texto": "Cuota Simple 3 y 6 Cuotas Fijas"
+      },
+      {
+        "texto": "Aprovechá la financiación en cuotas con las principales tarjetas de crédito bancarias para abastecer tu hogar y tu familia con la mayor comodidad."
+      },
+      {
+        "texto": "Convenio Exclusivo"
+      },
+      {
+        "texto": "10% de Ahorro Diario con AL2"
+      },
+      {
+        "texto": "Pagando tus compras con la billetera virtual y tarjeta prepaga de La Segunda Seguros, acumulás reintegros directos en tu cuenta todos los días."
+      },
+      {
+        "texto": "Condiciones comerciales adicionales vigentes"
+      },
+      {
+        "texto": "VARIEDAD Y CALIDAD"
+      },
+      {
+        "texto": "Sectores y Rubros de Comercialización"
+      },
+      {
+        "texto": "Trabajamos día a día para brindarle al socio y al cliente particular la mejor atención, precios competitivos y mercadería rigurosamente seleccionada."
+      },
+      {
+        "texto": "NUESTRAS INSTALACIONES"
+      },
+      {
+        "texto": "Recorrido por Nuestro Salón de Ventas"
+      },
+      {
+        "texto": "Góndolas amplias, elaboración propia a la vista y variedad de marcas seleccionadas para la mesa de las familias de Carhué."
+      },
+      {
+        "texto": "Góndolas de Comestibles"
+      },
+      {
+        "texto": "Surtido integral de almacén y primeras marcas."
+      },
+      {
+        "texto": "Panadería & Confitería"
+      },
+      {
+        "texto": "Horneado diario propio, facturas y especialidades."
+      },
+      {
+        "texto": "Fiambrería & Lácteos"
+      },
+      {
+        "texto": "Fiambres de primera calidad y quesos regionales."
+      },
+      {
+        "texto": "Bodega & Bebidas"
+      },
+      {
+        "texto": "Variedad de etiquetas de bodegas y bebidas frías."
+      },
+      {
+        "texto": "ATENCIÓN PERSONALIZADA"
+      },
+      {
+        "texto": "Hacé tu pedido o visitanos en el local"
+      },
+      {
+        "texto": "Contamos con línea telefónica e interno directo para recepción de pedidos, reservas de panadería y consultas de cuentas corrientes de asociados."
+      },
+      {
+        "texto": "Horarios Oficiales"
+      },
+      {
+        "texto": "Contacto Directo"
+      },
+      {
+        "texto": "Responsable:"
+      },
+      {
+        "texto": "Conmutador:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "Celular:"
+      },
+      {
+        "texto": "Llamar al Autoservicio"
+      },
+      {
+        "texto": "Pedidos WhatsApp (2923-693970)"
+      },
+      {
+        "texto": "Enviar Correo"
+      },
+      {
+        "texto": "Sede Central Carhué"
+      },
+      {
+        "texto": "San Martín N° 1000 esquina 25 de Mayo"
+      },
+      {
+        "texto": "(CP 6430) Carhué, Adolfo Alsina"
+      },
+      {
+        "texto": "Estacionamiento e ingreso accesible"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "https://wa.me/5492923693970?text=Hola,%20deseo%20realizar%20un%20pedido%20al%20Autoservicio"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Autoservicio & Panadería · Cooperativa de Carhué",
+        "descripcion": "Supermercado integral y panadería propia de la Cooperativa Agrícola Ganadera de Carhué. Promociones con Cuota Simple, reintegro AL2 La Segunda y compras en cuenta corriente.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "avalian": {
+    "pilares": [
+      {
+        "title": "Más de 45 Años Cuidando la Salud",
+        "desc": "Empresa de medicina prepaga comprometida con el bienestar y la salud, brindando cobertura médica de primer nivel en cada rincón del país.",
+        "icon": "heart"
+      },
+      {
+        "title": "Parte del Grupo Asociativo ACA",
+        "desc": "Integrada por la Asociación de Cooperativas Argentinas (ACA), el Grupo Asegurador La Segunda, Coovaeco Turismo y Fundación Nodos.",
+        "icon": "shield"
+      },
+      {
+        "title": "Valores Cooperativos",
+        "desc": "Nuestro origen cooperativo nos define: los asociados, antes que asociados, son personas que merecen un trato integral, dedicado, personal y de calidad.",
+        "icon": "check"
+      },
+      {
+        "title": "La Salud por Delante",
+        "desc": "Comprendemos que su salud está por delante de cualquier circunstancia. Protegerlos y acompañarlos siempre es nuestra razón de ser.",
+        "icon": "user"
+      },
+      {
+        "title": "Calidez y Eficiencia en el Servicio",
+        "desc": "El sentido de pertenencia y la convicción diaria de quienes forman parte de Avalian motivan la eficiencia de nuestro servicio y la calidez en la atención.",
+        "icon": "check"
+      },
+      {
+        "title": "Atención Personalizada en Nuestra Sede",
+        "desc": "Estamos evolucionando para estar más cerca: asesoramiento presencial y directo en San Martín Nº 1000, Carhué.",
+        "icon": "user"
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/avalian/avalian-cobertura.jpg",
+        "alt": "Cobertura médica integral y medicina prepaga Avalian en la Cooperativa de Carhué"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Avalian Salud"
+      },
+      {
+        "texto": "Avalian Cobertura Médica Prepaga"
+      },
+      {
+        "texto": "Acompañarte siempre y en todo momento: la tranquilidad de contar con una cobertura de salud integral respaldada por los valores del cooperativismo nacional."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y PROMOCIÓN VIGENTE"
+      },
+      {
+        "texto": "MEDICINA INTEGRAL SOLIDARIA"
+      },
+      {
+        "texto": "Tu salud y la de tu familia en las mejores manos"
+      },
+      {
+        "texto": "Nuestros valores cooperativos expresan nuestro propósito: los asociados son personas que merecen un trato integral, dedicado, cercano y de calidad."
+      },
+      {
+        "texto": "Asesorarme sobre Planes"
+      },
+      {
+        "texto": "BENEFICIOS DE COBERTURA"
+      },
+      {
+        "texto": "Por qué elegir Avalian en Carhué"
+      },
+      {
+        "texto": "SALUD Y BIENESTAR FAMILIAR"
+      },
+      {
+        "texto": "Cobertura Médica de Primer Nivel en Todo el País"
+      },
+      {
+        "texto": "Acompañarte siempre y en todo momento. Nuestro sentido de pertenencia y convicción diaria motivan la eficiencia del servicio y la calidez en la atención, evolucionando para estar más cerca y cuidarnos para lo que viene."
+      },
+      {
+        "texto": "Más de 45 años brindando cobertura médica en cada rincón del país."
+      },
+      {
+        "texto": "Respaldo de ACA, La Segunda, Coovaeco Turismo y Fundación Nodos."
+      },
+      {
+        "texto": "Trato integral, dedicado, personal y de calidad para cada asociado."
+      },
+      {
+        "texto": "Atención presencial en San Martín Nº 1000, Carhué (Int. 112)."
+      },
+      {
+        "texto": "AGENCIA OFICIAL EN SEDE COOPERATIVA"
+      },
+      {
+        "texto": "Oficina de Seguros & Avalian Salud"
+      },
+      {
+        "texto": "Acercate a nuestra oficina para cotizar un plan de salud a tu medida o gestionar autorizaciones de manera presencial."
+      },
+      {
+        "texto": "Asesores Oficiales"
+      },
+      {
+        "texto": "Carlos Enrique Sagasti:"
+      },
+      {
+        "texto": "cagla@lasegunda.com.ar"
+      },
+      {
+        "texto": "Gisela Bagnasco:"
+      },
+      {
+        "texto": "seguros-acasaludcoop@invertel.com.ar"
+      },
+      {
+        "texto": "Teléfonos & Dirección"
+      },
+      {
+        "texto": "Central:"
+      },
+      {
+        "texto": "Int."
+      },
+      {
+        "texto": "Celular:"
+      },
+      {
+        "texto": "San Martín Nº 1000, Carhué"
+      },
+      {
+        "texto": "Horarios de Atención"
+      },
+      {
+        "texto": "Llamar a Asesoría Avalian"
+      },
+      {
+        "texto": "Consultar por Correo"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:0292315431031"
+      },
+      {
+        "destino": "mailto:cagla@lasegunda.com.ar"
+      },
+      {
+        "destino": "mailto:seguros-acasaludcoop@invertel.com.ar"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Avalian Medicina Prepaga · Cooperativa de Carhué",
+        "descripcion": "Cobertura médica de primer nivel con Avalian y el Grupo Asociativo ACA. Planes de salud individuales, familiares y corporativos en Carhué y la región.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "administracion": {
+    "areas": [
+      {
+        "title": "Gerencia General & Subgerencia",
+        "contact": "Cra. Mariana Pronsati · Cr. Mauro Schmidt",
+        "desc": "Coordinación estratégica de todas las secciones comerciales, relación institucional con A.C.A., Coninagro y ejecución de directivas del Consejo de Administración.",
+        "internal": "Int. 106 y 105",
+        "email": "gerencia.coopcarhue@gmail.com"
+      },
+      {
+        "title": "Finanzas & Tesorería",
+        "contact": "Nestor Schiel",
+        "desc": "Administración de flujos de fondos, financiamiento para campañas agrícolas, negociación de valores, plazos de pago y operaciones cambiarias.",
+        "internal": "Int. 103",
+        "email": "finanzas.coopcarhue@gmail.com"
+      },
+      {
+        "title": "Cuentas Corrientes & Liquidaciones",
+        "contact": "Rosana Fino",
+        "desc": "Emisión de resúmenes de cuenta, control de imputación de compras de insumos, cobro de liquidaciones de cereales y hacienda, y certificados de retención.",
+        "internal": "Int. 111",
+        "email": "cuentascorrientes.coopcarhue@gmail.com"
+      },
+      {
+        "title": "Contaduría General",
+        "contact": "Cr. Rudy Benjamin",
+        "desc": "Supervisión contable, elaboración de balances periódicos, auditorías externas y cumplimiento de normativas de INAES, AFIP y ARBA.",
+        "internal": "Sede Central",
+        "email": "contador.coopcarhue@gmail.com"
+      },
+      {
+        "title": "Caja & Atención a Proveedores",
+        "contact": "Carlos Rodríguez · Carolina Prost",
+        "desc": "Recepción de cobranzas, pagos a proveedores comerciales, emisión de cheques, transferencias bancarias y atención al público en ventanilla.",
+        "internal": "Int. 101",
+        "email": "proveedores.coopcarhue@gmail.com"
+      },
+      {
+        "title": "Gestión de Personas & Búsquedas Laborales",
+        "contact": "Departamento de Recursos Humanos",
+        "desc": "Recepción de antecedentes laborales y currículums para incorporar talentos locales a las diferentes plantas, áreas técnicas y sucursales de la entidad.",
+        "internal": "Mesa de Entradas",
+        "email": "busquedasrrhh.coopcarhue@gmail.com"
+      }
+    ],
+    "serviciosSocio": [
+      {
+        "title": "BOT GENO en WhatsApp (2923-560414)",
+        "desc": "Consultá tu estado de cuenta, comprobantes y vencimientos las 24 hs directamente desde tu teléfono celular."
+      },
+      {
+        "title": "Adhesión al Resumen Digital",
+        "desc": "Recibí tus resúmenes mensuales y facturas electrónicas de forma inmediata en tu casilla de correo electrónico."
+      },
+      {
+        "title": "Cobro de Servicios Provincia NET",
+        "desc": "Pagá tus impuestos provinciales, tasas municipales, servicios públicos y tarjetas en nuestra caja central."
+      },
+      {
+        "title": "Cobro de Facturas CLERYSA",
+        "desc": "Boca de pago habilitada para abonar tus servicios cooperativos de electricidad y telefonía de Carhué."
+      }
+    ],
+    "imagenes": [
+      {
+        "src": "/assets/secciones/administracion/provincia-net.png",
+        "alt": "Logo oficial de Provincia NET Pagos en la Cooperativa de Carhué"
+      },
+      {
+        "src": "/assets/secciones/administracion/clerysa-pagos.png",
+        "alt": "Logo oficial de CLERYSA Cooperativa de Electricidad y Servicios Anexos"
+      },
+      {
+        "src": "/assets/secciones/administracion/geno-whatsapp-flyer.jpg",
+        "alt": "BOT GENO: Asistente virtual por WhatsApp para socios de la Cooperativa"
+      },
+      {
+        "src": "/assets/secciones/administracion/resumen-digital.jpg",
+        "alt": "Adherite al Resumen Digital por correo electrónico"
+      },
+      {
+        "src": "/assets/secciones/administracion/cartas-de-porte.jpg",
+        "alt": "Confección y asesoramiento en Cartas de Porte Electrónicas ante AFIP"
+      },
+      {
+        "src": "/assets/secciones/administracion/base-datos-actualizacion.jpg",
+        "alt": "Campaña de actualización de datos de socios y productores"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Administración Central"
+      },
+      {
+        "texto": "Administración Central & Atención al Socio"
+      },
+      {
+        "texto": "El sostén operativo y financiero de la entidad: coordinación contable, control documental, distribución equitativa de recursos y servicio personalizado para los asociados."
+      },
+      {
+        "texto": "Aviso de la Sección"
+      },
+      {
+        "texto": "FOLLETO Y COMUNICADO VIGENTE"
+      },
+      {
+        "texto": "RÉGIMEN HORARIO VIGENTE"
+      },
+      {
+        "texto": "Para mayor comodidad del productor en sus viajes al pueblo, la sede central atiende en horario corrido durante la semana."
+      },
+      {
+        "texto": "Conmutador"
+      },
+      {
+        "texto": "EQUIPO DE GESTIÓN"
+      },
+      {
+        "texto": "Departamentos y Responsables de Área"
+      },
+      {
+        "texto": "FACILIDADES Y TRÁMITES"
+      },
+      {
+        "texto": "Servicios Administrativos para Socios y Vecinos"
+      },
+      {
+        "texto": "Acercate a la sede de San Martín 1000 para abonar tus servicios comunitarios o activar tus herramientas digitales de consulta de cuenta."
+      },
+      {
+        "texto": "Boca de Cobro Provincia NET Pagos"
+      },
+      {
+        "texto": "Pagá tus impuestos provinciales (ARBA), tasas municipales de Adolfo Alsina, facturas de servicios y tarjetas con débito o efectivo."
+      },
+      {
+        "texto": "Cobro de Facturas CLERYSA"
+      },
+      {
+        "texto": "Ventanilla habilitada para abonar tus servicios cooperativos de electricidad urbana/rural y telecomunicaciones de Carhué."
+      },
+      {
+        "texto": "BOT GENO en WhatsApp"
+      },
+      {
+        "texto": "Consultá comprobantes, saldo de cuenta corriente y cereales al instante por WhatsApp al 2923-560414."
+      },
+      {
+        "texto": "Resumen Digital por Email"
+      },
+      {
+        "texto": "Recibí tus liquidaciones, facturas y estados de cuenta en formato digital para mayor agilidad y sustentabilidad."
+      },
+      {
+        "texto": "Cartas de Porte Electrónicas"
+      },
+      {
+        "texto": "Mesa de ayuda para la emisión del CTG de AFIP, verificación de cupos y traslados seguros de cereal a planta."
+      },
+      {
+        "texto": "Actualización de Datos"
+      },
+      {
+        "texto": "Mantené al día tu teléfono, CUIT y correo para no perder avisos comerciales ni convocatorias a asamblea."
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Administración Central & Gestión Societaria · Cooperativa de Carhué",
+        "descripcion": "Sede administrativa de la Cooperativa de Carhué: Gerencia, Finanzas, Cuentas Corrientes, Caja, Resumen Digital y convenios Provincia NET y CLERYSA.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "cereales": {
+    "imagenes": [
+      {
+        "src": "/assets/logos/bolsa-cereales-bahia-blanca.png",
+        "alt": "Bolsa de Cereales y Productos de Bahía Blanca"
+      },
+      {
+        "src": "/assets/secciones/silos/descarga-camion-planta.jpg",
+        "alt": "Descarga de camión en planta de silos de la Cooperativa de Carhué"
+      },
+      {
+        "src": "/assets/secciones/silos/extractoras-silobolsa.jpg",
+        "alt": "Servicio de extractoras de cereal en silobolsa"
+      },
+      {
+        "src": "/assets/secciones/silos/reciclado-silobolsas.jpg",
+        "alt": "Programa de reciclado de silobolsas y sustentabilidad"
+      },
+      {
+        "src": "/assets/secciones/silos/canje-cereal-f1.jpg",
+        "alt": "Promoción Gran Premio de F1 en Brasil con Plan Canje Cereal y Semillas ACA"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Cereales & Acopio"
+      },
+      {
+        "texto": "Pizarra de Cereales & Servicios de Acopio"
+      },
+      {
+        "texto": "Precios de referencia para el productor agropecuario, entrega disponible y logística hacia el puerto de Bahía Blanca."
+      },
+      {
+        "texto": "Cámara Arbitral"
+      },
+      {
+        "texto": "Precios de Referencia"
+      },
+      {
+        "texto": "PIZARRA OFICIAL DE CÁMARA"
+      },
+      {
+        "texto": "Bahía Blanca · Precio de Cámara ("
+      },
+      {
+        "texto": "Fuente: Bolsa de Cereales de Bahía Blanca"
+      },
+      {
+        "texto": "Dato anterior: verificá la fecha antes de operar."
+      },
+      {
+        "texto": "Filtros"
+      },
+      {
+        "texto": "Activos"
+      },
+      {
+        "texto": "Mostrando"
+      },
+      {
+        "texto": "de"
+      },
+      {
+        "texto": "Limpiar"
+      },
+      {
+        "texto": "Mostrar filtros"
+      },
+      {
+        "texto": "Ocultar filtros"
+      },
+      {
+        "texto": "Cereal / Grano"
+      },
+      {
+        "texto": "Puerto / Plaza"
+      },
+      {
+        "texto": "Moneda"
+      },
+      {
+        "texto": "Condición Comercial"
+      },
+      {
+        "texto": "Mercado Disponible (Pizarra Cámara)"
+      },
+      {
+        "texto": "Valores actualizados para entrega inmediata y fijaciones comerciales."
+      },
+      {
+        "texto": "Filtrado:"
+      },
+      {
+        "texto": "Precios de referencia:"
+      },
+      {
+        "texto": "valores cargados por la Cooperativa. Consultá la fecha y fuente antes de operar."
+      },
+      {
+        "texto": "Sincronización automatizada tras el cierre de rueda diaria"
+      },
+      {
+        "texto": "Pizarra de cotizaciones de cereales y granos en el mercado disponible"
+      },
+      {
+        "texto": "Cereal / Grano"
+      },
+      {
+        "texto": "Destino & Fuente"
+      },
+      {
+        "texto": "Condición"
+      },
+      {
+        "texto": "Precio Pizarra"
+      },
+      {
+        "texto": "Variación"
+      },
+      {
+        "texto": "No hay cotizaciones verificadas para los filtros seleccionados. Consultá a la sección Cereales."
+      },
+      {
+        "texto": "Ver todas"
+      },
+      {
+        "texto": "Mercado a Término & Contratos Futuros"
+      },
+      {
+        "texto": "Herramientas de cobertura para asegurar margen en la próxima cosecha."
+      },
+      {
+        "texto": "por tonelada"
+      },
+      {
+        "texto": "INFRAESTRUCTURA & SERVICIOS DE ACOPIO"
+      },
+      {
+        "texto": "Planta de Silos · 70.000 Toneladas de Capacidad"
+      },
+      {
+        "texto": "Cuatro plantas operativas con desvío férreo en"
+      },
+      {
+        "texto": "Carhué, Erize, Arroyo Venado y Tres Lagunas"
+      },
+      {
+        "texto": ", equipadas para acondicionar y conservar cereales y oleaginosas cuidando el medio ambiente."
+      },
+      {
+        "texto": "Planta Central Carhué"
+      },
+      {
+        "texto": "Volquete y calador hidráulico, secadora de granos, zaranda, sistema de aireación, control de temperatura, secado, zarandeo y mezcla."
+      },
+      {
+        "texto": "Estaciones de Recibo"
+      },
+      {
+        "texto": "Plantas en Arroyo Venado, Erize y Tres Lagunas con servicio de zarandeo y mezcla, todas con desvío férreo propio."
+      },
+      {
+        "texto": "Transporte & Extractoras"
+      },
+      {
+        "texto": "Transporte de campo a estación con camiones propios y dos extractoras de cereal a disposición del productor con personal de la Cooperativa."
+      },
+      {
+        "texto": "Cuidado del Cereal en Campo"
+      },
+      {
+        "texto": "Personal capacitado cala, revisa y controla insectos en las instalaciones del productor para preservar la calidad comercial del grano."
+      },
+      {
+        "texto": "Recepción y Calado Hidráulico"
+      },
+      {
+        "texto": "Agilidad en balanza y descarga en planta central."
+      },
+      {
+        "texto": "Extractoras de Cereal"
+      },
+      {
+        "texto": "Dos equipos disponibles con acompañamiento de nuestro personal."
+      },
+      {
+        "texto": "Sustentabilidad & Reciclado"
+      },
+      {
+        "texto": "Recupero y reciclado responsable de silobolsas en desuso."
+      },
+      {
+        "texto": "Contacto Sección Cereales (San Martín 1000)"
+      },
+      {
+        "texto": "Pablo Detzel:"
+      },
+      {
+        "texto": "acopio.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "· Cel: 02923-568743"
+      },
+      {
+        "texto": "Edgardo Losa:"
+      },
+      {
+        "texto": "losa.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "Daniel Gomez:"
+      },
+      {
+        "texto": "cereales.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "· (02936) 430480 Int. 109 · Cel: 02923-15560971"
+      },
+      {
+        "texto": "Valeria Guillot:"
+      },
+      {
+        "texto": "(02936) 430480 Int. 109"
+      },
+      {
+        "texto": "Planta de Silos & Camiones (27 de Marzo Nº 742)"
+      },
+      {
+        "texto": "Pablo Detzel:"
+      },
+      {
+        "texto": "acopio.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "· Cel: 02923-15568743"
+      },
+      {
+        "texto": "Jorge Paladino (Camiones):"
+      },
+      {
+        "texto": "camiones.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "· Cel: 02923-15423080"
+      },
+      {
+        "texto": "Guillermo Sequeira (Planta):"
+      },
+      {
+        "texto": "planta.silos.coopcarhue@gmail.com"
+      },
+      {
+        "texto": "· Tel: (02936) 432673 · Cel: 02923-15461787"
+      },
+      {
+        "texto": "CAMPAÑA ESPECIAL ACA & COOPERATIVA CARHUÉ"
+      },
+      {
+        "texto": "Un viaje que comienza en tu campo: Gran Premio de F1 en Brasil"
+      },
+      {
+        "texto": "Participá del sorteo adquiriendo tus semillas fiscalizadas de maíz, trigo y girasol ACA (Fresno, ACA 471 VT3 PRO, ACA 203 CLDM) abonando con Plan Canje Cereal."
+      },
+      {
+        "texto": "Consultar en Insumos (2923-567988)"
+      },
+      {
+        "texto": "GUÍA PARA EL ASOCIADO"
+      },
+      {
+        "texto": "Preguntas Frecuentes sobre la Entrega de Granos"
+      },
+      {
+        "texto": "Las plantas de Carhué, Erize, Arroyo Venado y Tres Lagunas reciben granos bajo los estándares de la Cámara Arbitral de Cereales de Bahía Blanca. Para trigo el estándar es 14% de humedad, maíz 14.5% y soja 13.5%. Los camiones que ingresen con humedad superior son derivados automáticamente a la secadora continua de alto rendimiento para su acondicionamiento."
+      },
+      {
+        "texto": "Nuestra Mesa de Granos coordina turnos directos hacia los puertos de Bahía Blanca y Necochea. El asociado puede solicitar los cupos de carga en chacra llamando al (02936) 430480 (Int. 109) o comunicándose directamente con la administración de granos."
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "https://www.bcp.org.ar/"
+      },
+      {
+        "destino": "/cereales"
+      },
+      {
+        "destino": "/cereales"
+      },
+      {
+        "destino": "mailto:acopio.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:losa.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:cereales.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:acopio.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:camiones.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "mailto:planta.silos.coopcarhue@gmail.com"
+      },
+      {
+        "destino": "https://wa.me/5492923567988?text=Hola,%20deseo%20consultar%20por%20la%20promocion%20de%20semillas%20F1"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Pizarra de Cereales Hoy · Precios Bahía Blanca · Cooperativa Adolfo Alsina",
+        "descripcion": "Pizarra diaria de cereales y cotizaciones para Bahía Blanca. Entrega disponible, futuros y logística portuaria desde Carhué.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "hacienda": {
+    "imagenes": [
+      {
+        "src": "/assets/secciones/hacienda/remate-corrales-01.png",
+        "alt": "Corrales de concentración y clasificación en el Predio Ferial Carhué"
+      },
+      {
+        "src": "/assets/secciones/hacienda/remate-tribuna-03.png",
+        "alt": "Tribuna techada de compradores y remitentes en remate feria presencial"
+      },
+      {
+        "src": "/assets/secciones/hacienda/remate-pista-04.png",
+        "alt": "Pista central de subastas y martillo en plena actividad en Carhué"
+      },
+      {
+        "src": "/assets/logos/mercado-agroganadero-liniers.png",
+        "alt": "Logo del Mercado Agroganadero MAG Cañuelas"
+      },
+      {
+        "src": "/assets/logos/meganar-pantalla.png",
+        "alt": "Logo de Meganar Remates por Pantalla"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Hacienda & Remates"
+      },
+      {
+        "texto": "Sección Hacienda & Remates Feria"
+      },
+      {
+        "texto": "Remates físicos y por pantalla en el Predio Ferial Carhué. Consignaciones directas a faena, invernada y cría con respaldo financiero cooperativo y transparencia comercial."
+      },
+      {
+        "texto": "CALENDARIO OFICIAL"
+      },
+      {
+        "texto": "Próximas Subastas Anunciadas"
+      },
+      {
+        "texto": "Fechas fijadas en las instalaciones del Predio Ferial Carhué."
+      },
+      {
+        "texto": "Consignar para el Próximo Remate"
+      },
+      {
+        "texto": "Fecha & Horario:"
+      },
+      {
+        "texto": "Cabezas estimadas:"
+      },
+      {
+        "texto": "Martillo:"
+      },
+      {
+        "texto": "Condiciones de Remate"
+      },
+      {
+        "texto": "Ver Flyer Oficial"
+      },
+      {
+        "texto": "Catálogo PDF"
+      },
+      {
+        "texto": "Inscribir Lotes"
+      },
+      {
+        "texto": "Fecha y Ubicación de Entrada"
+      },
+      {
+        "texto": "Consultas e Inscripción de Lotes:"
+      },
+      {
+        "texto": "Med. Vet. Fernando López · Cel:"
+      },
+      {
+        "texto": "02923-15506230"
+      },
+      {
+        "texto": "· Conmutador:"
+      },
+      {
+        "texto": "(02936) 430480"
+      },
+      {
+        "texto": "No hay remates activos programados en este momento. Consultá con la sección Hacienda para próximas fechas y operaciones directas."
+      },
+      {
+        "texto": "Med. Vet. Fernando López · 02923-15506230"
+      },
+      {
+        "texto": "Central: (02936) 430480"
+      },
+      {
+        "texto": "CONSIGNACIÓN DIRECTA & REMATE FERIA"
+      },
+      {
+        "texto": "Inscribir Hacienda para Próximas Subastas"
+      },
+      {
+        "texto": "Anotá tus tropas con anticipación para que nuestro equipo de Hacienda se comunique y coordine la participación en el remate."
+      },
+      {
+        "texto": "No completar este campo:"
+      },
+      {
+        "texto": "Seleccionar Remate *"
+      },
+      {
+        "texto": "Remate seleccionado:"
+      },
+      {
+        "texto": "Productor / Establecimiento *"
+      },
+      {
+        "texto": "Teléfono de Contacto *"
+      },
+      {
+        "texto": "Categoría Ganadera"
+      },
+      {
+        "texto": "Terneros / Terneras Invernada"
+      },
+      {
+        "texto": "Novillitos / Vaquillonas"
+      },
+      {
+        "texto": "Vacas Invernada / Gordas"
+      },
+      {
+        "texto": "Gordo a Faena"
+      },
+      {
+        "texto": "Vientres Preñados / Reproductores"
+      },
+      {
+        "texto": "Porcinos"
+      },
+      {
+        "texto": "Cantidad Estimada de Cabezas *"
+      },
+      {
+        "texto": "Registrar Intención de Consignación"
+      },
+      {
+        "texto": "CANALES DE COMERCIALIZACIÓN"
+      },
+      {
+        "texto": "Diversas Alternativas para Comercializar su Hacienda"
+      },
+      {
+        "texto": "Nuestra misión es buscar permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda, tanto bovinos como porcinos. Nuestro compromiso es contribuir a la transparencia, seguridad y puntualidad en cada negocio, con seriedad, idoneidad y una esmerada atención personalizada."
+      },
+      {
+        "texto": "Remates Feria con Ganadera Salliqueló"
+      },
+      {
+        "texto": "Subastas presenciales mensuales en las instalaciones del Predio Ferial Carhué en conjunto con Ganadera Salliqueló S.A., con importante concurrencia de compradores de toda la provincia."
+      },
+      {
+        "texto": "Ventas Directas a Frigorífico"
+      },
+      {
+        "texto": "Colocación directa para faena en plantas de consumo interno y exportación, tanto al pie como al rendimiento en gancho con pesaje oficial."
+      },
+      {
+        "texto": "Remisiones a Cañuelas / ACA"
+      },
+      {
+        "texto": "Envío de tropas al Mercado Agroganadero (MAG) a través de nuestra entidad madre, la Asociación de Cooperativas Argentinas (A.C.A.)."
+      },
+      {
+        "texto": "Remates por Pantalla MEGANAR"
+      },
+      {
+        "texto": "Subastas mensuales televisadas y transmitidas por internet a todo el país para lotes de invernada y cría filmados en campo."
+      },
+      {
+        "texto": "Comercialización Directa de Invernada y Cría"
+      },
+      {
+        "texto": "Operaciones directas entre productores para hacienda de invernada y cría, con asesoramiento personalizado en cada etapa del negocio."
+      },
+      {
+        "texto": "Remate Anual de Reproductores"
+      },
+      {
+        "texto": "Tradicional subasta anual de reproductores seleccionados para acompañar la genética y el crecimiento de los rodeos de la región."
+      },
+      {
+        "texto": "NUEVO SERVICIO TÉCNICO GANADERO"
+      },
+      {
+        "texto": "Asesoramiento Nutricional para Alimentación a Corral y Suplementación"
+      },
+      {
+        "texto": "Contamos con software avanzado para formular dietas bien equilibradas, realizar presupuestaciones y ganar máxima eficiencia en la conversión de kilos de carne."
+      },
+      {
+        "texto": "Responsable: Med. Vet. Fernando López · Cel: (02923) 15506230"
+      },
+      {
+        "texto": "Contactar a Veterinaria Ganadera"
+      },
+      {
+        "texto": "REGISTRO DE PRECIOS"
+      },
+      {
+        "texto": "Resultados de Remates Anteriores"
+      },
+      {
+        "texto": "Precios promedios y máximos obtenidos por categoría."
+      },
+      {
+        "texto": "Realizado el"
+      },
+      {
+        "texto": "Finalizado"
+      },
+      {
+        "texto": "Resultados y precios promedios del remate"
+      },
+      {
+        "texto": "Categoría"
+      },
+      {
+        "texto": "Cabezas"
+      },
+      {
+        "texto": "Precio Promedio ($/kg ó $/cab)"
+      },
+      {
+        "texto": "Precio Máximo"
+      },
+      {
+        "texto": "Ficha de resultados archivada en administración de hacienda."
+      },
+      {
+        "texto": "INFRAESTRUCTURA Y OPERATORIA"
+      },
+      {
+        "texto": "Predio Ferial Carhué: Corrales, Pistas y Manga"
+      },
+      {
+        "texto": "Instalaciones modelo diseñadas para garantizar el bienestar animal, pesaje público con balanza electrónica homologada y comodidad para compradores y remitentes."
+      },
+      {
+        "texto": "Corrales de Clasificación"
+      },
+      {
+        "texto": "Amplia capacidad de encierre con aguadas, sombras y mangas para loteo prolijo según destino e invernada."
+      },
+      {
+        "texto": "Tribuna Techada de Compradores"
+      },
+      {
+        "texto": "Comodidad para invernadores, operadores de frigoríficos y socios durante las extensas jornadas de subasta."
+      },
+      {
+        "texto": "Pista Central de Remates"
+      },
+      {
+        "texto": "Dinámica ágil de pasada de lotes con visualización clara de caravanas, marcas y pesaje en tiempo real."
+      },
+      {
+        "texto": "Mercado Agroganadero (MAG Cañuelas)"
+      },
+      {
+        "texto": "Consignación directa de tropas de gordos para faena al mercado concentrador de hacienda más importante del país."
+      },
+      {
+        "texto": "Meganar · Subastas por Pantalla & Streaming"
+      },
+      {
+        "texto": "Comercialización de invernada y cría filmada directamente en lote, conectando remitentes locales con compradores de todo el país."
+      },
+      {
+        "texto": "CONTACTO SECCIÓN HACIENDA"
+      },
+      {
+        "texto": "Med. Vet. Fernando López"
+      },
+      {
+        "texto": "San Martín 1000, Carhué · Conmutador: (02936) 430480 · Celular: 02923-15506230"
+      },
+      {
+        "texto": "Llamar 02923-15506230"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "#consignar-hacienda"
+      },
+      {
+        "destino": "#consignar-hacienda"
+      },
+      {
+        "destino": "tel:0292315506230"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "tel:0292315506230"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "tel:0292315506230"
+      },
+      {
+        "destino": "tel:0292315506230"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Remates Feria Ganaderos en Carhué · Calendario y Consignación · Cooperativa Adolfo Alsina",
+        "descripcion": "Calendario oficial de remates feria ganaderos en Carhué, consignación de hacienda gorda e invernada, órdenes de venta y subastas con garantía de cobro.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "mensajes": [
+      {
+        "recepcion": "Solicitud recibida correctamente.",
+        "faltantes": "Por favor complete todos los datos requeridos (Productor, Teléfono y Cabezas).",
+        "error": "Error en el envío. Por favor llame al conmutador.",
+        "opcional": "para \"{remate}\"",
+        "confirmacion": "¡Excelente {productor}! Registramos la intención de consignar {cabezas} cabezas de \"{categoria}\"{opcional}. El encargado de hacienda se comunicará al {telefono} para coordinar."
+      }
+    ]
+  },
+  "seguros": {
+    "imagenes": [
+      {
+        "src": "/assets/secciones/autoservicio/al2-beneficio-flyer.jpg",
+        "alt": "Beneficio AL2 La Segunda Seguros con reintegros en el Autoservicio"
+      },
+      {
+        "src": "/assets/secciones/seguros/la-segunda-agencia.jpg",
+        "alt": "Oficina de atención y agencia oficial de La Segunda Seguros en Carhué"
+      }
+    ],
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Seguros La Segunda"
+      },
+      {
+        "texto": "Seguros & Protección Integral para el Campo"
+      },
+      {
+        "texto": "Donde nuestros asociados confían sus bienes más preciados, con la solvencia del Grupo Asegurador La Segunda y las coberturas automotor de El Progreso Seguros S.A."
+      },
+      {
+        "texto": "Pago a Cosecha"
+      },
+      {
+        "texto": "Coberturas agrícolas y ganaderas junto a la más amplia gama de seguros del Grupo Asegurador La Segunda."
+      },
+      {
+        "texto": "Atención Personalizada"
+      },
+      {
+        "texto": "Asesoramiento directo en nuestra sede central de San Martín Nº 1000, Carhué (Interno 112)."
+      },
+      {
+        "texto": "La Segunda & El Progreso"
+      },
+      {
+        "texto": "Solvencia de La Segunda Seguros junto a la cobertura automotor de El Progreso Seguros S.A. (fundada en Pigüé en 1898)."
+      },
+      {
+        "texto": "APP AL2 · BENEFICIO EXCLUSIVO ASEGURADOS"
+      },
+      {
+        "texto": "Con AL2 disfrutá del 10% de reintegro en el Autoservicio"
+      },
+      {
+        "texto": "Todos los días en el Autoservicio de la Cooperativa de Carhué obtenés 10% OFF pagando con la tarjeta o QR de la app AL2 de La Segunda."
+      },
+      {
+        "texto": "Asesores oficiales: Carlos Enrique Sagasti · Gisela Bagnasco (Int. 112 / Cel: 02923-15431031)"
+      },
+      {
+        "texto": "Consultar en Agencia (Int. 112)"
+      },
+      {
+        "texto": "FUNDADO EN 1933"
+      },
+      {
+        "texto": "Grupo Asegurador La Segunda"
+      },
+      {
+        "texto": "Nos acompaña año tras año con gran eficiencia, responsabilidad y compromiso, abarcando el más amplio abanico de coberturas, desde las referidas a nuestra actividad agrícola ganadera hasta las más diversas del sector asegurador. Cuenta con 1.070 centros de atención distribuidos en 3.129 localidades y ampara a más de 1.500.000 asegurados."
+      },
+      {
+        "texto": "DESDE 1898 EN PIGÜÉ"
+      },
+      {
+        "texto": "El Progreso Seguros S.A."
+      },
+      {
+        "texto": "También contamos con El Progreso Seguros S.A., entidad de la localidad de Pigüé fundada en 1898, ofreciendo a nuestros asociados todas las coberturas disponibles en el ramo automotor."
+      },
+      {
+        "texto": "COBERTURAS DISPONIBLES"
+      },
+      {
+        "texto": "Líneas de Pólizas Especializadas"
+      },
+      {
+        "texto": "Ventajas destacadas:"
+      },
+      {
+        "texto": "Solicitar Cotización"
+      },
+      {
+        "texto": "COTIZADOR DIRECTO SIN JS"
+      },
+      {
+        "texto": "Solicitud de Cotización de Póliza"
+      },
+      {
+        "texto": "Completá tus datos y nuestro asesor en la agencia oficial de Carhué confeccionará la propuesta personalizada."
+      },
+      {
+        "texto": "¡Solicitud recibida con éxito!"
+      },
+      {
+        "texto": "Tu número de gestión asignado es"
+      },
+      {
+        "texto": ". Nuestro equipo de la sección Seguros revisará las condiciones y te contactará a la brevedad."
+      },
+      {
+        "texto": "Enviar otra consulta"
+      },
+      {
+        "texto": "Nombre y Apellido / Razón Social *"
+      },
+      {
+        "texto": "Teléfono / WhatsApp de Contacto *"
+      },
+      {
+        "texto": "Correo Electrónico (Opcional)"
+      },
+      {
+        "texto": "Ramo de Seguro *"
+      },
+      {
+        "texto": "Seleccione una cobertura..."
+      },
+      {
+        "texto": "Granizo & Cultivos Agrícolas (Fino / Grueso)"
+      },
+      {
+        "texto": "Multirriesgo Agrícola Integral"
+      },
+      {
+        "texto": "Maquinaria Agrícola, Tractores y Cosechadoras"
+      },
+      {
+        "texto": "Flota Automotor y Camiones de Carga"
+      },
+      {
+        "texto": "ART & Accidentes Personales Rurales"
+      },
+      {
+        "texto": "Hogar, Silos e Instalaciones Rurales"
+      },
+      {
+        "texto": "Detalles del Requerimiento (Hectáreas, Ubicación de lotes, Modelos)"
+      },
+      {
+        "texto": "Solicitar Asesoramiento"
+      },
+      {
+        "texto": "RESPALDO Y ATENCIÓN PERSONALIZADA"
+      },
+      {
+        "texto": "Sección Seguros en San Martín Nº 1000"
+      },
+      {
+        "texto": "Atención directa en nuestra sede central para asesoramiento en coberturas agrícola ganaderas, automotor y generales, con el respaldo de Grupo Asegurador La Segunda y El Progreso Seguros S.A."
+      },
+      {
+        "texto": "Carlos Enrique Sagasti"
+      },
+      {
+        "texto": "cagla@lasegunda.com.ar"
+      },
+      {
+        "texto": "Gisela Bagnasco"
+      },
+      {
+        "texto": "seguros-acasaludcoop@invertel.com.ar"
+      },
+      {
+        "texto": "Teléfono: (02936) 430480 · Int. 112"
+      },
+      {
+        "texto": "Celular: 02923-15431031"
+      },
+      {
+        "texto": "¿Querés cotizar tu póliza o consultar coberturas?"
+      },
+      {
+        "texto": "Comunicate directamente con la sección seguros en nuestra sede central San Martín Nº 1000, Carhué, al Interno 112 o al celular 02923-15431031."
+      },
+      {
+        "texto": "Llamar: (02936) 430480"
+      },
+      {
+        "texto": "Ver Canales de Contacto"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "tel:0292315431031"
+      },
+      {
+        "destino": "#formulario-cotizacion"
+      },
+      {
+        "destino": "/seguros"
+      },
+      {
+        "destino": "mailto:cagla@lasegunda.com.ar"
+      },
+      {
+        "destino": "mailto:seguros-acasaludcoop@invertel.com.ar"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "/contacto"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Seguros La Segunda & El Progreso en Carhué · Cooperativa de Carhué",
+        "descripcion": "Sección Seguros de la Cooperativa de Carhué. Coberturas agrícola ganaderas y generales junto a Grupo Asegurador La Segunda y ramo automotor con El Progreso Seguros S.A.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "mensajes": [
+      {
+        "faltantes": "Por favor complete su nombre, teléfono y el tipo de seguro requerido.",
+        "error": "No se pudo registrar la solicitud. Revisá los datos o comunicate al (02936) 430480.",
+        "confirmacion": "¡Solicitud recibida con éxito!",
+        "referencia": "Tu número de gestión asignado es",
+        "seguimiento": ". Nuestro equipo de la sección Seguros revisará las condiciones y te contactará a la brevedad.",
+        "otraConsulta": "Enviar otra consulta"
+      }
+    ]
+  },
+  "insumos": {
+    "textos": [
+      {
+        "texto": "Inicio"
+      },
+      {
+        "texto": "Secciones"
+      },
+      {
+        "texto": "Insumos Agropecuarios"
+      },
+      {
+        "texto": "Insumos Agrícolas, Semillas & Combustibles"
+      },
+      {
+        "texto": "Soluciones integrales para cada etapa productiva del cultivo y la ganadería. Asesoramiento agronómico a campo, marcas líderes y convenios de canje cereal."
+      },
+      {
+        "texto": "BENEFICIO EXCLUSIVO ASOCIADOS"
+      },
+      {
+        "texto": "Comprá tus insumos con Plan Canje Cereal"
+      },
+      {
+        "texto": "Financiá tus semillas, fertilizantes y agroquímicos mediante Plan Canje Cereal con asesoramiento técnico personalizado de nuestro equipo de agronomía."
+      },
+      {
+        "texto": "Cotizar Insumos"
+      },
+      {
+        "texto": "SECCIÓN AGRONOMÍA"
+      },
+      {
+        "texto": "Paleta Completa de Insumos para el Productor"
+      },
+      {
+        "texto": "Mediante una atención personalizada, ponemos al alcance insumos e información de las últimas tecnologías aplicadas a la producción de la zona. Gracias a nuestro vínculo comercial con laboratorios de agroquímicos, semilleros y distribuidores de fertilizantes, ofrecemos soluciones acordes a las necesidades de nuestra área de influencia."
+      },
+      {
+        "texto": "Agroquímicos"
+      },
+      {
+        "texto": "Amplio stock de toda la línea de glifosatos y herbicidas para el control de malezas latifoliadas tanto en barbechos como en cultivos de gramíneas de invierno y verano."
+      },
+      {
+        "texto": "Fertilizantes"
+      },
+      {
+        "texto": "Toda la línea de fertilizantes fosforados, nitrogenados y mezclas físicas y químicas para responder a la demanda en siembra directa y alcanzar los rendimientos potenciales de la zona, con servicio de distribución al campo."
+      },
+      {
+        "texto": "Semillas y Semillero Propio"
+      },
+      {
+        "texto": "Semilla de primera multiplicación en trigo producida por nuestro semillero. Además disponemos de cebada, verdeos de invierno, pasturas consociadas y cultivos de verano (girasol, sorgos graníferos y forrajeros) de marcas líderes."
+      },
+      {
+        "texto": "Buscar"
+      },
+      {
+        "texto": "Borrar filtro"
+      },
+      {
+        "texto": "Rubros:"
+      },
+      {
+        "texto": "Catálogo Disponible ("
+      },
+      {
+        "texto": "Líneas oficiales y convenios con garantía de origen."
+      },
+      {
+        "texto": "Destacado"
+      },
+      {
+        "texto": "Ficha Técnica"
+      },
+      {
+        "texto": "Consultar"
+      },
+      {
+        "texto": "Descripción del Insumo"
+      },
+      {
+        "texto": "Rubro Técnico:"
+      },
+      {
+        "texto": "Responsable Técnico:"
+      },
+      {
+        "texto": "Condiciones de Adquisición:"
+      },
+      {
+        "texto": "Disponible con pago contado, cuenta corriente o Plan Canje Cereal con bonificación impositiva."
+      },
+      {
+        "texto": "Llamar al Conmutador: (02936) 430480"
+      },
+      {
+        "texto": "No se encontraron insumos bajo los criterios seleccionados."
+      },
+      {
+        "texto": "Ver catálogo completo"
+      },
+      {
+        "texto": "CAPACIDAD Y PRESENCIA EN LOTE"
+      },
+      {
+        "texto": "Nuestros Depósitos & Acompañamiento Técnico a Campo"
+      },
+      {
+        "texto": "Infraestructura de almacenamiento para semillas, fertilizantes y agroquímicos, logística de entrega al campo y acompañamiento agronómico en cada campaña."
+      },
+      {
+        "texto": "ATENCIÓN PERSONALIZADA A CAMPO"
+      },
+      {
+        "texto": "Solicitar Cotización de Insumos o Combustible"
+      },
+      {
+        "texto": "Completá este formulario y el equipo de ingenieros agrónomos de la Cooperativa te enviará una propuesta técnica con opciones de financiamiento y canje cereal."
+      },
+      {
+        "texto": "No completar este campo:"
+      },
+      {
+        "texto": "Nombre y Apellido / Razón Social *"
+      },
+      {
+        "texto": "Teléfono de Contacto (con código de área) *"
+      },
+      {
+        "texto": "Línea o Insumo Requerido"
+      },
+      {
+        "texto": "Semillas de Siembra (Maíz, Soja, Girasol, Trigo)"
+      },
+      {
+        "texto": "Fertilizantes (Urea, MAP, DAP)"
+      },
+      {
+        "texto": "Fitosanitarios & Coadyuvantes"
+      },
+      {
+        "texto": "Combustibles PUMA Energy (Gasoil Agro a Chacra)"
+      },
+      {
+        "texto": "Nutrición Animal, Balanceados y Sales"
+      },
+      {
+        "texto": "Superficie Estimada (Hectáreas)"
+      },
+      {
+        "texto": "Enviar Solicitud al Equipo"
+      },
+      {
+        "texto": "EQUIPO TÉCNICO DE AGRONOMÍA · SAN MARTÍN 1000"
+      },
+      {
+        "texto": "Contacto Directo Sección Insumos"
+      },
+      {
+        "texto": "Comunicate directamente con nuestros ingenieros agrónomos o a través del conmutador central (02936) 430480."
+      },
+      {
+        "texto": "Cel:"
+      }
+    ],
+    "enlaces": [
+      {
+        "destino": "/"
+      },
+      {
+        "destino": "#solicitar-cotizacion"
+      },
+      {
+        "destino": "#solicitar-cotizacion"
+      },
+      {
+        "destino": "tel:02936430480"
+      },
+      {
+        "destino": "/insumos"
+      }
+    ],
+    "metadatos": [
+      {
+        "titulo": "Insumos Agrícolas, Semillas y Fertilizantes · Cooperativa Carhué",
+        "descripcion": "Agroquímicos, fertilizantes fosforados y nitrogenados con distribución al campo, y semillas de trigo de primera multiplicación de semillero propio en Carhué.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "mensajes": [
+      {
+        "recepcion": "Consulta recibida correctamente.",
+        "faltantes": "Por favor complete los campos obligatorios (Nombre y Teléfono).",
+        "error": "Ocurrió un error al procesar la solicitud. Por favor comuníquese al conmutador.",
+        "opcional": "para {hectareas} hectáreas",
+        "confirmacion": "¡Gracias {nombre}! Su solicitud por \"{insumo}\"{opcional} fue recibida. Un asesor técnico de la Cooperativa se contactará a la brevedad al {telefono}."
+      }
+    ]
+  },
+  "contacto": {
+    "metadatos": [
+      {
+        "titulo": "Contacto & Teléfonos de Guardia · Cooperativa de Carhué · Adolfo Alsina",
+        "descripcion": "Teléfonos directos, direcciones de las 4 plantas de silos, WhatsApp de guardia y horarios de atención de la Cooperativa Agrícola Ganadera de Carhué.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ],
+    "mensajes": [
+      {
+        "recepcion": "Mensaje recibido correctamente.",
+        "faltantes": "Por favor complete su nombre, teléfono y mensaje.",
+        "error": "Ocurrió un error al enviar el mensaje. Por favor intente telefónicamente.",
+        "opcional": "o al correo {email}",
+        "confirmacion": "¡Gracias {nombre}! Su mensaje destinado a \"{area}\" ha sido registrado. Nos comunicaremos al {telefono}{opcional} a la brevedad."
+      }
+    ]
+  },
+  "inicio": {
+    "metadatos": [
+      {
+        "titulo": "Cooperativa Agrícola Ganadera de Carhué · Pizarra, Hacienda y Servicios Agropecuarios",
+        "descripcion": "Portal oficial de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué. Pizarra de cereales, remates feria ganaderos, insumos agrícolas y seguros La Segunda.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "institucional": {
+    "metadatos": [
+      {
+        "titulo": "Institucional · Cooperativa Agrícola Ganadera de Carhué",
+        "descripcion": "Historia, Consejo de Administración, Juventud Agraria, Grupo de Damas y valores del cooperativismo agropecuario en Carhué.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  },
+  "noticias": {
+    "metadatos": [
+      {
+        "titulo": "Noticias & Comunicados · Cooperativa de Carhué",
+        "descripcion": "Novedades institucionales, avisos a los asociados, información de remates y actividades de la Cooperativa Agrícola Ganadera de Carhué.",
+        "src": "/assets/brand/logo-coop-color.png"
+      }
+    ]
+  }
+}

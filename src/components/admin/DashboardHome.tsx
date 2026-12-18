@@ -115,7 +115,7 @@ export default function DashboardHome() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <a
-              href="/admin/cereales"
+              href="/backoffice/cereales"
               className="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg transition-all shadow-xs inline-flex items-center gap-2"
             >
               <Zap className="w-3.5 h-3.5 text-brand-deep" />
@@ -156,7 +156,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/admin/cereales"
+            href="/backoffice/cereales"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Gestionar Pizarra</span>
@@ -183,7 +183,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/admin/remates"
+            href="/backoffice/remates"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Gestionar Remates</span>
@@ -210,7 +210,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/admin/noticias"
+            href="/backoffice/noticias"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Gestionar Prensa</span>
@@ -237,7 +237,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/admin/insumos"
+            href="/backoffice/insumos"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Gestionar Insumos</span>
@@ -264,7 +264,7 @@ export default function DashboardHome() {
             </span>
           </div>
           <a
-            href="/admin/secciones"
+            href="/backoffice/secciones"
             className="mt-4 pt-3 border-t border-brand-border/60 inline-flex items-center justify-between text-xs font-bold text-brand-primary hover:text-brand-sky group"
           >
             <span>Editar Horarios</span>
@@ -287,7 +287,7 @@ export default function DashboardHome() {
               </h2>
             </div>
             <a
-              href="/admin/cereales"
+              href="/backoffice/cereales"
               className="text-xs font-bold text-brand-primary hover:text-brand-sky transition-colors inline-flex items-center gap-1"
             >
               <span>Editar Pizarra</span>
@@ -331,7 +331,7 @@ export default function DashboardHome() {
               </h2>
             </div>
             <a
-              href="/admin/remates"
+              href="/backoffice/remates"
               className="text-xs font-bold text-brand-primary hover:text-brand-sky transition-colors inline-flex items-center gap-1"
             >
               <span>Ver Todos</span>
@@ -364,7 +364,7 @@ export default function DashboardHome() {
 
           <div className="pt-2">
             <a
-              href="/admin/remates"
+              href="/backoffice/remates"
               className="w-full bg-brand-wash hover:bg-brand-pale/40 text-brand-deep font-bold text-xs p-2.5 rounded-lg border border-brand-border transition-colors flex items-center justify-center gap-1.5"
             >
               <Calendar className="w-3.5 h-3.5 text-brand-primary" />
@@ -383,7 +383,7 @@ export default function DashboardHome() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
           <a
-            href="/admin/cereales"
+            href="/backoffice/cereales"
             className="p-4 rounded-xl border border-brand-border bg-slate-50/50 hover:bg-brand-wash hover:border-brand-sky/60 transition-all flex items-start gap-3.5 group"
           >
             <div className="w-10 h-10 rounded-lg bg-brand-primary text-brand-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-brand-deep transition-colors">
@@ -400,7 +400,7 @@ export default function DashboardHome() {
           </a>
 
           <a
-            href="/admin/remates"
+            href="/backoffice/remates"
             className="p-4 rounded-xl border border-brand-border bg-slate-50/50 hover:bg-brand-wash hover:border-brand-sky/60 transition-all flex items-start gap-3.5 group"
           >
             <div className="w-10 h-10 rounded-lg bg-brand-primary text-brand-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-brand-deep transition-colors">
@@ -417,7 +417,7 @@ export default function DashboardHome() {
           </a>
 
           <a
-            href="/admin/noticias"
+            href="/backoffice/noticias"
             className="p-4 rounded-xl border border-brand-border bg-slate-50/50 hover:bg-brand-wash hover:border-brand-sky/60 transition-all flex items-start gap-3.5 group"
           >
             <div className="w-10 h-10 rounded-lg bg-brand-primary text-brand-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-brand-deep transition-colors">
@@ -434,7 +434,7 @@ export default function DashboardHome() {
           </a>
 
           <a
-            href="/admin/secciones"
+            href="/backoffice/secciones"
             className="p-4 rounded-xl border border-brand-border bg-slate-50/50 hover:bg-brand-wash hover:border-brand-sky/60 transition-all flex items-start gap-3.5 group"
           >
             <div className="w-10 h-10 rounded-lg bg-brand-primary text-brand-white flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-brand-deep transition-colors">

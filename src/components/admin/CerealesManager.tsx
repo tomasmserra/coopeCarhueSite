@@ -501,7 +501,7 @@ export default function CerealesManager() {
             <span>{syncing ? 'Sincronizando...' : 'Sincronizar Pizarra'}</span>
           </button>
 
-          <a href="/admin/cereales/fuente" className="bg-brand-primary text-brand-white px-3.5 py-2.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">Consultar Bolsa de Bahía Blanca</a>
+          <a href="/backoffice/cereales/fuente" className="bg-brand-primary text-brand-white px-3.5 py-2.5 rounded-lg text-xs font-bold inline-flex items-center gap-1.5">Consultar Bolsa de Bahía Blanca</a>
 
           <button
             onClick={handleSaveAll}
@@ -706,7 +706,7 @@ export default function CerealesManager() {
                       <td className="py-3 px-4 text-center">
                         {isBcpReadOnly ? (
                           <a
-                            href="/admin/cereales/fuente"
+                            href="/backoffice/cereales/fuente"
                             className="text-[11px] font-bold text-brand-primary hover:underline"
                             title="Gestionado desde Consultar Bolsa de Bahía Blanca"
                           >

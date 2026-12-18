@@ -9,7 +9,8 @@ export default defineConfig({
   site: 'https://www.cooperativacarhue.com.ar',
   output: 'server',
   security: {
-    checkOrigin: true,
+    // Origin validation for all write methods is enforced in src/middleware.ts.
+    checkOrigin: false,
   },
   adapter: node({
     mode: 'standalone',
@@ -49,6 +50,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin') &&
+        !page.includes('/backoffice') &&
         !page.includes('/api') &&
         !page.includes('/uploads'),
       customPages: [

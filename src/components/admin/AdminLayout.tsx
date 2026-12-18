@@ -35,9 +35,9 @@ export default function AdminLayout({
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/admin/login';
+      window.location.href = '/backoffice/login';
     } catch {
-      window.location.href = '/admin/login';
+      window.location.href = '/backoffice/login';
     }
   };
 
@@ -45,30 +45,30 @@ export default function AdminLayout({
     {
       group: 'Panel Principal',
       items: [
-        { id: 'dashboard', label: 'Resumen General', href: '/admin', Icon: LayoutDashboard, badge: null },
+        { id: 'dashboard', label: 'Resumen General', href: '/backoffice', Icon: LayoutDashboard, badge: null },
       ],
     },
     {
       group: 'Operaciones de Campo',
       items: [
-        { id: 'cereales', label: 'Pizarra de Cereales', href: '/admin/cereales', Icon: Wheat, badge: 'Diario' },
-        { id: 'remates', label: 'Hacienda & Remates', href: '/admin/remates', Icon: Beef, badge: 'Feria' },
-        { id: 'insumos', label: 'Insumos & Semillas', href: '/admin/insumos', Icon: Sprout, badge: null },
+        { id: 'cereales', label: 'Pizarra de Cereales', href: '/backoffice/cereales', Icon: Wheat, badge: 'Diario' },
+        { id: 'remates', label: 'Hacienda & Remates', href: '/backoffice/remates', Icon: Beef, badge: 'Feria' },
+        { id: 'insumos', label: 'Insumos & Semillas', href: '/backoffice/insumos', Icon: Sprout, badge: null },
       ],
     },
     {
       group: 'Comunicación & Portal',
       items: [
-        { id: 'noticias', label: 'Noticias & Comunicados', href: '/admin/noticias', Icon: Newspaper, badge: null },
-        { id: 'secciones', label: 'Secciones & Sucursales', href: '/admin/secciones', Icon: Store, badge: 'Horarios' },
-        { id: 'consultas', label: 'Consultas recibidas', href: '/admin/consultas', Icon: Headphones, badge: null, roles: ['admin', 'superadmin'] },
+        { id: 'noticias', label: 'Noticias & Comunicados', href: '/backoffice/noticias', Icon: Newspaper, badge: null },
+        { id: 'secciones', label: 'Secciones & Sucursales', href: '/backoffice/secciones', Icon: Store, badge: 'Horarios' },
+        { id: 'consultas', label: 'Consultas recibidas', href: '/backoffice/consultas', Icon: Headphones, badge: null, roles: ['admin', 'superadmin'] },
       ],
     },
     {
       group: 'Seguridad & Equipo',
       items: [
-        { id: 'usuarios', label: 'Usuarios & Equipo', href: '/admin/usuarios', Icon: Users, badge: null, roles: ['admin', 'superadmin'] },
-        { id: 'roles', label: 'Roles & Permisos', href: '/admin/roles', Icon: ShieldCheck, badge: null, roles: ['admin', 'superadmin'] },
+        { id: 'usuarios', label: 'Usuarios & Equipo', href: '/backoffice/usuarios', Icon: Users, badge: null, roles: ['admin', 'superadmin'] },
+        { id: 'roles', label: 'Roles & Permisos', href: '/backoffice/roles', Icon: ShieldCheck, badge: null, roles: ['admin', 'superadmin'] },
       ],
     },
   ];
@@ -104,7 +104,7 @@ export default function AdminLayout({
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           
-          <a href="/admin" className="flex items-center gap-3 group">
+          <a href="/backoffice" className="flex items-center gap-3 group">
             <img
               src="/assets/brand/logo-coop-blanco.png"
               alt="Cooperativa Carhué"

@@ -23,7 +23,7 @@ describe('AGENTS.md compliance & site integrity', () => {
   it('enforces Zero-JS hydration directives on public Astro routes', () => {
     const pagesDir = path.join(ROOT, 'src', 'pages');
     const publicPages = collectFiles(pagesDir, '.astro').filter(
-      (f) => !f.includes(`${path.sep}admin${path.sep}`),
+      (f) => !f.includes(`${path.sep}backoffice${path.sep}`),
     );
     assert.ok(publicPages.length > 0, 'Expected public .astro pages to exist');
 

@@ -1,4 +1,7 @@
 ---
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('hacienda');
+const mensajes = bloques.mensajes[0];
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
@@ -40,13 +43,14 @@ const eventSchemas = proximos.map((r) => ({
 const combinedStructuredData = eventSchemas.length > 0 ? eventSchemas : undefined;
 
 // Server-side action para Formulario de Consignación Zero-JS
+import { mensajeConfirmacion } from '@/lib/mensajes-formulario';
 let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
 if (Astro.request.method === 'POST') {
   try {
     const data = await Astro.request.formData();
     const honeypot = data.get('empresa_verificacion');
     if (honeypot) {
-      formFeedback = { type: 'success', text: 'Solicitud recibida correctamente.' };
+      formFeedback = { type: 'success', text: mensajes.recepcion };
     } else {
       const productor = data.get('productor')?.toString().trim();
       const telefono = data.get('telefono')?.toString().trim();
@@ -55,41 +59,42 @@ if (Astro.request.method === 'POST') {
       const remateSeleccionado = data.get('remate')?.toString().trim();
 
       if (!productor || !telefono || !cabezas) {
-        formFeedback = { type: 'error', text: 'Por favor complete todos los datos requeridos (Productor, Teléfono y Cabezas).' };
+        formFeedback = { type: 'error', text: mensajes.faltantes };
       } else {
         await guardarConsulta('hacienda', data);
         formFeedback = {
           type: 'success',
-          text: `¡Excelente ${productor}! Registramos la intención de consignar ${cabezas} cabezas de "${categoria}"${remateSeleccionado ? ` para "${remateSeleccionado}"` : ''}. El encargado de hacienda se comunicará al ${telefono} para coordinar.`,
+          text: mensajeConfirmacion(mensajes, { productor, telefono, cabezas, categoria, remate: remateSeleccionado }, remateSeleccionado),
         };
       }
     }
   } catch {
-    formFeedback = { type: 'error', text: 'Error en el envío. Por favor llame al conmutador.' };
+    formFeedback = { type: 'error', text: mensajes.error };
   }
 }
 ---
 
 <BaseLayout
-  title="Remates Feria Ganaderos en Carhué · Calendario y Consignación · Cooperativa Adolfo Alsina"
-  description="Calendario oficial de remates feria ganaderos en Carhué, consignación de hacienda gorda e invernada, órdenes de venta y subastas con garantía de cobro."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Hacienda & Remates', href: '/hacienda' }]}
   structuredData={combinedStructuredData}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Hacienda & Remates</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Hacienda & Remates"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Sección Hacienda & Remates Feria
+        {bloques.textos[3]?.texto ?? "Sección Hacienda & Remates Feria"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Remates físicos y por pantalla en el Predio Ferial Carhué. Consignaciones directas a faena, invernada y cría con respaldo financiero cooperativo y transparencia comercial.
+        {bloques.textos[4]?.texto ?? "Remates físicos y por pantalla en el Predio Ferial Carhué. Consignaciones directas a faena, invernada y cría con respaldo financiero cooperativo y transparencia comercial."}
       </p>
     </div>
   </div>
@@ -101,22 +106,22 @@ if (Astro.request.method === 'POST') {
       <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            CALENDARIO OFICIAL
+            {bloques.textos[5]?.texto ?? "CALENDARIO OFICIAL"}
           </span>
           <h2 id="calendario-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Próximas Subastas Anunciadas
+            {bloques.textos[6]?.texto ?? "Próximas Subastas Anunciadas"}
           </h2>
           <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-            Fechas fijadas en las instalaciones del Predio Ferial Carhué.
+            {bloques.textos[7]?.texto ?? "Fechas fijadas en las instalaciones del Predio Ferial Carhué."}
           </p>
         </div>
         {proximos.length > 0 && (
           <a
-            href="#consignar-hacienda"
+            href={bloques.enlaces[1]?.destino ?? "#consignar-hacienda"}
             class="btn-press bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs inline-flex items-center gap-2 self-start sm:self-auto group"
           >
             <Icon name="cattle" class="w-4 h-4 text-brand-pale group-hover:scale-105 transition-transform" />
-            <span>Consignar para el Próximo Remate</span>
+            <span>{bloques.textos[8]?.texto ?? "Consignar para el Próximo Remate"}</span>
           </a>
         )}
       </div>
@@ -149,19 +154,19 @@ if (Astro.request.method === 'POST') {
                   <div class="flex items-start gap-2">
                     <Icon name="calendar" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
                     <div>
-                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Fecha & Horario:</span>
+                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">{bloques.textos[9]?.texto ?? "Fecha & Horario:"}</span>
                       <strong>{new Date(r.date).toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {r.time || '14:30 hs'}</strong>
                     </div>
                   </div>
                   <div class="flex items-start gap-2">
                     <Icon name="cattle" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
                     <div>
-                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Cabezas estimadas:</span>
+                      <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">{bloques.textos[10]?.texto ?? "Cabezas estimadas:"}</span>
                       <strong class="text-brand-primary dark:text-brand-sky">{r.headsEstimated ? `${r.headsEstimated} vacunos` : 'A definir'}</strong>
                     </div>
                   </div>
                   <div>
-                    <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">Martillo:</span>
+                    <span class="text-brand-slate dark:text-brand-dark-muted font-normal block">{bloques.textos[11]?.texto ?? "Martillo:"}</span>
                     <span>{r.auctioneer || 'Consignataria Coop. Carhué'}</span>
                   </div>
                 </div>
@@ -173,7 +178,7 @@ if (Astro.request.method === 'POST') {
                   class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-wash dark:bg-brand-dark-elevated hover:bg-brand-pale/40 text-brand-deep dark:text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 border border-brand-border dark:border-brand-dark-border"
                 >
                   <Icon name="info" class="w-3.5 h-3.5 text-brand-primary dark:text-brand-sky" />
-                  <span>Condiciones de Remate</span>
+                  <span>{bloques.textos[12]?.texto ?? "Condiciones de Remate"}</span>
                 </a>
 
                 {r.flyerUrl && (
@@ -183,7 +188,7 @@ if (Astro.request.method === 'POST') {
                     rel="noopener noreferrer"
                     class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs"
                   >
-                    <span>Ver Flyer Oficial</span>
+                    <span>{bloques.textos[13]?.texto ?? "Ver Flyer Oficial"}</span>
                     <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -195,14 +200,14 @@ if (Astro.request.method === 'POST') {
                     class="btn-press inline-flex items-center justify-center gap-1.5 text-center border border-brand-sky text-brand-primary dark:text-brand-sky hover:bg-brand-wash dark:hover:bg-brand-dark-elevated font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5"
                   >
                     <Icon name="download" class="w-3.5 h-3.5" />
-                    <span>Catálogo PDF</span>
+                    <span>{bloques.textos[14]?.texto ?? "Catálogo PDF"}</span>
                   </a>
                 )}
                 <a
-                  href="#consignar-hacienda"
+                  href={bloques.enlaces[2]?.destino ?? "#consignar-hacienda"}
                   class="btn-press inline-flex items-center justify-center gap-1.5 text-center bg-brand-deep hover:bg-brand-primary text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-all duration-150 hover:-translate-y-0.5 shadow-xs group"
                 >
-                  <span>Inscribir Lotes</span>
+                  <span>{bloques.textos[15]?.texto ?? "Inscribir Lotes"}</span>
                   <Icon name="arrow-right" class="w-3.5 h-3.5 text-brand-pale group-hover:translate-x-1 transition-transform" />
                 </a>
               </div>
@@ -212,7 +217,7 @@ if (Astro.request.method === 'POST') {
                 <div class="space-y-4">
                   <div class="p-4 bg-brand-wash dark:bg-brand-dark-elevated rounded-xl border border-brand-border dark:border-brand-dark-border">
                     <h4 class="font-bold text-xs uppercase tracking-wider text-brand-primary dark:text-brand-sky mb-1">
-                      Fecha y Ubicación de Entrada
+                      {bloques.textos[16]?.texto ?? "Fecha y Ubicación de Entrada"}
                     </h4>
                     <p class="text-sm font-bold text-brand-deep dark:text-brand-white">
                       {new Date(r.date).toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })} · {r.time || '14:30 hs'}
@@ -224,7 +229,7 @@ if (Astro.request.method === 'POST') {
 
                   <div class="space-y-2 text-xs">
                     {r.observations && <p>{r.observations}</p>}
-                    <p><strong>Consultas e Inscripción de Lotes:</strong> Med. Vet. Fernando López · Cel: <a href="tel:0292315506230" class="underline font-bold">02923-15506230</a> · Conmutador: <a href="tel:02936430480" class="underline font-bold">(02936) 430480</a>.</p>
+                    <p><strong>{bloques.textos[17]?.texto ?? "Consultas e Inscripción de Lotes:"}</strong> {bloques.textos[18]?.texto ?? "Med. Vet. Fernando López · Cel:"} <a href={bloques.enlaces[3]?.destino ?? "tel:0292315506230"} class="underline font-bold">{bloques.textos[19]?.texto ?? "02923-15506230"}</a> {bloques.textos[20]?.texto ?? "· Conmutador:"} <a href={bloques.enlaces[4]?.destino ?? "tel:02936430480"} class="underline font-bold">{bloques.textos[21]?.texto ?? "(02936) 430480"}</a>.</p>
                   </div>
                 </div>
               </ModalZeroJS>
@@ -236,15 +241,15 @@ if (Astro.request.method === 'POST') {
         {proximos.length === 0 && (
           <div class="text-center py-10 px-6 bg-brand-wash dark:bg-brand-dark-surface rounded-xl border border-brand-border dark:border-brand-dark-border space-y-3">
             <p class="text-sm font-semibold text-brand-slate dark:text-brand-dark-muted">
-              No hay remates activos programados en este momento. Consultá con la sección Hacienda para próximas fechas y operaciones directas.
+              {bloques.textos[22]?.texto ?? "No hay remates activos programados en este momento. Consultá con la sección Hacienda para próximas fechas y operaciones directas."}
             </p>
             <div class="flex flex-wrap justify-center gap-3 text-xs font-bold">
-              <a href="tel:0292315506230" class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">
+              <a href={bloques.enlaces[5]?.destino ?? "tel:0292315506230"} class="inline-flex items-center gap-1.5 bg-brand-primary text-brand-white px-4 py-2 rounded-lg hover:bg-brand-deep transition-colors">
                 <Icon name="phone" class="w-3.5 h-3.5" />
-                <span>Med. Vet. Fernando López · 02923-15506230</span>
+                <span>{bloques.textos[23]?.texto ?? "Med. Vet. Fernando López · 02923-15506230"}</span>
               </a>
-              <a href="tel:02936430480" class="inline-flex items-center gap-1.5 bg-brand-white dark:bg-brand-dark-elevated text-brand-deep dark:text-brand-white border border-brand-border dark:border-brand-dark-border px-4 py-2 rounded-lg hover:border-brand-sky transition-colors">
-                <span>Central: (02936) 430480</span>
+              <a href={bloques.enlaces[6]?.destino ?? "tel:02936430480"} class="inline-flex items-center gap-1.5 bg-brand-white dark:bg-brand-dark-elevated text-brand-deep dark:text-brand-white border border-brand-border dark:border-brand-dark-border px-4 py-2 rounded-lg hover:border-brand-sky transition-colors">
+                <span>{bloques.textos[24]?.texto ?? "Central: (02936) 430480"}</span>
               </a>
             </div>
           </div>
@@ -259,13 +264,13 @@ if (Astro.request.method === 'POST') {
           
           <div class="text-center space-y-2">
             <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-              CONSIGNACIÓN DIRECTA & REMATE FERIA
+              {bloques.textos[25]?.texto ?? "CONSIGNACIÓN DIRECTA & REMATE FERIA"}
             </span>
             <h2 id="form-consignar-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-              Inscribir Hacienda para Próximas Subastas
+              {bloques.textos[26]?.texto ?? "Inscribir Hacienda para Próximas Subastas"}
             </h2>
             <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted max-w-xl mx-auto">
-              Anotá tus tropas con anticipación para que nuestro equipo de Hacienda se comunique y coordine la participación en el remate.
+              {bloques.textos[27]?.texto ?? "Anotá tus tropas con anticipación para que nuestro equipo de Hacienda se comunique y coordine la participación en el remate."}
             </p>
           </div>
 
@@ -286,14 +291,14 @@ if (Astro.request.method === 'POST') {
           <form method="POST" action="#consignar-hacienda" class="space-y-4">
             <!-- Honeypot Anti-Spam Zero-JS -->
             <div class="sr-only" aria-hidden="true">
-              <label for="empresa_verificacion">No completar este campo:</label>
+              <label for="empresa_verificacion">{bloques.textos[28]?.texto ?? "No completar este campo:"}</label>
               <input type="text" id="empresa_verificacion" name="empresa_verificacion" tabindex="-1" autocomplete="off" />
             </div>
 
             {proximos.length > 1 ? (
               <div>
                 <label for="remate" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                  Seleccionar Remate *
+                  {bloques.textos[29]?.texto ?? "Seleccionar Remate *"}
                 </label>
                 <select
                   id="remate"
@@ -316,7 +321,7 @@ if (Astro.request.method === 'POST') {
                   value={`${proximos[0].title} (${new Date(proximos[0].date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })})`}
                 />
                 <div class="bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs text-brand-deep dark:text-brand-white flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-bold">Remate seleccionado: {proximos[0].title}</span>
+                  <span class="font-bold">{bloques.textos[30]?.texto ?? "Remate seleccionado:"} {proximos[0].title}</span>
                   <span class="text-brand-primary dark:text-brand-sky font-semibold">
                     {new Date(proximos[0].date).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
                   </span>
@@ -327,7 +332,7 @@ if (Astro.request.method === 'POST') {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="productor" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                  Productor / Establecimiento *
+                  {bloques.textos[31]?.texto ?? "Productor / Establecimiento *"}
                 </label>
                 <input
                   type="text"
@@ -341,7 +346,7 @@ if (Astro.request.method === 'POST') {
 
               <div>
                 <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                  Teléfono de Contacto *
+                  {bloques.textos[32]?.texto ?? "Teléfono de Contacto *"}
                 </label>
                 <input
                   type="tel"
@@ -357,25 +362,25 @@ if (Astro.request.method === 'POST') {
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="categoria" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                  Categoría Ganadera
+                  {bloques.textos[33]?.texto ?? "Categoría Ganadera"}
                 </label>
                 <select
                   id="categoria"
                   name="categoria"
                   class="w-full bg-brand-white dark:bg-brand-dark-elevated border border-brand-border dark:border-brand-dark-border rounded-lg px-4 py-2.5 text-xs sm:text-sm text-brand-deep dark:text-brand-white font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky"
                 >
-                  <option value="Terneros / Terneras Invernada">Terneros / Terneras Invernada</option>
-                  <option value="Novillitos / Vaquillonas">Novillitos / Vaquillonas</option>
-                  <option value="Vacas Invernada / Gordas">Vacas Invernada / Gordas</option>
-                  <option value="Gordo a Faena">Gordo a Faena</option>
-                  <option value="Vientres Preñados / Reproductores">Vientres Preñados / Reproductores</option>
-                  <option value="Porcinos">Porcinos</option>
+                  <option value="Terneros / Terneras Invernada">{bloques.textos[34]?.texto ?? "Terneros / Terneras Invernada"}</option>
+                  <option value="Novillitos / Vaquillonas">{bloques.textos[35]?.texto ?? "Novillitos / Vaquillonas"}</option>
+                  <option value="Vacas Invernada / Gordas">{bloques.textos[36]?.texto ?? "Vacas Invernada / Gordas"}</option>
+                  <option value="Gordo a Faena">{bloques.textos[37]?.texto ?? "Gordo a Faena"}</option>
+                  <option value="Vientres Preñados / Reproductores">{bloques.textos[38]?.texto ?? "Vientres Preñados / Reproductores"}</option>
+                  <option value="Porcinos">{bloques.textos[39]?.texto ?? "Porcinos"}</option>
                 </select>
               </div>
 
               <div>
                 <label for="cabezas" class="block text-xs font-bold uppercase tracking-wider text-brand-deep dark:text-brand-white mb-1.5">
-                  Cantidad Estimada de Cabezas *
+                  {bloques.textos[40]?.texto ?? "Cantidad Estimada de Cabezas *"}
                 </label>
                 <input
                   type="number"
@@ -394,7 +399,7 @@ if (Astro.request.method === 'POST') {
                 type="submit"
                 class="w-full sm:w-auto bg-brand-primary hover:bg-brand-deep dark:bg-brand-sky dark:hover:bg-brand-sky/90 text-brand-white dark:text-brand-deep font-extrabold text-xs uppercase tracking-wider px-8 py-3.5 rounded-lg transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                <span>Registrar Intención de Consignación</span>
+                <span>{bloques.textos[41]?.texto ?? "Registrar Intención de Consignación"}</span>
                 <Icon name="arrow-right" class="w-4 h-4 text-brand-pale dark:text-brand-deep" />
               </button>
             </div>
@@ -408,13 +413,13 @@ if (Astro.request.method === 'POST') {
     <section aria-labelledby="modalidades-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-8 sm:p-10 rounded-2xl border border-brand-border dark:border-brand-dark-border shadow-xs">
       <div class="mb-6">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          CANALES DE COMERCIALIZACIÓN
+          {bloques.textos[42]?.texto ?? "CANALES DE COMERCIALIZACIÓN"}
         </span>
         <h2 id="modalidades-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Diversas Alternativas para Comercializar su Hacienda
+          {bloques.textos[43]?.texto ?? "Diversas Alternativas para Comercializar su Hacienda"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-3xl leading-relaxed">
-          Nuestra misión es buscar permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda, tanto bovinos como porcinos. Nuestro compromiso es contribuir a la transparencia, seguridad y puntualidad en cada negocio, con seriedad, idoneidad y una esmerada atención personalizada.
+          {bloques.textos[44]?.texto ?? "Nuestra misión es buscar permanentemente la mejor opción para los productores a la hora de comprar o vender su hacienda, tanto bovinos como porcinos. Nuestro compromiso es contribuir a la transparencia, seguridad y puntualidad en cada negocio, con seriedad, idoneidad y una esmerada atención personalizada."}
         </p>
       </div>
 
@@ -422,60 +427,60 @@ if (Astro.request.method === 'POST') {
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="cattle" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Remates Feria con Ganadera Salliqueló</span>
+            <span>{bloques.textos[45]?.texto ?? "Remates Feria con Ganadera Salliqueló"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Subastas presenciales mensuales en las instalaciones del Predio Ferial Carhué en conjunto con Ganadera Salliqueló S.A., con importante concurrencia de compradores de toda la provincia.
+            {bloques.textos[46]?.texto ?? "Subastas presenciales mensuales en las instalaciones del Predio Ferial Carhué en conjunto con Ganadera Salliqueló S.A., con importante concurrencia de compradores de toda la provincia."}
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-            <span>Ventas Directas a Frigorífico</span>
+            <span>{bloques.textos[47]?.texto ?? "Ventas Directas a Frigorífico"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Colocación directa para faena en plantas de consumo interno y exportación, tanto al pie como al rendimiento en gancho con pesaje oficial.
+            {bloques.textos[48]?.texto ?? "Colocación directa para faena en plantas de consumo interno y exportación, tanto al pie como al rendimiento en gancho con pesaje oficial."}
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-            <span>Remisiones a Cañuelas / ACA</span>
+            <span>{bloques.textos[49]?.texto ?? "Remisiones a Cañuelas / ACA"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Envío de tropas al Mercado Agroganadero (MAG) a través de nuestra entidad madre, la Asociación de Cooperativas Argentinas (A.C.A.).
+            {bloques.textos[50]?.texto ?? "Envío de tropas al Mercado Agroganadero (MAG) a través de nuestra entidad madre, la Asociación de Cooperativas Argentinas (A.C.A.)."}
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-            <span>Remates por Pantalla MEGANAR</span>
+            <span>{bloques.textos[51]?.texto ?? "Remates por Pantalla MEGANAR"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Subastas mensuales televisadas y transmitidas por internet a todo el país para lotes de invernada y cría filmados en campo.
+            {bloques.textos[52]?.texto ?? "Subastas mensuales televisadas y transmitidas por internet a todo el país para lotes de invernada y cría filmados en campo."}
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="cattle" class="w-4 h-4 text-brand-primary dark:text-brand-sky shrink-0" />
-            <span>Comercialización Directa de Invernada y Cría</span>
+            <span>{bloques.textos[53]?.texto ?? "Comercialización Directa de Invernada y Cría"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Operaciones directas entre productores para hacienda de invernada y cría, con asesoramiento personalizado en cada etapa del negocio.
+            {bloques.textos[54]?.texto ?? "Operaciones directas entre productores para hacienda de invernada y cría, con asesoramiento personalizado en cada etapa del negocio."}
           </p>
         </div>
 
         <div class="interactive-card group bg-brand-white dark:bg-brand-dark-bg p-5 rounded-xl border border-brand-border dark:border-brand-dark-border hover:border-brand-sky hover:-translate-y-0.5 hover:shadow-xs transition-all duration-150">
           <h3 class="font-extrabold text-base text-brand-deep dark:text-brand-white mb-2 flex items-center gap-2">
             <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0" />
-            <span>Remate Anual de Reproductores</span>
+            <span>{bloques.textos[55]?.texto ?? "Remate Anual de Reproductores"}</span>
           </h3>
           <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Tradicional subasta anual de reproductores seleccionados para acompañar la genética y el crecimiento de los rodeos de la región.
+            {bloques.textos[56]?.texto ?? "Tradicional subasta anual de reproductores seleccionados para acompañar la genética y el crecimiento de los rodeos de la región."}
           </p>
         </div>
       </div>
@@ -484,24 +489,24 @@ if (Astro.request.method === 'POST') {
       <div class="bg-brand-deep text-brand-white p-6 sm:p-8 rounded-xl border border-brand-primary flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-sky block">
-            NUEVO SERVICIO TÉCNICO GANADERO
+            {bloques.textos[57]?.texto ?? "NUEVO SERVICIO TÉCNICO GANADERO"}
           </span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-white">
-            Asesoramiento Nutricional para Alimentación a Corral y Suplementación
+            {bloques.textos[58]?.texto ?? "Asesoramiento Nutricional para Alimentación a Corral y Suplementación"}
           </h3>
           <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-            Contamos con software avanzado para formular dietas bien equilibradas, realizar presupuestaciones y ganar máxima eficiencia en la conversión de kilos de carne.
+            {bloques.textos[59]?.texto ?? "Contamos con software avanzado para formular dietas bien equilibradas, realizar presupuestaciones y ganar máxima eficiencia en la conversión de kilos de carne."}
           </p>
           <span class="text-xs font-semibold text-brand-sky block">
-            Responsable: Med. Vet. Fernando López · Cel: (02923) 15506230
+            {bloques.textos[60]?.texto ?? "Responsable: Med. Vet. Fernando López · Cel: (02923) 15506230"}
           </span>
         </div>
         <a
-          href="tel:0292315506230"
+          href={bloques.enlaces[7]?.destino ?? "tel:0292315506230"}
           class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
         >
           <Icon name="phone" class="w-4 h-4 text-brand-deep" />
-          <span>Contactar a Veterinaria Ganadera</span>
+          <span>{bloques.textos[61]?.texto ?? "Contactar a Veterinaria Ganadera"}</span>
         </a>
       </div>
     </section>
@@ -511,13 +516,13 @@ if (Astro.request.method === 'POST') {
       <section aria-labelledby="anteriores-heading">
         <div class="mb-8">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            REGISTRO DE PRECIOS
+            {bloques.textos[62]?.texto ?? "REGISTRO DE PRECIOS"}
           </span>
           <h2 id="anteriores-heading" class="text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Resultados de Remates Anteriores
+            {bloques.textos[63]?.texto ?? "Resultados de Remates Anteriores"}
           </h2>
           <p class="text-sm text-brand-slate dark:text-brand-dark-muted mt-1">
-            Precios promedios y máximos obtenidos por categoría.
+            {bloques.textos[64]?.texto ?? "Precios promedios y máximos obtenidos por categoría."}
           </p>
         </div>
 
@@ -528,24 +533,24 @@ if (Astro.request.method === 'POST') {
                 <div>
                   <h3 class="font-extrabold text-lg text-brand-deep dark:text-brand-white">{remate.title}</h3>
                   <span class="text-xs text-brand-slate dark:text-brand-dark-muted">
-                    Realizado el {new Date(remate.date).toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' })}
+                    {bloques.textos[65]?.texto ?? "Realizado el"} {new Date(remate.date).toLocaleDateString('es-AR', { day: '2-digit', month: 'long', year: 'numeric' })}
                   </span>
                 </div>
                 <span class="text-xs font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-3 py-1 rounded border border-emerald-200 dark:border-emerald-800">
-                  Finalizado
+                  {bloques.textos[66]?.texto ?? "Finalizado"}
                 </span>
               </div>
 
               {remate.results && remate.results.length > 0 ? (
                 <div class="overflow-x-auto">
                   <table class="w-full text-left text-xs">
-                    <caption class="sr-only">Resultados y precios promedios del remate {remate.title}</caption>
+                    <caption class="sr-only">{bloques.textos[67]?.texto ?? "Resultados y precios promedios del remate"} {remate.title}</caption>
                     <thead class="bg-brand-wash dark:bg-brand-dark-elevated uppercase font-bold text-brand-deep dark:text-brand-white border-b border-brand-border dark:border-brand-dark-border">
                       <tr>
-                        <th scope="col" class="py-2.5 px-4">Categoría</th>
-                        <th scope="col" class="py-2.5 px-4 text-center">Cabezas</th>
-                        <th scope="col" class="py-2.5 px-4 text-right">Precio Promedio ($/kg ó $/cab)</th>
-                        <th scope="col" class="py-2.5 px-4 text-right">Precio Máximo</th>
+                        <th scope="col" class="py-2.5 px-4">{bloques.textos[68]?.texto ?? "Categoría"}</th>
+                        <th scope="col" class="py-2.5 px-4 text-center">{bloques.textos[69]?.texto ?? "Cabezas"}</th>
+                        <th scope="col" class="py-2.5 px-4 text-right">{bloques.textos[70]?.texto ?? "Precio Promedio ($/kg ó $/cab)"}</th>
+                        <th scope="col" class="py-2.5 px-4 text-right">{bloques.textos[71]?.texto ?? "Precio Máximo"}</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-brand-border dark:divide-brand-dark-border">
@@ -565,7 +570,7 @@ if (Astro.request.method === 'POST') {
                   </table>
                 </div>
               ) : (
-                <p class="text-xs text-brand-slate dark:text-brand-dark-muted">Ficha de resultados archivada en administración de hacienda.</p>
+                <p class="text-xs text-brand-slate dark:text-brand-dark-muted">{bloques.textos[72]?.texto ?? "Ficha de resultados archivada en administración de hacienda."}</p>
               )}
             </div>
           ))}
@@ -577,13 +582,13 @@ if (Astro.request.method === 'POST') {
     <section aria-labelledby="predio-ferial-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          INFRAESTRUCTURA Y OPERATORIA
+          {bloques.textos[73]?.texto ?? "INFRAESTRUCTURA Y OPERATORIA"}
         </span>
         <h2 id="predio-ferial-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Predio Ferial Carhué: Corrales, Pistas y Manga
+          {bloques.textos[74]?.texto ?? "Predio Ferial Carhué: Corrales, Pistas y Manga"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Instalaciones modelo diseñadas para garantizar el bienestar animal, pesaje público con balanza electrónica homologada y comodidad para compradores y remitentes.
+          {bloques.textos[75]?.texto ?? "Instalaciones modelo diseñadas para garantizar el bienestar animal, pesaje público con balanza electrónica homologada y comodidad para compradores y remitentes."}
         </p>
       </div>
 
@@ -591,8 +596,8 @@ if (Astro.request.method === 'POST') {
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src="/assets/secciones/hacienda/remate-corrales-01.png"
-              alt="Corrales de concentración y clasificación en el Predio Ferial Carhué"
+              src={bloques.imagenes[0]?.src || "/assets/secciones/hacienda/remate-corrales-01.png"}
+              alt={bloques.imagenes[0]?.alt ?? "Corrales de concentración y clasificación en el Predio Ferial Carhué"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="480"
               height="360"
@@ -601,9 +606,9 @@ if (Astro.request.method === 'POST') {
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Corrales de Clasificación</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[76]?.texto ?? "Corrales de Clasificación"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
-              Amplia capacidad de encierre con aguadas, sombras y mangas para loteo prolijo según destino e invernada.
+              {bloques.textos[77]?.texto ?? "Amplia capacidad de encierre con aguadas, sombras y mangas para loteo prolijo según destino e invernada."}
             </span>
           </figcaption>
         </figure>
@@ -611,8 +616,8 @@ if (Astro.request.method === 'POST') {
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src="/assets/secciones/hacienda/remate-tribuna-03.png"
-              alt="Tribuna techada de compradores y remitentes en remate feria presencial"
+              src={bloques.imagenes[1]?.src || "/assets/secciones/hacienda/remate-tribuna-03.png"}
+              alt={bloques.imagenes[1]?.alt ?? "Tribuna techada de compradores y remitentes en remate feria presencial"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="480"
               height="360"
@@ -621,9 +626,9 @@ if (Astro.request.method === 'POST') {
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Tribuna Techada de Compradores</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[78]?.texto ?? "Tribuna Techada de Compradores"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
-              Comodidad para invernadores, operadores de frigoríficos y socios durante las extensas jornadas de subasta.
+              {bloques.textos[79]?.texto ?? "Comodidad para invernadores, operadores de frigoríficos y socios durante las extensas jornadas de subasta."}
             </span>
           </figcaption>
         </figure>
@@ -631,8 +636,8 @@ if (Astro.request.method === 'POST') {
         <figure class="group overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-4/3 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src="/assets/secciones/hacienda/remate-pista-04.png"
-              alt="Pista central de subastas y martillo en plena actividad en Carhué"
+              src={bloques.imagenes[2]?.src || "/assets/secciones/hacienda/remate-pista-04.png"}
+              alt={bloques.imagenes[2]?.alt ?? "Pista central de subastas y martillo en plena actividad en Carhué"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="480"
               height="360"
@@ -641,9 +646,9 @@ if (Astro.request.method === 'POST') {
             />
           </div>
           <figcaption class="p-4 text-xs">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Pista Central de Remates</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[80]?.texto ?? "Pista Central de Remates"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">
-              Dinámica ágil de pasada de lotes con visualización clara de caravanas, marcas y pesaje en tiempo real.
+              {bloques.textos[81]?.texto ?? "Dinámica ágil de pasada de lotes con visualización clara de caravanas, marcas y pesaje en tiempo real."}
             </span>
           </figcaption>
         </figure>
@@ -654,8 +659,8 @@ if (Astro.request.method === 'POST') {
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src="/assets/logos/mercado-agroganadero-liniers.png"
-              alt="Logo del Mercado Agroganadero MAG Cañuelas"
+              src={bloques.imagenes[3]?.src || "/assets/logos/mercado-agroganadero-liniers.png"}
+              alt={bloques.imagenes[3]?.alt ?? "Logo del Mercado Agroganadero MAG Cañuelas"}
               class="h-12 w-auto object-contain"
               width="120"
               height="48"
@@ -665,10 +670,10 @@ if (Astro.request.method === 'POST') {
           </div>
           <div class="space-y-1">
             <h4 class="font-extrabold text-sm text-brand-deep dark:text-brand-white">
-              Mercado Agroganadero (MAG Cañuelas)
+              {bloques.textos[82]?.texto ?? "Mercado Agroganadero (MAG Cañuelas)"}
             </h4>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Consignación directa de tropas de gordos para faena al mercado concentrador de hacienda más importante del país.
+              {bloques.textos[83]?.texto ?? "Consignación directa de tropas de gordos para faena al mercado concentrador de hacienda más importante del país."}
             </p>
           </div>
         </div>
@@ -676,8 +681,8 @@ if (Astro.request.method === 'POST') {
         <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border flex items-center gap-5 shadow-xs">
           <div class="p-3 bg-white rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs shrink-0">
             <img
-              src="/assets/logos/meganar-pantalla.png"
-              alt="Logo de Meganar Remates por Pantalla"
+              src={bloques.imagenes[4]?.src || "/assets/logos/meganar-pantalla.png"}
+              alt={bloques.imagenes[4]?.alt ?? "Logo de Meganar Remates por Pantalla"}
               class="h-12 w-auto object-contain"
               width="120"
               height="48"
@@ -687,10 +692,10 @@ if (Astro.request.method === 'POST') {
           </div>
           <div class="space-y-1">
             <h4 class="font-extrabold text-sm text-brand-deep dark:text-brand-white">
-              Meganar · Subastas por Pantalla & Streaming
+              {bloques.textos[84]?.texto ?? "Meganar · Subastas por Pantalla & Streaming"}
             </h4>
             <p class="text-xs text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Comercialización de invernada y cría filmada directamente en lote, conectando remitentes locales con compradores de todo el país.
+              {bloques.textos[85]?.texto ?? "Comercialización de invernada y cría filmada directamente en lote, conectando remitentes locales con compradores de todo el país."}
             </p>
           </div>
         </div>
@@ -701,21 +706,21 @@ if (Astro.request.method === 'POST') {
     <section aria-labelledby="contacto-hacienda-heading" class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-2xl border border-brand-border dark:border-brand-dark-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          CONTACTO SECCIÓN HACIENDA
+          {bloques.textos[86]?.texto ?? "CONTACTO SECCIÓN HACIENDA"}
         </span>
         <h2 id="contacto-hacienda-heading" class="text-xl font-extrabold text-brand-deep dark:text-brand-white">
-          Med. Vet. Fernando López
+          {bloques.textos[87]?.texto ?? "Med. Vet. Fernando López"}
         </h2>
         <p class="text-xs text-brand-slate dark:text-brand-dark-muted mt-0.5">
-          San Martín 1000, Carhué · Conmutador: (02936) 430480 · Celular: 02923-15506230
+          {bloques.textos[88]?.texto ?? "San Martín 1000, Carhué · Conmutador: (02936) 430480 · Celular: 02923-15506230"}
         </p>
       </div>
       <a
-        href="tel:0292315506230"
+        href={bloques.enlaces[8]?.destino ?? "tel:0292315506230"}
         class="inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-deep text-brand-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg transition-colors shrink-0"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Llamar 02923-15506230</span>
+        <span>{bloques.textos[89]?.texto ?? "Llamar 02923-15506230"}</span>
       </a>
     </section>
 

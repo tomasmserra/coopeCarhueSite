@@ -1,5 +1,7 @@
 ---
-export const prerender = true;
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('institucional');
+
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
@@ -82,10 +84,10 @@ const faqInstitucional = [
 ---
 
 <BaseLayout
-  title="Institucional · Cooperativa Agrícola Ganadera de Carhué"
-  description="Historia, Consejo de Administración, Juventud Agraria, Grupo de Damas y valores del cooperativismo agropecuario en Carhué."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Institucional', href: '/institucional' }]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">

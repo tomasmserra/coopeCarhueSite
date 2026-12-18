@@ -1,70 +1,41 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('corralon');
+const bloques = await obtenerBloquesSeccion('corralon');
 
-const lineas = [
-  {
-    title: 'Postes, Varillas & Tranqueras',
-    desc: 'Amplio stock en postes de quebracho y caldén, varillas, carillones y variedad de tranqueras para corrales y toril.',
-    icon: 'hammer',
-  },
-  {
-    title: 'Para el Alambrador',
-    desc: 'Alambres, torniquetes y todos los insumos necesarios para la construcción y reparación de alambrados rurales.',
-    icon: 'check',
-  },
-  {
-    title: 'Para el Molinero',
-    desc: 'Importante stock de caños, accesorios galvanizados, tanques, bebidas, máquinas de molino y todo tipo de repuestos.',
-    icon: 'cog',
-  },
-  {
-    title: 'Para el Herrero',
-    desc: 'Todas las medidas de perfilería, chapas lisas y estampadas y todo tipo de hierros para obra y taller.',
-    icon: 'shield',
-  },
-  {
-    title: 'Materiales para el Hogar',
-    desc: 'Soluciones y materiales necesarios para proyectos, refacciones y mantenimiento del hogar.',
-    icon: 'check',
-  },
-  {
-    title: 'Atención al Productor',
-    desc: 'Asesoramiento personalizado para satisfacer las necesidades del productor agropecuario con respaldo cooperativo.',
-    icon: 'user',
-  },
-];
+const lineas = bloques.lineas;
 ---
 
 <BaseLayout
-  title="Corralón, Alambrados & Molinería · Cooperativa de Carhué"
-  description="Postes de quebracho, varillas, alambres, tranqueras, molinos, tanques y perfilería en la Cooperativa de Carhué. Venta para el campo e imputación en cuenta corriente."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Corralón & Alambrados', href: '/corralon' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Corralón & Molinería</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Corralón & Molinería"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Corralón, Alambrados & Molinería
+        {bloques.textos[3]?.texto ?? "Corralón, Alambrados & Molinería"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Infraestructura duradera para el campo argentino: postes de madera dura, alambres, aguadas, herrería pesada y atención especializada para el productor rural.
+        {bloques.textos[4]?.texto ?? "Infraestructura duradera para el campo argentino: postes de madera dura, alambres, aguadas, herrería pesada y atención especializada para el productor rural."}
       </p>
     </div>
   </div>
@@ -79,7 +50,7 @@ const lineas = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -92,7 +63,7 @@ const lineas = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y PROMOCIÓN VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
         </span>
         <ImageZoom
           src={seccion.bannerUrl}
@@ -107,21 +78,21 @@ const lineas = [
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          INFRAESTRUCTURA RURAL
+          {bloques.textos[7]?.texto ?? "INFRAESTRUCTURA RURAL"}
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          Stock Permanente en Madera Dura y Aguadas
+          {bloques.textos[8]?.texto ?? "Stock Permanente en Madera Dura y Aguadas"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Amplio stock en postes de quebracho y caldén, varillas, carillones, tranqueras, molinos, hierros y todo lo necesario para el campo y el hogar.
+          {bloques.textos[9]?.texto ?? "Amplio stock en postes de quebracho y caldén, varillas, carillones, tranqueras, molinos, hierros y todo lo necesario para el campo y el hogar."}
         </p>
       </div>
       <a
-        href="tel:02936430480"
+        href={bloques.enlaces[1]?.destino ?? "tel:02936430480"}
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Consultar Cotización (Int. 114)</span>
+        <span>{bloques.textos[10]?.texto ?? "Consultar Cotización (Int. 114)"}</span>
       </a>
     </div>
 
@@ -129,10 +100,10 @@ const lineas = [
     <section aria-labelledby="lineas-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          RUBROS DEL CORRALÓN
+          {bloques.textos[11]?.texto ?? "RUBROS DEL CORRALÓN"}
         </span>
         <h2 id="lineas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Materiales para la Empresa Agropecuaria
+          {bloques.textos[12]?.texto ?? "Materiales para la Empresa Agropecuaria"}
         </h2>
       </div>
 
@@ -155,35 +126,35 @@ const lineas = [
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            PATIO DE MATERIALES Y VENTAS
+            {bloques.textos[13]?.texto ?? "PATIO DE MATERIALES Y VENTAS"}
           </span>
           <h2 id="contacto-corralon-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Consultas, Presupuestos y Logística
+            {bloques.textos[14]?.texto ?? "Consultas, Presupuestos y Logística"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Comunicate con nuestro equipo para consultar stock y presupuestos en materiales para el campo y el hogar.
+            {bloques.textos[15]?.texto ?? "Comunicate con nuestro equipo para consultar stock y presupuestos en materiales para el campo y el hogar."}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[16]?.texto ?? "Responsables de Área"}</strong>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Héctor Pérez:</strong> 02923-15423214 · <a href="mailto:compras.coopcarhue@gmail.com" class="underline">compras.coopcarhue@gmail.com</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[17]?.texto ?? "Héctor Pérez:"}</strong> {bloques.textos[18]?.texto ?? "02923-15423214 ·"} <a href={bloques.enlaces[2]?.destino ?? "mailto:compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[19]?.texto ?? "compras.coopcarhue@gmail.com"}</a>
             </div>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Ezequiel Pérez:</strong> 02923-15420232 · <a href="mailto:gestion.compras.coopcarhue@gmail.com" class="underline">gestion.compras.coopcarhue@gmail.com</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[20]?.texto ?? "Ezequiel Pérez:"}</strong> {bloques.textos[21]?.texto ?? "02923-15420232 ·"} <a href={bloques.enlaces[3]?.destino ?? "mailto:gestion.compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[22]?.texto ?? "gestion.compras.coopcarhue@gmail.com"}</a>
             </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador & Dirección</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">27 de Marzo Nº 742, Carhué</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Conmutador & Dirección"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[24]?.texto ?? "Central:"} {seccion.phone} {bloques.textos[25]?.texto ?? "Int."} {seccion.internal || '114'}</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[26]?.texto ?? "27 de Marzo Nº 742, Carhué"}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[27]?.texto ?? "Horarios Oficiales"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
           </div>
         </div>
@@ -194,14 +165,14 @@ const lineas = [
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>Llamar al Corralón</span>
+            <span>{bloques.textos[28]?.texto ?? "Llamar al Corralón"}</span>
           </a>
           <a
             href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>Solicitar Cotización por Correo</span>
+            <span>{bloques.textos[29]?.texto ?? "Solicitar Cotización por Correo"}</span>
           </a>
         </div>
       </div>

@@ -1,70 +1,41 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('combustibles');
+const bloques = await obtenerBloquesSeccion('combustibles');
 
-const ventajas = [
-  {
-    title: 'Combustibles PUMA',
-    desc: 'Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA necesaria para impulsar cada etapa productiva.',
-    icon: 'fuel',
-  },
-  {
-    title: 'Lubricantes PUMA',
-    desc: 'Línea de lubricantes PUMA para acompañar el rendimiento y cuidado de la maquinaria agrícola y vehículos rurales.',
-    icon: 'cog',
-  },
-  {
-    title: 'Entregas a Campo Bonificadas',
-    desc: 'Servicio de entrega bonificada directamente en tu establecimiento agropecuario para mayor agilidad en campaña.',
-    icon: 'check',
-  },
-  {
-    title: 'Plan Canje',
-    desc: 'Posibilidad de abonar tus cargas de combustible y lubricantes mediante Plan Canje a través de la Cooperativa.',
-    icon: 'wheat',
-  },
-  {
-    title: 'Tarjetas Agropecuarias',
-    desc: 'Operamos con Tarjetas Agropecuarias para facilitar la financiación y operatoria comercial del productor.',
-    icon: 'credit-card',
-  },
-  {
-    title: 'Atención Personalizada',
-    desc: 'Recepción directa de pedidos y coordinación de entregas en Carhué y zona de influencia.',
-    icon: 'shield',
-  },
-];
+const ventajas = bloques.ventajas;
 ---
 
 <BaseLayout
-  title="Combustibles PUMA & Lubricantes · Cooperativa de Carhué"
-  description="Combustibles PUMA y lubricantes en Carhué. Entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias para el productor."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Combustibles PUMA Energy', href: '/combustibles' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Combustibles PUMA</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Combustibles PUMA"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Combustibles PUMA Energy & Lubricantes
+        {bloques.textos[3]?.texto ?? "Combustibles PUMA Energy & Lubricantes"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        La energía que impulsa el trabajo en el campo: provisión continua de gasoil de máxima pureza, lubricación avanzada y servicio de entrega directo en lote.
+        {bloques.textos[4]?.texto ?? "La energía que impulsa el trabajo en el campo: provisión continua de gasoil de máxima pureza, lubricación avanzada y servicio de entrega directo en lote."}
       </p>
     </div>
   </div>
@@ -79,7 +50,7 @@ const ventajas = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -92,7 +63,7 @@ const ventajas = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y PROMOCIÓN VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
         </span>
         <img
           src={seccion.bannerUrl}
@@ -107,32 +78,32 @@ const ventajas = [
     <div class="bg-gradient-to-r from-brand-deep to-brand-primary text-white p-8 sm:p-10 rounded-2xl shadow-md border border-brand-sky/30 flex flex-col lg:flex-row items-center justify-between gap-8">
       <div class="space-y-3">
         <span class="text-xs font-bold uppercase tracking-wider text-brand-pale block">
-          LOGÍSTICA AGROPECUARIA DIRECTA
+          {bloques.textos[7]?.texto ?? "LOGÍSTICA AGROPECUARIA DIRECTA"}
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Gasoil en tu campo: Rápido, seguro y bonificado
+          {bloques.textos[8]?.texto ?? "Gasoil en tu campo: Rápido, seguro y bonificado"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-pale/90 max-w-xl leading-relaxed">
-          Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA y lubricantes necesarios para producir, con servicio de entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias.
+          {bloques.textos[9]?.texto ?? "Brindamos a nuestros clientes la cantidad y calidad de combustible PUMA y lubricantes necesarios para producir, con servicio de entregas a campo bonificadas, Plan Canje y Tarjetas Agropecuarias."}
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
         <a
-          href="tel:2923461786"
+          href={bloques.enlaces[1]?.destino ?? "tel:2923461786"}
           class="bg-brand-sky hover:bg-brand-sky/90 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors whitespace-nowrap shadow-md inline-flex items-center justify-center gap-2"
         >
           <Icon name="phone" class="w-4 h-4 text-brand-deep" />
-          <span>Llamar al Celular de Combustibles</span>
+          <span>{bloques.textos[10]?.texto ?? "Llamar al Celular de Combustibles"}</span>
         </a>
         <a
-          href="https://wa.me/5492923461786?text=Hola,%20deseo%20solicitar%20un%20pedido%20de%20combustible"
+          href={bloques.enlaces[2]?.destino ?? "https://wa.me/5492923461786?text=Hola,%20deseo%20solicitar%20un%20pedido%20de%20combustible"}
           target="_blank"
           rel="noopener noreferrer"
           class="bg-emerald-500 hover:bg-emerald-400 text-brand-deep font-extrabold text-xs uppercase tracking-wider px-6 py-4 rounded-xl transition-colors whitespace-nowrap shadow-md inline-flex items-center justify-center gap-2"
         >
           <Icon name="chat" class="w-4 h-4 text-brand-deep" />
-          <span>Pedir por WhatsApp (2923-461786)</span>
+          <span>{bloques.textos[11]?.texto ?? "Pedir por WhatsApp (2923-461786)"}</span>
         </a>
       </div>
     </div>
@@ -141,10 +112,10 @@ const ventajas = [
     <section aria-labelledby="ventajas-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          RESPALDO Y RENDIMIENTO
+          {bloques.textos[12]?.texto ?? "RESPALDO Y RENDIMIENTO"}
         </span>
         <h2 id="ventajas-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Soluciones Energéticas para la Producción Rural
+          {bloques.textos[13]?.texto ?? "Soluciones Energéticas para la Producción Rural"}
         </h2>
       </div>
 
@@ -166,13 +137,13 @@ const ventajas = [
     <section aria-labelledby="planta-combustibles-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          INFRAESTRUCTURA Y LOGÍSTICA
+          {bloques.textos[14]?.texto ?? "INFRAESTRUCTURA Y LOGÍSTICA"}
         </span>
         <h2 id="planta-combustibles-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Nuestra Planta de Almacenamiento & Unidades de Reparto
+          {bloques.textos[15]?.texto ?? "Nuestra Planta de Almacenamiento & Unidades de Reparto"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-2xl leading-relaxed">
-          Planta de almacenamiento e infraestructura de reparto directo al campo para acompañar la actividad agropecuaria de la región.
+          {bloques.textos[16]?.texto ?? "Planta de almacenamiento e infraestructura de reparto directo al campo para acompañar la actividad agropecuaria de la región."}
         </p>
       </div>
 
@@ -180,8 +151,8 @@ const ventajas = [
         <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src="/assets/secciones/combustibles/combustibles-planta.jpg"
-              alt="Planta distribuidora y tanques de almacenamiento de combustible PUMA en Carhué"
+              src={bloques.imagenes[0]?.src || "/assets/secciones/combustibles/combustibles-planta.jpg"}
+              alt={bloques.imagenes[0]?.alt ?? "Planta distribuidora y tanques de almacenamiento de combustible PUMA en Carhué"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="600"
               height="375"
@@ -191,11 +162,11 @@ const ventajas = [
           </div>
           <figcaption class="p-5 text-xs">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Planta de Despacho & Tanques PUMA</strong>
-              <span class="text-[10px] font-bold text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">Stock Permanente</span>
+              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">{bloques.textos[17]?.texto ?? "Planta de Despacho & Tanques PUMA"}</strong>
+              <span class="text-[10px] font-bold text-brand-primary dark:text-brand-sky bg-brand-wash dark:bg-brand-dark-bg px-2 py-0.5 rounded border border-brand-border dark:border-brand-dark-border">{bloques.textos[18]?.texto ?? "Stock Permanente"}</span>
             </div>
             <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Instalaciones preparadas para garantizar la cantidad y calidad del combustible y lubricantes PUMA que necesita el productor.
+              {bloques.textos[19]?.texto ?? "Instalaciones preparadas para garantizar la cantidad y calidad del combustible y lubricantes PUMA que necesita el productor."}
             </p>
           </figcaption>
         </figure>
@@ -203,8 +174,8 @@ const ventajas = [
         <figure class="group overflow-hidden rounded-2xl border border-brand-border dark:border-brand-dark-border bg-brand-white dark:bg-brand-dark-surface shadow-xs">
           <div class="overflow-hidden aspect-16/10 bg-brand-wash dark:bg-brand-dark-bg">
             <ImageZoom
-              src="/assets/secciones/combustibles/camion-reparto-campo.jpg"
-              alt="Camión cisterna de la Cooperativa realizando entrega bonificada de combustible directamente en el campo"
+              src={bloques.imagenes[1]?.src || "/assets/secciones/combustibles/camion-reparto-campo.jpg"}
+              alt={bloques.imagenes[1]?.alt ?? "Camión cisterna de la Cooperativa realizando entrega bonificada de combustible directamente en el campo"}
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               width="600"
               height="375"
@@ -214,11 +185,11 @@ const ventajas = [
           </div>
           <figcaption class="p-5 text-xs">
             <div class="flex items-center justify-between mb-1.5">
-              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">Entrega Directa en Campo</strong>
-              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">Entrega Bonificada</span>
+              <strong class="text-brand-deep dark:text-brand-white font-bold text-sm">{bloques.textos[20]?.texto ?? "Entrega Directa en Campo"}</strong>
+              <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 dark:text-emerald-400 px-2 py-0.5 rounded border border-emerald-200 dark:border-emerald-800">{bloques.textos[21]?.texto ?? "Entrega Bonificada"}</span>
             </div>
             <p class="text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-              Servicio de entregas bonificadas directamente al establecimiento agropecuario para abastecer tu producción sin demoras.
+              {bloques.textos[22]?.texto ?? "Servicio de entregas bonificadas directamente al establecimiento agropecuario para abastecer tu producción sin demoras."}
             </p>
           </figcaption>
         </figure>
@@ -230,31 +201,31 @@ const ventajas = [
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            OFICINA DE DESPACHO & PEDIDOS
+            {bloques.textos[23]?.texto ?? "OFICINA DE DESPACHO & PEDIDOS"}
           </span>
           <h2 id="contacto-comb-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Canales de Atención de la Sección Combustibles
+            {bloques.textos[24]?.texto ?? "Canales de Atención de la Sección Combustibles"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Consulte condiciones comerciales de fijación en cereal, cupos de tarjetas agropecuarias y programación de viajes semanales.
+            {bloques.textos[25]?.texto ?? "Consulte condiciones comerciales de fijación en cereal, cupos de tarjetas agropecuarias y programación de viajes semanales."}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfono Móvil de Guardia</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[26]?.texto ?? "Teléfono Móvil de Guardia"}</strong>
             <span class="text-brand-primary dark:text-brand-sky font-extrabold block text-sm">{seccion.whatsapp || '2923-461786'}</span>
-            <span class="text-brand-slate dark:text-brand-dark-muted block mt-1">Recepción de pedidos a campo</span>
+            <span class="text-brand-slate dark:text-brand-dark-muted block mt-1">{bloques.textos[27]?.texto ?? "Recepción de pedidos a campo"}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador Central</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[28]?.texto ?? "Conmutador Central"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.phone || '(02936) 430480'}</span>
             <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín 1000, Carhué'}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios y Despacho</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[29]?.texto ?? "Horarios y Despacho"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { verifyAuth } from '@/lib/auth';
 
 const user = await verifyAuth(Astro.request);
 if (user) {
-  return Astro.redirect('/admin');
+  return Astro.redirect('/backoffice');
 }
 ---
 

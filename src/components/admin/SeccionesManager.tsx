@@ -1,3 +1,6 @@
+import SeccionBloques from './SeccionBloques';
+import { SECCIONES_EDITABLES, puedeEditarSeccion } from '@/lib/secciones-permisos';
+import InsumosContenido from './InsumosContenido';
 import React, { useState, useEffect } from 'react';
 import {
   Clock,
@@ -34,19 +37,11 @@ interface SeccionData {
   active?: boolean;
 }
 
-const SECTIONS_CATALOG = [
-  { slug: 'autoservicio', name: 'Autoservicio & Panadería', category: 'Comercio & Servicios' },
-  { slug: 'ferreteria', name: 'Ferretería Industrial', category: 'Comercio & Servicios' },
-  { slug: 'corralon', name: 'Corralón de Materiales', category: 'Comercio & Servicios' },
-  { slug: 'combustibles', name: 'Combustibles PUMA', category: 'Producción Agropecuaria' },
-  { slug: 'veterinaria', name: 'Veterinaria & Nutrición', category: 'Producción Agropecuaria' },
-  { slug: 'repuestos', name: 'Repuestos Agrícolas', category: 'Comercio & Servicios' },
-  { slug: 'avalian', name: 'Avalian Cobertura Médica', category: 'Comercio & Servicios' },
-  { slug: 'administracion', name: 'Administración & Finanzas', category: 'Comercio & Servicios' },
-];
+const SECTIONS_CATALOG = SECCIONES_EDITABLES;
 
 export default function SeccionesManager() {
-  const [selectedSlug, setSelectedSlug] = useState<string>('autoservicio');
+  const [selectedSlug, setSelectedSlug] = useState<string>('');
+  const [availableSections, setAvailableSections] = useState<typeof SECCIONES_EDITABLES[number][]>([]);
   const [sections, setSections] = useState<Record<string, SeccionData>>({});
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -80,7 +75,11 @@ export default function SeccionesManager() {
   const loadSections = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/secciones');
+      const [res, meRes] = await Promise.all([fetch('/api/secciones'), fetch('/api/auth/me')]);
+      if (!res.ok || !meRes.ok) throw new Error('Error al cargar las secciones');
+      const me = await meRes.json();
+      const allowed = SECTIONS_CATALOG.filter(s => ['admin', 'superadmin'].includes(me.user.role) || puedeEditarSeccion(me.user.permissions || [], s.slug));
+      setAvailableSections(allowed);
       const data = await res.json();
       if (Array.isArray(data)) {
         const map: Record<string, SeccionData> = {};
@@ -88,8 +87,10 @@ export default function SeccionesManager() {
           map[s.slug] = s;
         });
         setSections(map);
-        if (map[selectedSlug]) {
-          setFormData(map[selectedSlug]);
+        const initial = allowed.find(s => s.slug === selectedSlug) || allowed[0];
+        if (initial) {
+          setSelectedSlug(initial.slug);
+          setFormData(map[initial.slug] || { slug: initial.slug, name: initial.name, category: initial.category, schedule: '', promotions: [], services: [], active: true });
         }
       }
     } catch {
@@ -163,7 +164,7 @@ export default function SeccionesManager() {
       const data = new FormData();
       data.append('file', file);
 
-      const res = await fetch('/api/upload', {
+      const res = await fetch(`/api/secciones/${selectedSlug}/imagen`, {
         method: 'POST',
         body: data,
       });
@@ -223,14 +224,14 @@ export default function SeccionesManager() {
             <Layers className="w-4 h-4" />
             <span>CMS de Secciones & Servicios</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-brand-deep">Gestión de Datos Vivos de Secciones</h1>
+          <h1 className="text-2xl font-extrabold text-brand-deep">Secciones y sucursales</h1>
           <p className="text-sm text-brand-slate mt-1 max-w-2xl">
-            Modificá en tiempo real los horarios de atención, avisos urgentes, promociones vigentes, folletos y canales de contacto de las 9 secciones de la Cooperativa.
+            Elegí una página para editar su contenido, los datos para buscadores y los mensajes de sus formularios.
           </p>
         </div>
 
         <a
-          href={`/${selectedSlug}`}
+          href={selectedSlug === 'inicio' ? '/' : `/${selectedSlug}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-brand-wash hover:bg-brand-pale/40 text-brand-deep border border-brand-border px-4 py-2.5 rounded-lg text-xs font-bold transition-colors shrink-0"
@@ -271,10 +272,10 @@ export default function SeccionesManager() {
         {/* Columna Izquierda: Lista de Secciones */}
         <div className="bg-brand-white rounded-xl border border-brand-border p-4 shadow-xs space-y-2">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-slate px-2 py-1">
-            Seleccionar Sección ({SECTIONS_CATALOG.length})
+            Seleccionar Sección ({availableSections.length})
           </p>
           <div className="flex flex-col gap-1">
-            {SECTIONS_CATALOG.map((item) => {
+            {availableSections.map((item) => {
               const isSelected = selectedSlug === item.slug;
               const hasAlert = sections[item.slug]?.urgentNoticeActive;
               return (
@@ -303,7 +304,7 @@ export default function SeccionesManager() {
 
         {/* Columna Derecha: Formulario de la Sección Seleccionada */}
         <div className="lg:col-span-3">
-          <form onSubmit={handleSave} className="bg-brand-white rounded-xl border border-brand-border p-6 shadow-xs space-y-6">
+          {selectedSlug === 'insumos' ? <InsumosContenido /> : ['cereales', 'hacienda', 'seguros', 'contacto', 'inicio', 'noticias', 'institucional'].includes(selectedSlug) ? null : selectedSlug ? <form onSubmit={handleSave} className="bg-brand-white rounded-xl border border-brand-border p-6 shadow-xs space-y-6">
             
             {/* Cabecera de la Sección Activa */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-brand-border">
@@ -638,7 +639,8 @@ export default function SeccionesManager() {
               </button>
             </div>
 
-          </form>
+          </form> : <p>No tenés secciones asignadas.</p>}
+          {selectedSlug && <SeccionBloques key={selectedSlug} slug={selectedSlug} />}
         </div>
 
       </div>

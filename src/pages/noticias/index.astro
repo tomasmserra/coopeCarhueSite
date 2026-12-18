@@ -1,4 +1,6 @@
 ---
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('noticias');
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import { getNoticiasData } from '@/lib/data';
@@ -15,8 +17,9 @@ const categories = ['Todas', 'Institucional', 'Cereales', 'Hacienda', 'Comunidad
 ---
 
 <BaseLayout
-  title="Noticias & Comunicados · Cooperativa de Carhué"
-  description="Novedades institucionales, avisos a los asociados, información de remates y actividades de la Cooperativa Agrícola Ganadera de Carhué."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Noticias & Comunicados', href: '/noticias' }]}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">

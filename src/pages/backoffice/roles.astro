@@ -1,18 +1,17 @@
 ---
 import { verifyAuth, isAdminOrSuperAdmin } from '@/lib/auth';
 import AdminLayout from '@/components/admin/AdminLayout';
-import ConsultasManager from '@/components/admin/ConsultasManager';
+import RolesManager from '@/components/admin/RolesManager';
 
 const user = await verifyAuth(Astro.request);
 if (!user) {
-  return Astro.redirect('/admin/login');
+  return Astro.redirect('/backoffice/login');
 }
 
+// Control de acceso: Administradores y Super Administradores pueden gestionar roles
 if (!isAdminOrSuperAdmin(user)) {
-  return Astro.redirect('/admin');
+  return Astro.redirect('/backoffice');
 }
-
-Astro.response.headers.set('Cache-Control', 'no-store');
 ---
 
 <!doctype html>
@@ -21,12 +20,12 @@ Astro.response.headers.set('Cache-Control', 'no-store');
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Consultas recibidas · CMS Cooperativa de Carhué</title>
+    <title>Roles & Permisos · CMS Cooperativa de Carhué</title>
     <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
   </head>
   <body class="bg-brand-wash font-sans antialiased text-brand-ink">
-    <AdminLayout client:only="react" activeTab="consultas" userName={user.name} userRole={user.role}>
-      <ConsultasManager client:only="react" />
+    <AdminLayout client:only="react" activeTab="roles" userName={user.name} userRole={user.role}>
+      <RolesManager client:only="react" />
     </AdminLayout>
   </body>
 </html>

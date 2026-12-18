@@ -1,4 +1,6 @@
 ---
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('inicio');
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/public/Hero.astro';
 import PizarraTicker from '@/components/public/PizarraTicker.astro';
@@ -64,8 +66,9 @@ const websiteSchema = {
 ---
 
 <BaseLayout
-  title="Cooperativa Agrícola Ganadera de Carhué · Pizarra, Hacienda y Servicios Agropecuarios"
-  description="Portal oficial de la Cooperativa Agrícola Ganadera Ltda. de Adolfo Alsina - Carhué. Pizarra de cereales, remates feria ganaderos, insumos agrícolas y seguros La Segunda."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   structuredData={websiteSchema}
 >
   <!-- Hero Institucional (Optimizado para LCP) -->

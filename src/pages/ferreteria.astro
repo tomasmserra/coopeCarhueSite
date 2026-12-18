@@ -1,70 +1,41 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('ferreteria');
+const bloques = await obtenerBloquesSeccion('ferreteria');
 
-const rubros = [
-  {
-    title: 'Artículos de Ferretería',
-    desc: 'Diversidad de opciones y completo stock en artículos generales de ferretería para el taller, el campo y el hogar.',
-    icon: 'hammer',
-  },
-  {
-    title: 'Herramientas Eléctricas & a Explosión',
-    desc: 'Amplia variedad de herramientas eléctricas y a explosión para acompañar las tareas rurales, industriales y de mantenimiento.',
-    icon: 'cog',
-  },
-  {
-    title: 'Electricidad e Iluminación',
-    desc: 'Artículos de electricidad e iluminación para instalaciones domiciliarias, galpones y establecimientos agropecuarios.',
-    icon: 'check',
-  },
-  {
-    title: 'Seguridad Industrial',
-    desc: 'Elementos de protección personal y seguridad industrial para el trabajo diario en planta, taller y campo.',
-    icon: 'shield',
-  },
-  {
-    title: 'Accesorios para Vehículos',
-    desc: 'Accesorios y equipamiento para todo tipo de vehículos, utilitarios y unidades de trabajo.',
-    icon: 'check',
-  },
-  {
-    title: 'Redes de Cloacas y Agua',
-    desc: 'Accesorios y componentes para la instalación y mantenimiento de redes de agua y cloacas.',
-    icon: 'check',
-  },
-];
+const rubros = bloques.rubros;
 ---
 
 <BaseLayout
-  title="Ferretería Industrial & Hogar · Cooperativa de Carhué"
-  description="Ferretería industrial, herramientas eléctricas, electricidad, seguridad y conexiones sanitarias en la Cooperativa de Carhué. Financiación en Cuota Simple."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Ferretería Industrial', href: '/ferreteria' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Ferretería</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Ferretería"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Ferretería Industrial & Rural
+        {bloques.textos[3]?.texto ?? "Ferretería Industrial & Rural"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Soluciones integrales en herramientas, materiales eléctricos, elementos de fijación y seguridad para el taller agropecuario, la industria y las obras de la región.
+        {bloques.textos[4]?.texto ?? "Soluciones integrales en herramientas, materiales eléctricos, elementos de fijación y seguridad para el taller agropecuario, la industria y las obras de la región."}
       </p>
     </div>
   </div>
@@ -79,7 +50,7 @@ const rubros = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -92,7 +63,7 @@ const rubros = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y PROMOCIÓN VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
         </span>
         <ImageZoom
           src={seccion.bannerUrl}
@@ -107,21 +78,21 @@ const rubros = [
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          FINANCIACIÓN EN FERRETERÍA
+          {bloques.textos[7]?.texto ?? "FINANCIACIÓN EN FERRETERÍA"}
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          Comprá en 3 y 6 Cuotas Fijas con Cuota Simple
+          {bloques.textos[8]?.texto ?? "Comprá en 3 y 6 Cuotas Fijas con Cuota Simple"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Equipá tu taller o hacé reformas en el hogar con planes de financiación oficiales en cuotas fijas y convenios de cuenta corriente para productores asociados.
+          {bloques.textos[9]?.texto ?? "Equipá tu taller o hacé reformas en el hogar con planes de financiación oficiales en cuotas fijas y convenios de cuenta corriente para productores asociados."}
         </p>
       </div>
       <a
-        href="tel:02936430480"
+        href={bloques.enlaces[1]?.destino ?? "tel:02936430480"}
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Consultar Stock (Int. 114)</span>
+        <span>{bloques.textos[10]?.texto ?? "Consultar Stock (Int. 114)"}</span>
       </a>
     </div>
 
@@ -129,10 +100,10 @@ const rubros = [
     <section aria-labelledby="rubros-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          AMPLIO SURTIDO EN STOCK
+          {bloques.textos[11]?.texto ?? "AMPLIO SURTIDO EN STOCK"}
         </span>
         <h2 id="rubros-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Líneas de Productos y Servicios
+          {bloques.textos[12]?.texto ?? "Líneas de Productos y Servicios"}
         </h2>
       </div>
 
@@ -155,35 +126,35 @@ const rubros = [
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            MOSTRADOR DE ATENCIÓN
+            {bloques.textos[13]?.texto ?? "MOSTRADOR DE ATENCIÓN"}
           </span>
           <h2 id="contacto-ferr-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Asesoramiento Técnico & Pedidos de Ferretería
+            {bloques.textos[14]?.texto ?? "Asesoramiento Técnico & Pedidos de Ferretería"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Nuestro equipo de ventas en mostrador brinda cotizaciones ágiles por teléfono, WhatsApp o correo electrónico para compras minoristas y pedidos por volumen.
+            {bloques.textos[15]?.texto ?? "Nuestro equipo de ventas en mostrador brinda cotizaciones ágiles por teléfono, WhatsApp o correo electrónico para compras minoristas y pedidos por volumen."}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Responsables de Área</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[16]?.texto ?? "Responsables de Área"}</strong>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Héctor Pérez:</strong> 02923-15423214 · <a href="mailto:compras.coopcarhue@gmail.com" class="underline">compras.coopcarhue@gmail.com</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[17]?.texto ?? "Héctor Pérez:"}</strong> {bloques.textos[18]?.texto ?? "02923-15423214 ·"} <a href={bloques.enlaces[2]?.destino ?? "mailto:compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[19]?.texto ?? "compras.coopcarhue@gmail.com"}</a>
             </div>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Ezequiel Pérez:</strong> 02923-15420232 · <a href="mailto:gestion.compras.coopcarhue@gmail.com" class="underline">gestion.compras.coopcarhue@gmail.com</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[20]?.texto ?? "Ezequiel Pérez:"}</strong> {bloques.textos[21]?.texto ?? "02923-15420232 ·"} <a href={bloques.enlaces[3]?.destino ?? "mailto:gestion.compras.coopcarhue@gmail.com"} class="underline">{bloques.textos[22]?.texto ?? "gestion.compras.coopcarhue@gmail.com"}</a>
             </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Conmutador & Dirección</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '114'}</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Conmutador & Dirección"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[24]?.texto ?? "Central:"} {seccion.phone} {bloques.textos[25]?.texto ?? "Int."} {seccion.internal || '114'}</span>
             <span class="text-brand-slate dark:text-brand-dark-muted block">{seccion.address || 'San Martín 1000, Carhué'}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios Oficiales</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[26]?.texto ?? "Horarios Oficiales"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
           </div>
         </div>
@@ -194,14 +165,14 @@ const rubros = [
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>Llamar a Ventas Ferretería</span>
+            <span>{bloques.textos[27]?.texto ?? "Llamar a Ventas Ferretería"}</span>
           </a>
           <a
             href={`mailto:${seccion.email || 'compras.coopcarhue@gmail.com'}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>Enviar Solicitud de Cotización</span>
+            <span>{bloques.textos[28]?.texto ?? "Enviar Solicitud de Cotización"}</span>
           </a>
         </div>
       </div>

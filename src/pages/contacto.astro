@@ -1,4 +1,7 @@
 ---
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
+const bloques = await obtenerBloquesSeccion('contacto');
+const mensajes = bloques.mensajes[0];
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
@@ -35,13 +38,14 @@ const schedules = [
 ];
 
 // Server-side action para Formulario de Contacto General Zero-JS
+import { mensajeConfirmacion } from '@/lib/mensajes-formulario';
 let formFeedback: { type: 'success' | 'error'; text: string } | null = null;
 if (Astro.request.method === 'POST') {
   try {
     const data = await Astro.request.formData();
     const honeypot = data.get('empresa_verificacion');
     if (honeypot) {
-      formFeedback = { type: 'success', text: 'Mensaje recibido correctamente.' };
+      formFeedback = { type: 'success', text: mensajes.recepcion };
     } else {
       const nombre = data.get('nombre')?.toString().trim();
       const email = data.get('email')?.toString().trim();
@@ -50,17 +54,17 @@ if (Astro.request.method === 'POST') {
       const mensaje = data.get('mensaje')?.toString().trim();
 
       if (!nombre || !telefono || !mensaje) {
-        formFeedback = { type: 'error', text: 'Por favor complete su nombre, teléfono y mensaje.' };
+        formFeedback = { type: 'error', text: mensajes.faltantes };
       } else {
         await guardarConsulta('contacto', data);
         formFeedback = {
           type: 'success',
-          text: `¡Gracias ${nombre}! Su mensaje destinado a "${area}" ha sido registrado. Nos comunicaremos al ${telefono} ${email ? `o al correo ${email}` : ''} a la brevedad.`,
+          text: mensajeConfirmacion(mensajes, { nombre, telefono, area, email }, email),
         };
       }
     }
   } catch {
-    formFeedback = { type: 'error', text: 'Ocurrió un error al enviar el mensaje. Por favor intente telefónicamente.' };
+    formFeedback = { type: 'error', text: mensajes.error };
   }
 }
 
@@ -90,8 +94,9 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Contacto & Teléfonos de Guardia · Cooperativa de Carhué · Adolfo Alsina"
-  description="Teléfonos directos, direcciones de las 4 plantas de silos, WhatsApp de guardia y horarios de atención de la Cooperativa Agrícola Ganadera de Carhué."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[{ name: 'Contacto & Sedes', href: '/contacto' }]}
   structuredData={faqSchema}
 >

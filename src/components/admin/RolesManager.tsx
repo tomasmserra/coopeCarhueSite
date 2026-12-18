@@ -1,3 +1,4 @@
+import { SECCIONES_EDITABLES } from '@/lib/secciones-permisos';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Shield,
@@ -38,6 +39,7 @@ interface UserItem {
 }
 
 const AVAILABLE_MODULES = [
+  ...SECCIONES_EDITABLES.map(s => ({ id: `seccion:${s.slug}`, label: `Sección: ${s.name}`, description: `Editar el contenido de ${s.name}.`, Icon: Store })),
   {
     id: 'cereales',
     label: 'Pizarra de Granos',
@@ -313,7 +315,7 @@ export default function RolesManager() {
 
         <div className="flex flex-wrap items-center gap-2">
           <a
-            href="/admin/usuarios"
+            href="/backoffice/usuarios"
             className="inline-flex items-center gap-1.5 bg-brand-wash hover:bg-brand-pale/50 text-brand-primary border border-brand-border px-3.5 py-2.5 rounded-lg font-bold text-xs transition-colors cursor-pointer"
           >
             <Users className="w-4 h-4 text-brand-sky" />

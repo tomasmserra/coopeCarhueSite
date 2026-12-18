@@ -1,70 +1,41 @@
 ---
-export const prerender = true;
+export const prerender = false;
 
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/public/Icon.astro';
 import ImageZoom from '@/components/public/ImageZoom.astro';
 import { getSeccionData } from '@/lib/data';
+import { obtenerBloquesSeccion } from '@/lib/bloques-seccion';
 
 const seccion = await getSeccionData('avalian');
+const bloques = await obtenerBloquesSeccion('avalian');
 
-const pilares = [
-  {
-    title: 'Más de 45 Años Cuidando la Salud',
-    desc: 'Empresa de medicina prepaga comprometida con el bienestar y la salud, brindando cobertura médica de primer nivel en cada rincón del país.',
-    icon: 'heart',
-  },
-  {
-    title: 'Parte del Grupo Asociativo ACA',
-    desc: 'Integrada por la Asociación de Cooperativas Argentinas (ACA), el Grupo Asegurador La Segunda, Coovaeco Turismo y Fundación Nodos.',
-    icon: 'shield',
-  },
-  {
-    title: 'Valores Cooperativos',
-    desc: 'Nuestro origen cooperativo nos define: los asociados, antes que asociados, son personas que merecen un trato integral, dedicado, personal y de calidad.',
-    icon: 'check',
-  },
-  {
-    title: 'La Salud por Delante',
-    desc: 'Comprendemos que su salud está por delante de cualquier circunstancia. Protegerlos y acompañarlos siempre es nuestra razón de ser.',
-    icon: 'user',
-  },
-  {
-    title: 'Calidez y Eficiencia en el Servicio',
-    desc: 'El sentido de pertenencia y la convicción diaria de quienes forman parte de Avalian motivan la eficiencia de nuestro servicio y la calidez en la atención.',
-    icon: 'check',
-  },
-  {
-    title: 'Atención Personalizada en Nuestra Sede',
-    desc: 'Estamos evolucionando para estar más cerca: asesoramiento presencial y directo en San Martín Nº 1000, Carhué.',
-    icon: 'user',
-  },
-];
+const pilares = bloques.pilares;
 ---
 
 <BaseLayout
-  title="Avalian Medicina Prepaga · Cooperativa de Carhué"
-  description="Cobertura médica de primer nivel con Avalian y el Grupo Asociativo ACA. Planes de salud individuales, familiares y corporativos en Carhué y la región."
+  title={bloques.metadatos[0].titulo}
+  description={bloques.metadatos[0].descripcion}
+  ogImage={bloques.metadatos[0].src}
   breadcrumbs={[
     { name: 'Secciones', href: '/#secciones' },
     { name: 'Avalian Salud', href: '/avalian' },
   ]}
-  prerendered={true}
 >
   <div class="bg-brand-deep text-brand-white py-12 px-4 sm:px-8 border-b border-brand-primary">
     <div class="max-w-7xl mx-auto">
       <nav aria-label="Migas de pan" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-sky mb-2">
-        <a href="/" class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">Inicio</a>
+        <a href={bloques.enlaces[0]?.destino ?? "/"} class="hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-sky rounded">{bloques.textos[0]?.texto ?? "Inicio"}</a>
         <span aria-hidden="true">/</span>
-        <span>Secciones</span>
+        <span>{bloques.textos[1]?.texto ?? "Secciones"}</span>
         <span aria-hidden="true">/</span>
-        <span class="text-brand-pale" aria-current="page">Avalian Salud</span>
+        <span class="text-brand-pale" aria-current="page">{bloques.textos[2]?.texto ?? "Avalian Salud"}</span>
       </nav>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white mb-3 tracking-tight">
-        Avalian Cobertura Médica Prepaga
+        {bloques.textos[3]?.texto ?? "Avalian Cobertura Médica Prepaga"}
       </h1>
       <p class="text-sm sm:text-base text-brand-pale/90 max-w-2xl leading-relaxed">
-        Acompañarte siempre y en todo momento: la tranquilidad de contar con una cobertura de salud integral respaldada por los valores del cooperativismo nacional.
+        {bloques.textos[4]?.texto ?? "Acompañarte siempre y en todo momento: la tranquilidad de contar con una cobertura de salud integral respaldada por los valores del cooperativismo nacional."}
       </p>
     </div>
   </div>
@@ -79,7 +50,7 @@ const pilares = [
         </div>
         <div>
           <h2 class="font-extrabold text-sm uppercase tracking-wider text-amber-800 dark:text-amber-300">
-            Aviso de la Sección
+            {bloques.textos[5]?.texto ?? "Aviso de la Sección"}
           </h2>
           <p class="text-sm font-medium mt-1 leading-relaxed">
             {seccion.urgentNotice}
@@ -92,7 +63,7 @@ const pilares = [
     {seccion.bannerUrl && (
       <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 rounded-2xl border border-brand-border dark:border-brand-dark-border text-center shadow-xs">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-3">
-          FOLLETO Y PROMOCIÓN VIGENTE
+          {bloques.textos[6]?.texto ?? "FOLLETO Y PROMOCIÓN VIGENTE"}
         </span>
         <ImageZoom
           src={seccion.bannerUrl}
@@ -107,21 +78,21 @@ const pilares = [
     <div class="bg-brand-wash dark:bg-brand-dark-surface p-6 sm:p-8 rounded-xl border border-brand-border dark:border-brand-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-brand-primary dark:text-brand-sky block mb-1">
-          MEDICINA INTEGRAL SOLIDARIA
+          {bloques.textos[7]?.texto ?? "MEDICINA INTEGRAL SOLIDARIA"}
         </span>
         <h2 class="text-2xl font-extrabold text-brand-deep dark:text-brand-white">
-          Tu salud y la de tu familia en las mejores manos
+          {bloques.textos[8]?.texto ?? "Tu salud y la de tu familia en las mejores manos"}
         </h2>
         <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 max-w-xl">
-          Nuestros valores cooperativos expresan nuestro propósito: los asociados son personas que merecen un trato integral, dedicado, cercano y de calidad.
+          {bloques.textos[9]?.texto ?? "Nuestros valores cooperativos expresan nuestro propósito: los asociados son personas que merecen un trato integral, dedicado, cercano y de calidad."}
         </p>
       </div>
       <a
-        href="tel:0292315431031"
+        href={bloques.enlaces[1]?.destino ?? "tel:0292315431031"}
         class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-lg transition-colors whitespace-nowrap shadow-xs inline-flex items-center gap-2"
       >
         <Icon name="phone" class="w-4 h-4" />
-        <span>Asesorarme sobre Planes</span>
+        <span>{bloques.textos[10]?.texto ?? "Asesorarme sobre Planes"}</span>
       </a>
     </div>
 
@@ -129,10 +100,10 @@ const pilares = [
     <section aria-labelledby="pilares-heading">
       <div class="mb-8">
         <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-          BENEFICIOS DE COBERTURA
+          {bloques.textos[11]?.texto ?? "BENEFICIOS DE COBERTURA"}
         </span>
         <h2 id="pilares-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-          Por qué elegir Avalian en Carhué
+          {bloques.textos[12]?.texto ?? "Por qué elegir Avalian en Carhué"}
         </h2>
       </div>
 
@@ -155,8 +126,8 @@ const pilares = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 overflow-hidden rounded-xl border border-brand-border dark:border-brand-dark-border shadow-xs bg-brand-wash dark:bg-brand-dark-bg">
           <ImageZoom
-            src="/assets/secciones/avalian/avalian-cobertura.jpg"
-            alt="Cobertura médica integral y medicina prepaga Avalian en la Cooperativa de Carhué"
+            src={bloques.imagenes[0]?.src || "/assets/secciones/avalian/avalian-cobertura.jpg"}
+            alt={bloques.imagenes[0]?.alt ?? "Cobertura médica integral y medicina prepaga Avalian en la Cooperativa de Carhué"}
             class="w-full h-auto object-cover rounded-xl"
             width="500"
             height="375"
@@ -167,31 +138,31 @@ const pilares = [
 
         <div class="lg:col-span-7 space-y-4">
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block">
-            SALUD Y BIENESTAR FAMILIAR
+            {bloques.textos[13]?.texto ?? "SALUD Y BIENESTAR FAMILIAR"}
           </span>
           <h2 id="cobertura-avalian-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Cobertura Médica de Primer Nivel en Todo el País
+            {bloques.textos[14]?.texto ?? "Cobertura Médica de Primer Nivel en Todo el País"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted leading-relaxed">
-            Acompañarte siempre y en todo momento. Nuestro sentido de pertenencia y convicción diaria motivan la eficiencia del servicio y la calidez en la atención, evolucionando para estar más cerca y cuidarnos para lo que viene.
+            {bloques.textos[15]?.texto ?? "Acompañarte siempre y en todo momento. Nuestro sentido de pertenencia y convicción diaria motivan la eficiencia del servicio y la calidez en la atención, evolucionando para estar más cerca y cuidarnos para lo que viene."}
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Más de 45 años brindando cobertura médica en cada rincón del país.</span>
+              <span>{bloques.textos[16]?.texto ?? "Más de 45 años brindando cobertura médica en cada rincón del país."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Respaldo de ACA, La Segunda, Coovaeco Turismo y Fundación Nodos.</span>
+              <span>{bloques.textos[17]?.texto ?? "Respaldo de ACA, La Segunda, Coovaeco Turismo y Fundación Nodos."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Trato integral, dedicado, personal y de calidad para cada asociado.</span>
+              <span>{bloques.textos[18]?.texto ?? "Trato integral, dedicado, personal y de calidad para cada asociado."}</span>
             </div>
             <div class="flex items-start gap-2 text-brand-deep dark:text-brand-white">
               <Icon name="check" class="w-4 h-4 text-brand-sky shrink-0 mt-0.5" />
-              <span>Atención presencial en San Martín Nº 1000, Carhué (Int. 112).</span>
+              <span>{bloques.textos[19]?.texto ?? "Atención presencial en San Martín Nº 1000, Carhué (Int. 112)."}</span>
             </div>
           </div>
         </div>
@@ -203,36 +174,36 @@ const pilares = [
       <div class="max-w-4xl space-y-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-primary dark:text-brand-sky block mb-1">
-            AGENCIA OFICIAL EN SEDE COOPERATIVA
+            {bloques.textos[20]?.texto ?? "AGENCIA OFICIAL EN SEDE COOPERATIVA"}
           </span>
           <h2 id="contacto-avalian-heading" class="text-2xl sm:text-3xl font-extrabold text-brand-deep dark:text-brand-white tracking-tight">
-            Oficina de Seguros & Avalian Salud
+            {bloques.textos[21]?.texto ?? "Oficina de Seguros & Avalian Salud"}
           </h2>
           <p class="text-xs sm:text-sm text-brand-slate dark:text-brand-dark-muted mt-1 leading-relaxed">
-            Acercate a nuestra oficina para cotizar un plan de salud a tu medida o gestionar autorizaciones de manera presencial.
+            {bloques.textos[22]?.texto ?? "Acercate a nuestra oficina para cotizar un plan de salud a tu medida o gestionar autorizaciones de manera presencial."}
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border space-y-1.5">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Asesores Oficiales</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[23]?.texto ?? "Asesores Oficiales"}</strong>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Carlos Enrique Sagasti:</strong> <a href="mailto:cagla@lasegunda.com.ar" class="underline">cagla@lasegunda.com.ar</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[24]?.texto ?? "Carlos Enrique Sagasti:"}</strong> <a href={bloques.enlaces[2]?.destino ?? "mailto:cagla@lasegunda.com.ar"} class="underline">{bloques.textos[25]?.texto ?? "cagla@lasegunda.com.ar"}</a>
             </div>
             <div class="text-brand-slate dark:text-brand-dark-muted">
-              <strong class="text-brand-deep dark:text-brand-white">Gisela Bagnasco:</strong> <a href="mailto:seguros-acasaludcoop@invertel.com.ar" class="underline">seguros-acasaludcoop@invertel.com.ar</a>
+              <strong class="text-brand-deep dark:text-brand-white">{bloques.textos[26]?.texto ?? "Gisela Bagnasco:"}</strong> <a href={bloques.enlaces[3]?.destino ?? "mailto:seguros-acasaludcoop@invertel.com.ar"} class="underline">{bloques.textos[27]?.texto ?? "seguros-acasaludcoop@invertel.com.ar"}</a>
             </div>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Teléfonos & Dirección</strong>
-            <span class="text-brand-slate dark:text-brand-dark-muted block">Central: {seccion.phone} Int. {seccion.internal || '112'}</span>
-            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">Celular: {seccion.whatsapp}</span>}
-            <span class="text-brand-slate dark:text-brand-dark-muted block">San Martín Nº 1000, Carhué</span>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[28]?.texto ?? "Teléfonos & Dirección"}</strong>
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[29]?.texto ?? "Central:"} {seccion.phone} {bloques.textos[30]?.texto ?? "Int."} {seccion.internal || '112'}</span>
+            {seccion.whatsapp && <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[31]?.texto ?? "Celular:"} {seccion.whatsapp}</span>}
+            <span class="text-brand-slate dark:text-brand-dark-muted block">{bloques.textos[32]?.texto ?? "San Martín Nº 1000, Carhué"}</span>
           </div>
 
           <div class="bg-brand-white dark:bg-brand-dark-bg p-4 rounded-xl border border-brand-border dark:border-brand-dark-border">
-            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">Horarios de Atención</strong>
+            <strong class="text-brand-deep dark:text-brand-white block font-bold mb-1">{bloques.textos[33]?.texto ?? "Horarios de Atención"}</strong>
             <span class="text-brand-slate dark:text-brand-dark-muted block leading-relaxed">{seccion.schedule}</span>
           </div>
         </div>
@@ -243,14 +214,14 @@ const pilares = [
             class="bg-brand-primary hover:bg-brand-deep text-brand-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2 shadow-xs"
           >
             <Icon name="phone" class="w-4 h-4" />
-            <span>Llamar a Asesoría Avalian</span>
+            <span>{bloques.textos[34]?.texto ?? "Llamar a Asesoría Avalian"}</span>
           </a>
           <a
             href={`mailto:${seccion.email || 'cagla@lasegunda.com.ar'}`}
             class="border border-brand-border dark:border-brand-dark-border text-brand-deep dark:text-brand-white hover:border-brand-sky text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors inline-flex items-center gap-2"
           >
             <Icon name="mail" class="w-4 h-4" />
-            <span>Consultar por Correo</span>
+            <span>{bloques.textos[35]?.texto ?? "Consultar por Correo"}</span>
           </a>
         </div>
       </div>
